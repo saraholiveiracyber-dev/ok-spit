@@ -821,6 +821,37 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+.presentation.fullscreen-fallback {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #09090b;
+    z-index: 99998 !important;
+}
+
+.fullscreen-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    background: #ff7300;
+    color: #09090b;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+body.presentation-open {
+    overflow: hidden;
+}
+
 </style>
 </head>
 
@@ -1406,7 +1437,7 @@ footer {
 
                             </div>
 
-                            <p id="drawMessage" class="message"></p>
+                            <p id="drawMessage" class="message"></p><div class="space"></div><h2>Participantes aptos</h2><p id="drawPoolCount" class="muted"></p><button id="refreshDrawPool" type="button">Atualizar lista</button><div class="list-preview" id="drawPool">Consultando...</div>
 
                         </div>
 
@@ -1452,8 +1483,8 @@ footer {
                         </div>
 
                         <div class="notice">
-                            O sorteador manual atual utiliza execuções agendadas
-                            e o mecanismo oficial do banco. Reproduzir um
+                            O sorteador manual permite execuções a qualquer dia e horário
+                            pelo mecanismo oficial do banco. Reproduzir um
                             resultado não gera novos ganhadores.
                         </div>
 
@@ -1470,7 +1501,7 @@ footer {
                                 class="presentation"
                                 title="Apresentação oficial"
                                 src="about:blank"
-                                allow="fullscreen"
+                                allowfullscreen allow="fullscreen"
                                 referrerpolicy="no-referrer">
                         </iframe>
 
@@ -1820,7 +1851,7 @@ footer {
                     <p>Responsável: Sarah Oliveira</p>
                     <p>Empresa: OK.SPIT</p>
                     <p>Fuso horário: America/Sao_Paulo</p>
-                    <p>Versão do painel: 9.4</p>
+                    <p>Versão do painel: 10.1</p>
                     <p>Desenvolvimento: S7 Systems</p>
 
                 </div>
@@ -1830,7 +1861,7 @@ footer {
         </main>
 
         <footer>
-            OK.SPIT Marketing Center 9.4
+            OK.SPIT Marketing Center 10.1
             <br><br>
             Criado por
             <a href="https://www.instagram.com/s7systems/"
@@ -1914,7 +1945,7 @@ const RPC = {
     status: "okspit_admin_alterar_status",
     period: "okspit_admin_periodo",
     birthdays: "okspit_admin_aniversariantes",
-    draw: "okspit_admin_sortear_unificado",
+    draw: "okspit_admin_sortear_v101",
     recordings: "okspit_admin_gravacoes",
     retryRecording: "okspit_admin_reprocessar_gravacao",
     history: "okspit_admin_historico"
@@ -2183,6 +2214,7 @@ function lock() {
 
     state.generation++;
     state.authorized = false;
+    state.motor = null;
     state.config = null;
     state.automation = null;
     state.approval = null;
@@ -2367,7 +2399,7 @@ async function openPage(page) {
         dashboard: [loadDashboard, loadSettings, loadBirthdays],
         cadastros: [loadRequests, loadParticipants],
         participacoes: [loadParticipations],
-        sorteios: [loadSettings],
+        sorteios: [loadSettings, loadDrawPool],
         aniversarios: [loadBirthdays],
         gravacoes: [loadRecordings, loadHistory],
         configuracoes: [loadSettings]
@@ -2411,7 +2443,7 @@ async function loadCampaign() {
     empty("campaignBody",3,"Consultando...");
     text("campaignSummary", "");
     try {
-        const data = await rpc("okspit_admin_campanha_v93");
+        const data = await rpc("okspit_admin_lista_v100");
         if (!state.authorized || generation !== state.generation) return;
         const items = array(data.participantes);
         $("campaignBody").replaceChildren();
@@ -2423,7 +2455,7 @@ async function loadCampaign() {
             row("campaignBody", [item.nome, item.numero_da_sorte == null ? "—" : ticket(item.numero_da_sorte), badge]);
         }
         if (!items.length) empty("campaignBody",3,"Nenhum cadastro encontrado.");
-        text("campaignSummary", data.campanha + " • " + items.length + " cadastrados • " + items.filter(x=>x.numero_da_sorte != null).length + " números atribuídos • " + items.filter(x=>x.situacao === "RESTRITO").length + " restritos • " + items.filter(x=>x.situacao === "HABILITADO").length + " habilitados cadastralmente (sujeitos ao período e regras do sorteio)");
+        text("campaignSummary", data.campanha + " • " + items.length + " cadastrados • " + items.filter(x=>x.numero_da_sorte != null).length + " números atribuídos • " + items.filter(x=>x.situacao === "RESTRITO").length + " restritos • " + items.filter(x=>x.situacao === "HABILITADO").length + " habilitados cadastralmente (inclui pendentes não restringidos; números faltantes serão atribuídos na execução)");
     } catch (error) {
         if (state.authorized && generation === state.generation) empty("campaignBody",3,errorText(error));
     }
@@ -2582,8 +2614,8 @@ function renderSettings() {
     statusBadge("dashboardDraws", draws, "Habilitados", "Bloqueados");
 
     text("registrationButton", registration ? "Fechar cadastros" : "Aguardando liberação segura");
-    text("automationButton", enabled ? "Desativar automação" : "Aguardando validação");
-    text("drawPermissionButton", draws ? "Bloquear sorteios" : "Aguardando validação");
+    text("automationButton", enabled ? "Desativar automação" : "Automação aguarda validação externa");
+    text("drawPermissionButton", draws ? "Bloquear sorteios" : state.motor?.validado === true ? "Autorizar sorteios" : "Aguardando validação");
 
     $("registrationButton").disabled =
         typeof registration !== "boolean" || state.settingsBusy || registration !== true;
@@ -2592,7 +2624,7 @@ function renderSettings() {
         typeof enabled !== "boolean" || state.settingsBusy || enabled !== true;
 
     $("drawPermissionButton").disabled =
-        typeof draws !== "boolean" || state.settingsBusy || draws !== true;
+        typeof draws !== "boolean" || state.settingsBusy || (draws !== true && state.motor?.validado !== true);
 
     $("savePrizes").disabled = !automation || state.settingsBusy;
 
@@ -2603,6 +2635,7 @@ async function loadSettings() {
 
     if (state.settingsBusy) return;
 
+    state.motor = null;
     state.config = null;
     state.automation = null;
 
@@ -2610,7 +2643,8 @@ async function loadSettings() {
 
     const results = await Promise.allSettled([
         rpc(RPC.config),
-        rpc(RPC.automation)
+        rpc(RPC.automation),
+        rpc("okspit_admin_motor_v101")
     ]);
 
     if (!state.authorized) return;
@@ -2629,6 +2663,7 @@ async function loadSettings() {
         $("birthdayPrize").value = state.automation.premio_aniversariante || "";
     }
 
+    state.motor = results[2]?.status === "fulfilled" ? results[2].value : null;
     renderSettings();
 
     const errors = results
@@ -2700,7 +2735,7 @@ $("drawPermissionButton").onclick = safe(async () => {
     if (typeof state.config?.sorteios_habilitados !== "boolean") return;
 
     const enabled = !state.config.sorteios_habilitados;
-    if (enabled) throw new Error("Instale e valide o backend semanal antes de habilitar.");
+    if (enabled && state.motor?.validado !== true) throw new Error("Valide o motor semanal antes de habilitar.");
 
     if (!confirm(
         enabled
@@ -2999,7 +3034,7 @@ async function loadParticipations() {
 
     const [data, campaign] = await Promise.all([
         rpc(RPC.period, {p_inicio: start,p_fim: end}),
-        rpc("okspit_admin_campanha_v93")
+        rpc("okspit_admin_lista_v100")
     ]);
     const current = new Map(array(campaign.participantes).filter(x=>x.numero_da_sorte != null).map(x=>[Number(x.numero_da_sorte),x]));
 
@@ -3137,14 +3172,26 @@ function configuredPrizes() {
     }
 }
 
+async function loadDrawPool() {
+    const generation = state.generation;
+    text("drawPool", "Consultando...");
+    try {
+        const data = await rpc("okspit_admin_lista_v100");
+        if (!state.authorized || generation !== state.generation) return;
+        const pool = array(data.participantes).filter(x => x.situacao === "HABILITADO");
+        text("drawPoolCount", `${pool.length} cadastrados aptos (sujeitos à conferência no banco)`);
+        text("drawPool", pool.map(x => `${x.numero_da_sorte == null ? "A atribuir" : ticket(x.numero_da_sorte)} — ${x.nome}`).join("\n") || "Nenhum participante apto.");
+    } catch(error) { text("drawPoolCount", "Consulta indisponível"); text("drawPool", errorText(error)); }
+}
+$("refreshDrawPool").onclick = safe(loadDrawPool);
 function updateDrawFields() {
 
     const weekly = true;
 
-    $("weekField").hidden = !weekly;
+    $("weekField").hidden = true;
     $("monthField").hidden = weekly;
 
-    $("drawWeek").required = weekly;
+    $("drawWeek").required = false;
     $("drawMonth").required = !weekly;
 
     const prizes = configuredPrizes();
@@ -3156,22 +3203,21 @@ function updateDrawFields() {
         ? prizes.map((p, i) => `${i + 1}º prêmio: ${p}`).join("\n")
         : "Configure os prêmios oficiais.";
 
-    if (state.automation?.ativo !== true) {
-        message += "\nAutomação desabilitada. O sorteador atual depende dela.";
-    }
-
-    if (state.config?.sorteios_habilitados !== true) {
-        message += "\nSorteios não autorizados no banco.";
-    }
-
-    message += "\nExecução oficial bloqueada nesta versão até a instalação e validação do backend de evento único semanal.";
+    const motor = state.motor?.validado === true;
+    const authorized = state.config?.sorteios_habilitados === true;
+    const realPrizes = valid && prizes.every(p => !/^informar\b/i.test(p.trim()));
+    if (!motor) message += "\nMotor manual não instalado ou ainda não validado.";
+    if (!authorized) message += "\nSorteios não autorizados no banco.";
+    message += "\nModo manual: qualquer dia e horário, sem intervalo mínimo.";
+    if (!realPrizes) message += "\nInforme os prêmios reais.";
+    if (state.automation?.ativo === true) message += "\nDesligue a automação para usar o motor manual 10.1.";
+    if (state.automation?.ativo !== true) message += "\nAutomação desligada. Modo manual independente, após validação do motor.";
     text("drawPrizes", message);
-
-    $("drawButton").disabled =
-        true;
+    $("drawButton").disabled = !state.authorized || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false;
 }
 
 $("drawType").onchange = updateDrawFields;
+$("drawWeek").onchange = updateDrawFields;
 
 async function waitPresentation() {
 
@@ -3227,17 +3273,8 @@ $("drawForm").addEventListener("submit", async event => {
     if (!state.authorized || state.drawBusy || $("drawButton").disabled) return;
 
     const type = $("drawType").value;
-    const weekly = true;
-    const start = weekly ? $("drawWeek").value : null;
-
-    if (weekly && (!start || weekStart(start) !== start)) {
-        text("drawMessage", "Selecione uma segunda-feira.");
-        return;
-    }
-
-    const campaign = weekly
-        ? addDays(start, 6).slice(0, 7) + "-01"
-        : $("drawMonth").value + "-01";
+    const start = today();
+    const campaign = today().slice(0, 7) + "-01";
 
     const prizes = configuredPrizes();
 
@@ -3252,6 +3289,7 @@ $("drawForm").addEventListener("submit", async event => {
     try {
 
         await waitPresentation();
+        await loadDrawPool();
 
         text("drawMessage", "Consultando resultado oficial...");
 
@@ -3268,6 +3306,7 @@ $("drawForm").addEventListener("submit", async event => {
         }
 
         state.lastDraw = data;
+        await loadDrawPool();
 
         $("replayDraw").disabled = false;
 
@@ -3331,20 +3370,56 @@ $("replayDraw").onclick = safe(async () => {
     }
 });
 
-$("fullscreen").onclick = async () => {
+$("fullscreen").addEventListener("click", async () => {
+    const frame = $("presentation");
+
+    if (!frame) return;
 
     try {
-
-        if (!document.fullscreenElement) {
-            await $("presentation").requestFullscreen();
-        } else {
-            await document.exitFullscreen();
+        if (typeof frame.requestFullscreen === "function") {
+            await frame.requestFullscreen();
+            return;
         }
 
+        if (typeof frame.webkitRequestFullscreen === "function") {
+            await frame.webkitRequestFullscreen();
+            return;
+        }
     } catch (error) {
-        notify(errorText(error));
+        console.warn("Tela cheia nativa indisponível:", error);
     }
-};
+
+    frame.classList.add("fullscreen-fallback");
+    document.body.classList.add("presentation-open");
+
+    if (document.getElementById("closeFullscreen")) return;
+
+    const close = document.createElement("button");
+
+    close.id = "closeFullscreen";
+    close.type = "button";
+    close.className = "fullscreen-close";
+    close.textContent = "✕ Fechar";
+
+    function exitFullscreen() {
+        frame.classList.remove("fullscreen-fallback");
+        document.body.classList.remove("presentation-open");
+        close.remove();
+
+        document.removeEventListener("keydown", handleEscape);
+    }
+
+    function handleEscape(event) {
+        if (event.key === "Escape") {
+            exitFullscreen();
+        }
+    }
+
+    close.addEventListener("click", exitFullscreen);
+    document.addEventListener("keydown", handleEscape);
+
+    document.body.appendChild(close);
+});
 
 /* =========================================
    GRAVACAO DE TELA
