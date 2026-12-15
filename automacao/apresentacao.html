@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots"
+        content="noindex, nofollow, noarchive">
+
+    <meta name="theme-color" content="#080809">
+
+    <title>OK.SPIT | Apresentação Oficial</title>
+
+    <style>
+
+        /* ==========================================
+           OK.SPIT - APRESENTACAO AUTOMATICA
+           S7 SYSTEMS
+        ========================================== */
+
+        :root {
+
+            --background: #080809;
+            --surface: #121214;
+            --orange: #ff7300;
+            --orange-light: #ff9d42;
+            --gold: #ffd18a;
+            --white: #ffffff;
+            --muted: #a3a3aa;
+
+        }
+
+        * {
+
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        html,
+        body {
+
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            color: var(--white);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+        }
+
+        body {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        button {
+
+            font: inherit;
+            cursor: pointer;
+
+        }
+
+        [hidden] {
+
+            display: none !important;
+
+        }
+
+        /* ==========================================
+           PALCO VERTICAL
+        ========================================== */
+
+        #viewport {
+
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+
+        }
+
+        #stage {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 1080px;
+            height: 1920px;
+
+            transform-origin: top left;
+
+            overflow: hidden;
+            isolation: isolate;
+
+            background:
+
+                radial-gradient(
+                    ellipse at 50% 35%,
+                    rgba(255, 115, 0, .14),
+                    transparent 48%
+                ),
+
+                linear-gradient(
+                    165deg,
+                    #111113,
+                    #080809 55%,
+                    #100b07
+                );
+
+        }
+
+        /* ==========================================
+           AMBIENTE VISUAL
+        ========================================== */
+
+        .ambient {
+
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+
+        }
+
+        .ambient-grid {
+
+            position: absolute;
+            inset: 0;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 90px 90px;
+
+            mask-image: linear-gradient(
+                transparent,
+                black,
+                transparent
+            );
+
+        }
+
+        .glow {
+
+            position: absolute;
+
+            width: 900px;
+            height: 900px;
+
+            border-radius: 50%;
+
+            background: rgba(255,115,0,.12);
+
+            filter: blur(150px);
+
+            animation: glowMove 12s
+                ease-in-out infinite alternate;
+
+        }
+
+        .glow-one {
+
+            top: -400px;
+            right: -400px;
+
+        }
+
+        .glow-two {
+
+            bottom: -400px;
+            left: -400px;
+
+        }
+
+        .orbit {
+
+            position: absolute;
+
+            width: 1050px;
+            height: 1050px;
+
+            top: 420px;
+            left: 15px;
+
+            border: 1px solid
+                rgba(255,155,50,.12);
+
+            border-radius: 50%;
+
+            animation: orbitPulse 7s
+                ease-in-out infinite;
+
+        }
+
+        .orbit-two {
+
+            transform: scale(.82);
+
+            animation-delay: -3s;
+
+        }
+
+        #particles,
+        #confetti {
+
+            position: absolute;
+            inset: 0;
+
+            width: 1080px;
+            height: 1920px;
+
+            pointer-events: none;
+
+        }
+
+        #particles {
+
+            z-index: -1;
+
+        }
+
+        #confetti {
+
+            z-index: 90;
+
+        }
+
+        /* ==========================================
+           CABECALHO
+        ========================================== */
+
+        .topbar {
+
+            position: absolute;
+
+            top: 110px;
+            left: 75px;
+            right: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            z-index: 20;
+
+        }
+
+        .top-label {
+
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 5px;
+
+            color: var(--muted);
+
+        }
+
+        .official-label {
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            color: var(--orange-light);
+
+        }
+
+        .official-dot {
+
+            width: 13px;
+            height: 13px;
+
+            border-radius: 50%;
+
+            background: var(--orange);
+
+            box-shadow: 0 0 25px var(--orange);
+
+            animation: pulse 1.5s infinite;
+
+        }
+
+        /* ==========================================
+           LOGOTIPO
+        ========================================== */
+
+        .brand {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+        }
+
+        .brand-logo {
+
+            width: 330px;
+            height: 210px;
+
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 15px 45px rgba(255,115,0,.20)
+            );
+
+        }
+
+        .brand-fallback {
+
+            font-size: 105px;
+            font-weight: 950;
+            letter-spacing: -8px;
+
+        }
+
+        .brand-fallback span {
+
+            color: var(--orange);
+
+        }
+
+        .brand-caption {
+
+            font-size: 22px;
+            letter-spacing: 10px;
+
+            color: var(--gold);
+
+            font-weight: 800;
+
+            margin-top: 20px;
+
+        }
+
+        /* ==========================================
+           CENAS
+        ========================================== */
+
+        .scene {
+
+            position: absolute;
+
+            top: 190px;
+            bottom: 200px;
+
+            left: 70px;
+            right: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            opacity: 0;
+
+            transform: translateY(35px)
+                scale(.98);
+
+            transition:
+
+                opacity .65s ease,
+                transform .65s ease;
+
+            pointer-events: none;
+
+        }
+
+        .scene.active {
+
+            opacity: 1;
+
+            transform: translateY(0)
+                scale(1);
+
+            pointer-events: auto;
+
+        }
+
+        .eyebrow {
+
+            color: var(--orange-light);
+
+            font-size: 25px;
+            font-weight: 800;
+
+            letter-spacing: 7px;
+
+            text-transform: uppercase;
+
+        }
+
+        .headline {
+
+            font-size: 90px;
+            font-weight: 950;
+
+            line-height: 1.03;
+
+            letter-spacing: -4px;
+
+            text-transform: uppercase;
+
+        }
+
+        .gradient-text {
+
+            background: linear-gradient(
+
+                135deg,
+                #fff0d5,
+                #ffb44f,
+                #ff7300
+
+            );
+
+            background-clip: text;
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+        }
+
+        .description {
+
+            color: var(--muted);
+
+            font-size: 32px;
+            line-height: 1.5;
+
+            max-width: 850px;
+
+        }
+
+        .divider {
+
+            width: 130px;
+            height: 5px;
+
+            border-radius: 20px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--orange),
+                transparent
+            );
+
+            margin: 45px auto;
+
+        }
+
+        /* ==========================================
+           ABERTURA
+        ========================================== */
+
+        .intro-title {
+
+            margin-top: 90px;
+
+        }
+
+        .intro-description {
+
+            margin-top: 35px;
+
+        }
+
+        .period-chip {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 75px;
+
+            padding: 20px 35px;
+
+            border: 1px solid
+                rgba(255,115,0,.3);
+
+            border-radius: 100px;
+
+            background: rgba(255,115,0,.08);
+
+            font-size: 27px;
+            font-weight: 700;
+
+            color: var(--gold);
+
+            margin-top: 60px;
+
+        }
+
+        /* ==========================================
+           INFORMACOES
+        ========================================== */
+
+        .info-grid {
+
+            width: 100%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+
+            margin-top: 65px;
+
+        }
+
+        .info-card {
+
+            background: linear-gradient(
+                145deg,
+                #1c1b1a,
+                #111113
+            );
+
+            border: 1px solid
+                rgba(255,255,255,.09);
+
+            border-radius: 38px;
+
+            padding: 55px 25px;
+
+        }
+
+        .info-value {
+
+            font-size: 95px;
+            font-weight: 950;
+
+            color: var(--gold);
+
+        }
+
+        .info-label {
+
+            font-size: 25px;
+            font-weight: 700;
+
+            color: var(--muted);
+
+            margin-top: 15px;
+
+        }
+
+        .security-note {
+
+            margin-top: 55px;
+
+            padding: 30px;
+
+            border-radius: 24px;
+
+            background: rgba(255,255,255,.025);
+
+            font-size: 26px;
+
+            color: var(--muted);
+
+            line-height: 1.5;
+
+        }
+
+        /* ==========================================
+           CONTAGEM REGRESSIVA
+        ========================================== */
+
+        .countdown-ring {
+
+            position: relative;
+
+            width: 590px;
+            height: 590px;
+
+            margin: 65px 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 2px solid
+                rgba(255,115,0,.2);
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle,
+                rgba(255,115,0,.12),
+                transparent 70%
+            );
+
+        }
+
+        .countdown-ring::before {
+
+            content: "";
+
+            position: absolute;
+            inset: 18px;
+
+            border: 8px solid transparent;
+
+            border-top-color: var(--orange);
+            border-right-color: var(--gold);
+
+            border-radius: 50%;
+
+            animation: spin 2s linear infinite;
+
+        }
+
+        #countdownNumber {
+
+            font-size: 300px;
+            font-weight: 950;
+
+            color: var(--gold);
+
+            text-shadow: 0 0 80px
+                rgba(255,115,0,.35);
+
+            font-variant-numeric: tabular-nums;
+
+        }
+
+        /* ==========================================
+           BILHETE PREMIADO
+        ========================================== */
+
+        .draw-position {
+
+            font-size: 30px;
+            font-weight: 900;
+
+            letter-spacing: 6px;
+
+            color: var(--gold);
+
+            margin-bottom: 35px;
+
+        }
+
+        .ticket {
+
+            position: relative;
+
+            width: 900px;
+
+            padding: 65px 40px;
+
+            margin: 65px 0 40px;
+
+            border-radius: 50px;
+
+            color: #341900;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #fff0ce,
+
+                #ffd18a 25%,
+
+                #ffae42 55%,
+
+                #ff7300
+
+            );
+
+            box-shadow:
+
+                0 40px 100px rgba(255,115,0,.18),
+
+                inset 0 2px 0 rgba(255,255,255,.7);
+
+            overflow: hidden;
+
+        }
+
+        .ticket::before,
+        .ticket::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 65px;
+            height: 65px;
+
+            border-radius: 50%;
+
+            top: 50%;
+
+            background: #100d0a;
+
+            transform: translateY(-50%);
+
+        }
+
+        .ticket::before {
+
+            left: -32px;
+
+        }
+
+        .ticket::after {
+
+            right: -32px;
+
+        }
+
+        .ticket-shine {
+
+            position: absolute;
+
+            top: -50%;
+            left: -100%;
+
+            width: 60%;
+            height: 200%;
+
+            background: linear-gradient(
+
+                90deg,
+
+                transparent,
+
+                rgba(255,255,255,.30),
+
+                transparent
+
+            );
+
+            transform: rotate(25deg);
+
+            animation: shine 5s infinite;
+
+        }
+
+        .ticket-label {
+
+            font-size: 26px;
+            font-weight: 900;
+
+            letter-spacing: 6px;
+
+        }
+
+        #luckyNumber {
+
+            position: relative;
+
+            font-size: 220px;
+            font-weight: 950;
+
+            letter-spacing: 13px;
+
+            line-height: 1.3;
+
+            font-variant-numeric: tabular-nums;
+
+        }
+
+        .ticket-footer {
+
+            padding-top: 28px;
+
+            border-top: 3px dashed
+                rgba(60,25,0,.35);
+
+            font-size: 24px;
+            font-weight: 800;
+
+            letter-spacing: 5px;
+
+        }
+
+        .winner-card {
+
+            width: 100%;
+
+            padding: 45px 35px;
+
+            background: rgba(255,115,0,.055);
+
+            border: 1px solid
+                rgba(255,115,0,.25);
+
+            border-radius: 35px;
+
+            transition: .4s ease;
+
+        }
+
+        .winner-card.revealed {
+
+            background: rgba(255,115,0,.12);
+
+            border-color: var(--orange);
+
+            box-shadow: 0 0 65px
+                rgba(255,115,0,.12);
+
+            animation: reveal .65s ease;
+
+        }
+
+        #winnerName {
+
+            font-size: 70px;
+            font-weight: 950;
+
+            overflow-wrap: anywhere;
+
+            line-height: 1.1;
+
+        }
+
+        #winnerPrize {
+
+            font-size: 33px;
+            font-weight: 700;
+
+            line-height: 1.3;
+
+            color: var(--gold);
+
+            margin-top: 25px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        #drawMessage {
+
+            margin-top: 40px;
+
+            font-size: 26px;
+
+            color: var(--muted);
+
+        }
+
+        .rolling {
+
+            animation: rollingPulse .15s
+                ease-in-out infinite alternate;
+
+        }
+
+        .winning-ticket {
+
+            animation: winningTicket .7s
+                ease-out;
+
+        }
+
+        /* ==========================================
+           RESULTADOS FINAIS
+        ========================================== */
+
+        #finalResults {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 25px;
+
+            width: 100%;
+
+            margin: 50px 0;
+
+        }
+
+        .result-card {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            text-align: left;
+
+            padding: 40px;
+
+            background: linear-gradient(
+
+                135deg,
+
+                rgba(255,115,0,.12),
+
+                rgba(255,255,255,.025)
+
+            );
+
+            border: 1px solid
+                rgba(255,115,0,.25);
+
+            border-radius: 35px;
+
+        }
+
+        .result-number {
+
+            min-width: 245px;
+
+            padding: 28px 15px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            background: linear-gradient(
+                135deg,
+                var(--gold),
+                var(--orange)
+            );
+
+            color: #351800;
+
+            font-size: 65px;
+            font-weight: 950;
+
+            font-variant-numeric: tabular-nums;
+
+        }
+
+        .result-details {
+
+            flex: 1;
+
+            min-width: 0;
+
+        }
+
+        .result-position {
+
+            font-size: 22px;
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+            color: var(--orange-light);
+
+        }
+
+        .result-name {
+
+            margin-top: 12px;
+
+            font-size: 42px;
+            font-weight: 900;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .result-prize {
+
+            font-size: 27px;
+
+            color: var(--gold);
+
+            margin-top: 12px;
+
+            line-height: 1.3;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .final-message {
+
+            font-size: 36px;
+            font-weight: 700;
+
+            line-height: 1.5;
+
+            color: var(--white);
+
+        }
+
+        /* ==========================================
+           RODAPE
+        ========================================== */
+
+        .footer {
+
+            position: absolute;
+
+            left: 75px;
+            right: 75px;
+
+            bottom: 110px;
+
+            text-align: center;
+
+        }
+
+        .progress-track {
+
+            width: 100%;
+            height: 5px;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            background: rgba(255,255,255,.08);
+
+            margin-bottom: 30px;
+
+        }
+
+        #progressBar {
+
+            height: 100%;
+            width: 0;
+
+            background: linear-gradient(
+                90deg,
+                var(--orange),
+                var(--gold)
+            );
+
+            box-shadow: 0 0 20px var(--orange);
+
+        }
+
+        .footer-brand {
+
+            font-size: 23px;
+
+            font-weight: 700;
+
+            letter-spacing: 5px;
+
+            color: var(--muted);
+
+        }
+
+        .footer-brand strong {
+
+            color: var(--orange-light);
+
+        }
+
+        /* ==========================================
+           MODO DE ESPERA E DEMONSTRACAO
+        ========================================== */
+
+        .waiting-title {
+
+            font-size: 65px;
+            font-weight: 900;
+
+            margin: 70px 0 30px;
+
+        }
+
+        .demo-button {
+
+            margin-top: 50px;
+
+            padding: 28px 50px;
+
+            border: none;
+
+            border-radius: 25px;
+
+            background: var(--orange);
+
+            color: #080809;
+
+            font-size: 30px;
+            font-weight: 900;
+
+        }
+
+        .demo-watermark {
+
+            position: absolute;
+
+            z-index: 100;
+
+            top: 170px;
+            left: 0;
+            right: 0;
+
+            padding: 18px;
+
+            background: #ffd18a;
+
+            color: #211000;
+
+            font-size: 24px;
+            font-weight: 900;
+
+            letter-spacing: 4px;
+
+            text-align: center;
+
+        }
+
+        #errorMessage {
+
+            max-width: 850px;
+
+            color: #ff9999;
+
+            font-size: 30px;
+
+            line-height: 1.5;
+
+            margin-top: 35px;
+
+        }
+
+        /* ==========================================
+           ANIMACOES
+        ========================================== */
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        @keyframes pulse {
+
+            50% {
+                opacity: .4;
+            }
+
+        }
+
+        @keyframes glowMove {
+
+            to {
+
+                transform:
+                    translate(130px, 180px)
+                    scale(1.2);
+
+            }
+
+        }
+
+        @keyframes orbitPulse {
+
+            50% {
+
+                opacity: .3;
+
+            }
+
+        }
+
+        @keyframes shine {
+
+            0%,
+            55% {
+
+                left: -100%;
+
+            }
+
+            100% {
+
+                left: 160%;
+
+            }
+
+        }
+
+        @keyframes rollingPulse {
+
+            from {
+                opacity: .65;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+        @keyframes reveal {
+
+            0% {
+
+                transform: scale(.93);
+
+            }
+
+            60% {
+
+                transform: scale(1.025);
+
+            }
+
+            100% {
+
+                transform: scale(1);
+
+            }
+
+        }
+
+        @keyframes winningTicket {
+
+            0% {
+
+                transform: scale(.96);
+
+            }
+
+            50% {
+
+                transform: scale(1.04);
+
+                filter: brightness(1.25);
+
+            }
+
+            100% {
+
+                transform: scale(1);
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .glow,
+            .orbit,
+            .official-dot,
+            .ticket-shine,
+            .countdown-ring::before,
+            .rolling,
+            .winning-ticket,
+            .winner-card.revealed {
+
+                animation: none !important;
+
+            }
+
+            .scene {
+
+                transition: none;
+
+            }
+
+        }
+
+    #finalResults:has(.result-card:nth-child(4)) { gap: 12px; margin: 20px 0; }
+#finalResults:has(.result-card:nth-child(4)) .result-card { padding: 20px; gap: 20px; }
+#finalResults:has(.result-card:nth-child(4)) .result-number { min-width: 190px; font-size: 48px; padding: 18px 10px; }
+#finalResults:has(.result-card:nth-child(4)) .result-name { line-height: 1.05; }
+</style>
+
+</head>
+
+<body>
+
+    <div id="viewport">
+
+        <main id="stage">
+
+            <!-- AMBIENTE -->
+
+            <div class="ambient">
+
+                <div class="ambient-grid"></div>
+
+                <div class="glow glow-one"></div>
+
+                <div class="glow glow-two"></div>
+
+                <div class="orbit"></div>
+
+                <div class="orbit orbit-two"></div>
+
+            </div>
+
+            <canvas
+                id="particles"
+                width="1080"
+                height="1920">
+            </canvas>
+
+            <canvas
+                id="confetti"
+                width="1080"
+                height="1920">
+            </canvas>
+
+            <!-- CABECALHO -->
+
+            <header class="topbar">
+
+                <span class="top-label">
+                    CLUBE DA SORTE
+                </span>
+
+                <span class="official-label">
+
+                    <span class="official-dot"></span>
+
+                    <span id="officialLabel">
+                        APRESENTAÇÃO
+                    </span>
+
+                </span>
+
+            </header>
+
+            <div
+                id="demoWatermark"
+                class="demo-watermark"
+                hidden>
+
+                DEMONSTRAÇÃO — SEM VALIDADE
+
+            </div>
+
+            <!-- CENA 0: AGUARDANDO -->
+
+            <section
+                id="sceneWaiting"
+                class="scene active">
+
+                <div class="brand">
+
+                    <img
+                        class="brand-logo"
+                        src="../img/logo-ok-spit.png"
+                        alt="OK.SPIT">
+
+                    <div
+                        class="brand-fallback"
+                        hidden>
+
+                        OK<span>.</span>SPIT
+
+                    </div>
+
+                </div>
+
+                <h1 class="waiting-title">
+
+                    Apresentação oficial
+
+                </h1>
+
+                <p class="description">
+
+                    Aguardando os resultados
+                    registrados pelo servidor.
+
+                </p>
+
+                <button
+                    id="demoButton"
+                    class="demo-button"
+                    type="button">
+
+                    Testar demonstração
+
+                </button>
+
+                <p id="errorMessage"></p>
+
+            </section>
+
+            <!-- CENA 1: ABERTURA -->
+
+            <section
+                id="sceneIntro"
+                class="scene">
+
+                <div class="brand">
+
+                    <img
+                        class="brand-logo"
+                        src="../img/logo-ok-spit.png"
+                        alt="OK.SPIT">
+
+                    <div
+                        class="brand-fallback"
+                        hidden>
+
+                        OK<span>.</span>SPIT
+
+                    </div>
+
+                    <div class="brand-caption">
+
+                        CLUBE DA SORTE
+
+                    </div>
+
+                </div>
+
+                <h1
+                    id="introTitle"
+                    class="headline intro-title gradient-text">
+
+                    SORTEIO<br>SEMANAL
+
+                </h1>
+
+                <p class="description intro-description">
+
+                    Uma nova chance a cada sete dias.
+                    A sorte pode ser sua.
+
+                </p>
+
+                <div
+                    id="introPeriod"
+                    class="period-chip">
+
+                    Período da campanha
+
+                </div>
+
+            </section>
+
+            <!-- CENA 2: INFORMACOES -->
+
+            <section
+                id="sceneInfo"
+                class="scene">
+
+                <div class="eyebrow">
+
+                    CLUBE DA SORTE
+
+                </div>
+
+                <div class="divider"></div>
+
+                <h2 class="headline">
+
+                    TUDO<br>
+
+                    <span class="gradient-text">
+
+                        PRONTO!
+
+                    </span>
+
+                </h2>
+
+                <div class="info-grid">
+
+                    <article class="info-card">
+
+                        <div
+                            id="eligibleCount"
+                            class="info-value">
+
+                            0
+
+                        </div>
+
+                        <div class="info-label">
+
+                            Participantes elegíveis
+
+                        </div>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <div
+                            id="winnerCount"
+                            class="info-value">
+
+                            0
+
+                        </div>
+
+                        <div class="info-label">
+
+                            Ganhadores
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="security-note">
+
+                    Resultados registrados pelo
+                    sistema conforme os critérios
+                    de participação.
+
+                </div>
+
+            </section>
+
+            <!-- CENA 3: CONTAGEM -->
+
+            <section
+                id="sceneCountdown"
+                class="scene">
+
+                <div class="eyebrow">
+
+                    CHEGOU A HORA
+
+                </div>
+
+                <h2
+                    class="headline"
+                    style="margin-top: 30px">
+
+                    PREPARE-SE
+
+                </h2>
+
+                <div class="countdown-ring">
+
+                    <div id="countdownNumber">
+
+                        5
+
+                    </div>
+
+                </div>
+
+                <p class="description">
+
+                    Vamos conhecer os ganhadores!
+
+                </p>
+
+            </section>
+
+            <!-- CENA 4: GANHADORES -->
+
+            <section
+                id="sceneDraw"
+                class="scene">
+
+                <div
+                    id="drawPosition"
+                    class="draw-position">
+
+                    1º GANHADOR
+
+                </div>
+
+                <h2
+                    id="drawHeadline"
+                    class="headline gradient-text">
+
+                    NÚMERO<br>DA SORTE
+
+                </h2>
+
+                <div
+                    id="ticket"
+                    class="ticket">
+
+                    <div class="ticket-shine"></div>
+
+                    <div class="ticket-label">
+
+                        NÚMERO PREMIADO
+
+                    </div>
+
+                    <div id="luckyNumber">
+
+                        0000
+
+                    </div>
+
+                    <div class="ticket-footer">
+
+                        OK.SPIT — CLUBE DA SORTE
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="winnerCard"
+                    class="winner-card">
+
+                    <div id="winnerName">
+
+                        Quem será?
+
+                    </div>
+
+                    <div id="winnerPrize">
+
+                        Revelação em instantes
+
+                    </div>
+
+                </div>
+
+                <p id="drawMessage">
+
+                    Revelando número premiado...
+
+                </p>
+
+            </section>
+
+            <!-- CENA 5: RESULTADO FINAL -->
+
+            <section
+                id="sceneFinal"
+                class="scene">
+
+                <div class="eyebrow">
+
+                    RESULTADO DO SORTEIO
+
+                </div>
+
+                <div class="divider"></div>
+
+                <h2 class="headline gradient-text">
+
+                    PARABÉNS!
+
+                </h2>
+
+                <div id="finalResults"></div>
+
+                <p class="final-message">
+
+                    Obrigado a todos que participam
+                    do Clube da Sorte OK.SPIT.
+
+                </p>
+
+                <p
+                    id="finalPeriod"
+                    class="description"
+                    style="margin-top: 35px">
+                </p>
+
+            </section>
+
+            <!-- CENA 6: ENCERRAMENTO -->
+
+            <section
+                id="sceneOutro"
+                class="scene">
+
+                <div class="brand">
+
+                    <img
+                        class="brand-logo"
+                        src="../img/logo-ok-spit.png"
+                        alt="OK.SPIT">
+
+                    <div
+                        class="brand-fallback"
+                        hidden>
+
+                        OK<span>.</span>SPIT
+
+                    </div>
+
+                    <div class="brand-caption">
+
+                        CLUBE DA SORTE
+
+                    </div>
+
+                </div>
+
+                <h2
+                    class="headline gradient-text"
+                    style="margin-top: 80px">
+
+                    A PRÓXIMA<br>
+
+                    CHANCE<br>
+
+                    PODE SER SUA.
+
+                </h2>
+
+                <div class="divider"></div>
+
+                <p class="description">
+
+                    Continue participando!
+
+                </p>
+
+                <p
+                    class="eyebrow"
+                    style="margin-top: 50px">
+
+                    @OK.SPIT
+
+                </p>
+
+            </section>
+
+            <!-- RODAPE -->
+
+            <footer class="footer">
+
+                <div class="progress-track">
+
+                    <div id="progressBar"></div>
+
+                </div>
+
+                <div class="footer-brand">
+
+                    CRIADO POR
+
+                    <strong>@S7SYSTEMS</strong>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        "use strict";
+
+        /* ==========================================
+           01. CONFIGURACOES
+        ========================================== */
+
+        const CONFIG = Object.freeze({
+
+            width: 1080,
+
+            height: 1920,
+
+            fps: 30,
+
+            timing: {
+
+                intro: 5000,
+
+                info: 5000,
+
+                countdown: 5000,
+
+                rolling: 4000,
+
+                reveal: 5000,
+
+                final: 8000,
+
+                outro: 4000
+
+            }
+
+        });
+
+        const $ = id =>
+            document.getElementById(id);
+
+        const sleep = ms =>
+            new Promise(resolve =>
+                setTimeout(resolve, ms)
+            );
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        let running = false;
+
+        let progressFrame = null;
+
+        let audioContext = null;
+
+        let audioEnabled = false;
+
+        window.__OKSPIT_READY__ = false;
+
+        window.__OKSPIT_FINISHED__ = false;
+
+        window.__OKSPIT_ERROR__ = null;
+
+        window.__OKSPIT_STATE__ = "loading";
+
+        /* ==========================================
+           02. DIMENSIONAMENTO
+        ========================================== */
+
+        function resizeStage() {
+
+            const scale = Math.min(
+
+                window.innerWidth / CONFIG.width,
+
+                window.innerHeight / CONFIG.height
+
+            );
+
+            $("viewport").style.width =
+                `${CONFIG.width * scale}px`;
+
+            $("viewport").style.height =
+                `${CONFIG.height * scale}px`;
+
+            $("stage").style.transform =
+                `scale(${scale})`;
+
+        }
+
+        window.addEventListener(
+            "resize",
+            resizeStage
+        );
+
+        resizeStage();
+
+        /* ==========================================
+           03. LOGOTIPO E FALLBACK
+        ========================================== */
+
+        function fallbackLogo(img) {
+
+            img.hidden = true;
+
+            const fallback =
+                img.parentElement.querySelector(
+                    ".brand-fallback"
+                );
+
+            if (fallback) {
+
+                fallback.hidden = false;
+
+            }
+
+        }
+
+        document.querySelectorAll(
+            ".brand-logo"
+        ).forEach(img => {
+
+            img.addEventListener(
+                "error",
+                () => fallbackLogo(img)
+            );
+
+            if (
+                img.complete &&
+                img.naturalWidth === 0
+            ) {
+
+                fallbackLogo(img);
+
+            }
+
+        });
+
+        /* ==========================================
+           04. PARTICULAS
+        ========================================== */
+
+        const particleCanvas = $("particles");
+
+        const particleCtx =
+            particleCanvas.getContext("2d");
+
+        const particles = Array.from(
+
+            { length: 85 },
+
+            () => ({
+
+                x: Math.random() * CONFIG.width,
+
+                y: Math.random() * CONFIG.height,
+
+                size: 1 + Math.random() * 3,
+
+                speed: .2 + Math.random() * .65,
+
+                opacity: .1 + Math.random() * .45
+
+            })
+
+        );
+
+        function animateParticles() {
+
+            particleCtx.clearRect(
+
+                0,
+                0,
+                CONFIG.width,
+                CONFIG.height
+
+            );
+
+            for (const p of particles) {
+
+                particleCtx.beginPath();
+
+                particleCtx.arc(
+
+                    p.x,
+                    p.y,
+                    p.size,
+                    0,
+                    Math.PI * 2
+
+                );
+
+                particleCtx.fillStyle =
+                    `rgba(255,170,65,${p.opacity})`;
+
+                particleCtx.fill();
+
+                if (!reducedMotion) {
+
+                    p.y -= p.speed;
+
+                    if (p.y < -10) {
+
+                        p.y = CONFIG.height + 10;
+
+                    }
+
+                }
+
+            }
+
+            if (!reducedMotion) {
+
+                requestAnimationFrame(
+                    animateParticles
+                );
+
+            }
+
+        }
+
+        animateParticles();
+
+        /* ==========================================
+           05. CONFETES
+        ========================================== */
+
+        const confettiCanvas = $("confetti");
+
+        const confettiCtx =
+            confettiCanvas.getContext("2d");
+
+        const confettiPieces = [];
+
+        let confettiRunning = false;
+
+        function launchConfetti() {
+
+            if (reducedMotion) return;
+
+            const colors = [
+
+                "#ff7300",
+
+                "#ffd18a",
+
+                "#ffffff",
+
+                "#ffb44f",
+
+                "#ffdfaa"
+
+            ];
+
+            for (let i = 0; i < 180; i++) {
+
+                confettiPieces.push({
+
+                    x: CONFIG.width / 2,
+
+                    y: 600,
+
+                    vx: (Math.random() - .5) * 30,
+
+                    vy: -8 - Math.random() * 24,
+
+                    gravity: .35 + Math.random() * .2,
+
+                    size: 5 + Math.random() * 12,
+
+                    rotation: Math.random() * 360,
+
+                    rotationSpeed:
+                        (Math.random() - .5) * 15,
+
+                    color:
+                        colors[
+                            Math.floor(
+                                Math.random() *
+                                colors.length
+                            )
+                        ],
+
+                    life: 1
+
+                });
+
+            }
+
+            if (!confettiRunning) {
+
+                confettiRunning = true;
+
+                animateConfetti();
+
+            }
+
+        }
+
+        function animateConfetti() {
+
+            confettiCtx.clearRect(
+
+                0,
+                0,
+                CONFIG.width,
+                CONFIG.height
+
+            );
+
+            for (
+                let i = confettiPieces.length - 1;
+                i >= 0;
+                i--
+            ) {
+
+                const p = confettiPieces[i];
+
+                p.x += p.vx;
+
+                p.y += p.vy;
+
+                p.vy += p.gravity;
+
+                p.rotation += p.rotationSpeed;
+
+                p.life -= .004;
+
+                if (
+                    p.life <= 0 ||
+                    p.y > CONFIG.height + 50
+                ) {
+
+                    confettiPieces.splice(i, 1);
+
+                    continue;
+
+                }
+
+                confettiCtx.save();
+
+                confettiCtx.globalAlpha =
+                    Math.max(0, p.life);
+
+                confettiCtx.translate(p.x, p.y);
+
+                confettiCtx.rotate(
+
+                    p.rotation * Math.PI / 180
+
+                );
+
+                confettiCtx.fillStyle = p.color;
+
+                confettiCtx.fillRect(
+
+                    -p.size / 2,
+
+                    -p.size / 2,
+
+                    p.size,
+
+                    p.size * .55
+
+                );
+
+                confettiCtx.restore();
+
+            }
+
+            if (confettiPieces.length > 0) {
+
+                requestAnimationFrame(
+                    animateConfetti
+                );
+
+            } else {
+
+                confettiRunning = false;
+
+            }
+
+        }
+
+        /* ==========================================
+           06. EFEITOS SONOROS ORIGINAIS
+        ========================================== */
+
+        async function initializeAudio(enabled) {
+
+            audioEnabled = enabled === true;
+
+            if (!audioEnabled) return;
+
+            try {
+
+                const AudioContextClass =
+
+                    window.AudioContext ||
+
+                    window.webkitAudioContext;
+
+                if (!AudioContextClass) return;
+
+                audioContext = new AudioContextClass();
+
+                if (
+                    audioContext.state === "suspended"
+                ) {
+
+                    await audioContext.resume();
+
+                }
+
+            } catch {
+
+                audioEnabled = false;
+
+            }
+
+        }
+
+        function tone(
+
+            frequency,
+
+            duration = .15,
+
+            volume = .06,
+
+            delay = 0
+
+        ) {
+
+            if (
+
+                !audioEnabled ||
+
+                !audioContext ||
+
+                audioContext.state !== "running"
+
+            ) return;
+
+            const oscillator =
+                audioContext.createOscillator();
+
+            const gain =
+                audioContext.createGain();
+
+            const start =
+                audioContext.currentTime + delay;
+
+            oscillator.type = "sine";
+
+            oscillator.frequency.value =
+                frequency;
+
+            gain.gain.setValueAtTime(
+                .001,
+                start
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+
+                volume,
+
+                start + .015
+
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+
+                .001,
+
+                start + duration
+
+            );
+
+            oscillator.connect(gain);
+
+            gain.connect(audioContext.destination);
+
+            oscillator.start(start);
+
+            oscillator.stop(start + duration + .02);
+
+        }
+
+        function playCountdownSound() {
+
+            tone(440, .18, .08);
+
+        }
+
+        function playRollingSound() {
+
+            tone(160, .055, .025);
+
+        }
+
+        function playWinnerSound() {
+
+            const notes = [
+
+                523.25,
+
+                659.25,
+
+                783.99,
+
+                1046.50
+
+            ];
+
+            notes.forEach((note, index) => {
+
+                tone(
+
+                    note,
+
+                    .55,
+
+                    .08,
+
+                    index * .13
+
+                );
+
+            });
+
+        }
+
+        /* ==========================================
+           07. VALIDACAO DOS DADOS
+        ========================================== */
+
+        function validDate(value) {
+
+            if (
+                typeof value !== "string" ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(value)
+            ) return false;
+
+            const date =
+                new Date(value + "T12:00:00Z");
+
+            return (
+
+                !Number.isNaN(date.getTime()) &&
+
+                date.toISOString().slice(0, 10)
+                    === value
+
+            );
+
+        }
+
+        function validatePayload(data) {
+
+            if (
+
+                !data ||
+
+                typeof data !== "object" ||
+
+                Array.isArray(data)
+
+            ) {
+
+                throw new Error(
+                    "Dados do sorteio inválidos."
+                );
+
+            }
+
+            const modalities = [
+
+                "semanal",
+
+                "geral",
+
+                "aniversariante",
+                "especial"
+
+            ];
+
+            if (
+                !modalities.includes(data.modalidade)
+            ) {
+
+                throw new Error(
+                    "Modalidade inválida."
+                );
+
+            }
+
+            if (
+
+                !validDate(data.periodo_inicio) ||
+
+                !validDate(data.periodo_fim) ||
+
+                data.periodo_inicio > data.periodo_fim
+
+            ) {
+
+                throw new Error(
+                    "Período do sorteio inválido."
+                );
+
+            }
+
+            if (
+                !Array.isArray(data.resultados)
+            ) {
+
+                throw new Error(
+                    "Resultados não encontrados."
+                );
+
+            }
+
+            const expectedCount =
+
+                data.modalidade === "especial" ? 4 : data.modalidade === "semanal" ? 2 : 1;
+
+            if (
+                data.resultados.length !== expectedCount
+            ) {
+
+                throw new Error(
+                    "Quantidade de ganhadores incorreta."
+                );
+
+            }
+
+            const eligible =
+                Number(data.total_elegiveis);
+
+            if (
+
+                !Number.isInteger(eligible) ||
+
+                eligible < expectedCount ||
+
+                eligible > 9999
+
+            ) {
+
+                throw new Error(
+                    "Quantidade de elegíveis inválida."
+                );
+
+            }
+
+            const usedNumbers = new Set();
+
+            const usedPositions = new Set();
+
+            const results = data.resultados.map(
+
+                item => {
+
+                    const number =
+                        Number(item.numero_da_sorte);
+
+                    const position =
+                        Number(item.posicao);
+
+                    const name =
+                        typeof item.nome_publico === "string"
+
+                        ? item.nome_publico.trim()
+
+                        : "";
+
+                    const prize =
+                        typeof item.premio === "string"
+
+                        ? item.premio.trim()
+
+                        : "";
+
+                    if (
+
+                        !Number.isInteger(number) ||
+
+                        number < 1 ||
+
+                        number > 9999 ||
+
+                        usedNumbers.has(number)
+
+                    ) {
+
+                        throw new Error(
+                            "Número da sorte inválido ou repetido."
+                        );
+
+                    }
+
+                    if (
+
+                        !Number.isInteger(position) ||
+
+                        position < 1 ||
+
+                        position > expectedCount ||
+
+                        usedPositions.has(position)
+
+                    ) {
+
+                        throw new Error(
+                            "Posição de ganhador inválida."
+                        );
+
+                    }
+
+                    if (
+
+                        !name ||
+
+                        name.length > 120 ||
+
+                        !prize ||
+
+                        prize.length > 300
+
+                    ) {
+
+                        throw new Error(
+                            "Nome ou prêmio inválido."
+                        );
+
+                    }
+
+                    usedNumbers.add(number);
+
+                    usedPositions.add(position);
+
+                    return Object.freeze({
+
+                        posicao: position,
+
+                        numero_da_sorte: number,
+
+                        nome_publico: name,
+
+                        premio: prize
+
+                    });
+
+                }
+
+            );
+
+            results.sort(
+
+                (a, b) =>
+                    a.posicao - b.posicao
+
+            );
+
+            return Object.freeze({
+
+                modalidade: data.modalidade,
+
+                periodo_inicio: data.periodo_inicio,
+
+                periodo_fim: data.periodo_fim,
+
+                total_elegiveis: eligible,
+
+                resultados: Object.freeze(results)
+
+            });
+
+        }
+
+        /* ==========================================
+           08. FORMATACAO
+        ========================================== */
+
+        function formatNumber(number) {
+
+            return String(number).padStart(4, "0");
+
+        }
+
+        function formatDate(value) {
+
+            const [year, month, day] =
+                value.split("-");
+
+            return `${day}/${month}/${year}`;
+
+        }
+
+        function formatPeriod(data) {
+
+            return (
+
+                formatDate(data.periodo_inicio) +
+
+                " — " +
+
+                formatDate(data.periodo_fim)
+
+            );
+
+        }
+
+        function getTitle(modality) {
+
+            const titles = {
+
+                semanal: "SORTEIO SEMANAL",
+                especial: "EVENTO ESPECIAL DO MÊS",
+
+                geral: "SORTEIO GERAL DO MÊS",
+
+                aniversariante:
+                    "SORTEIO DE ANIVERSARIANTES"
+
+            };
+
+            return titles[modality];
+
+        }
+
+        function fitText(element, max, min, maxHeight) {
+
+            let size = max;
+
+            element.style.fontSize = `${size}px`;
+
+            while (
+
+                element.scrollHeight > maxHeight &&
+
+                size > min
+
+            ) {
+
+                size -= 2;
+
+                element.style.fontSize =
+                    `${size}px`;
+
+            }
+
+        }
+
+        /* ==========================================
+           09. CONTROLE DE CENAS
+        ========================================== */
+
+        function showScene(id) {
+
+            document.querySelectorAll(
+                ".scene"
+            ).forEach(scene => {
+
+                scene.classList.toggle(
+
+                    "active",
+
+                    scene.id === id
+
+                );
+
+            });
+
+            window.__OKSPIT_STATE__ = id;
+
+        }
+
+        function getDuration(winnerCount) {
+
+            const t = CONFIG.timing;
+
+            return (
+
+                t.intro +
+
+                t.info +
+
+                t.countdown +
+
+                winnerCount *
+                    (t.rolling + t.reveal) +
+
+                t.final +
+
+                t.outro
+
+            );
+
+        }
+
+        function startProgress(duration) {
+
+            const started = performance.now();
+
+            function update(now) {
+
+                const percent = Math.min(
+
+                    100,
+
+                    ((now - started) / duration) * 100
+
+                );
+
+                $("progressBar").style.width =
+                    `${percent}%`;
+
+                if (running && percent < 100) {
+
+                    progressFrame =
+                        requestAnimationFrame(update);
+
+                }
+
+            }
+
+            progressFrame =
+                requestAnimationFrame(update);
+
+        }
+
+        /* ==========================================
+           10. CONTAGEM REGRESSIVA
+        ========================================== */
+
+        async function runCountdown() {
+
+            showScene("sceneCountdown");
+
+            for (let n = 5; n >= 1; n--) {
+
+                $("countdownNumber").textContent = n;
+
+                playCountdownSound();
+
+                await sleep(1000);
+
+            }
+
+        }
+
+        /* ==========================================
+           11. REVELAR GANHADOR
+        ========================================== */
+
+        async function revealWinner(winner, modality) {
+
+            const ticket = $("ticket");
+
+            const number = $("luckyNumber");
+
+            const winnerCard = $("winnerCard");
+
+            const name = $("winnerName");
+
+            const prize = $("winnerPrize");
+
+            ticket.classList.remove(
+                "winning-ticket"
+            );
+
+            winnerCard.classList.remove(
+                "revealed"
+            );
+
+            $("drawPosition").textContent =
+
+                (modality === "aniversariante" || (modality === "especial" && winner.posicao === 4))
+
+                    ? "ANIVERSARIANTE PREMIADO"
+
+                    : `${winner.posicao}º GANHADOR`;
+
+            $("drawHeadline").textContent =
+                "NÚMERO DA SORTE";
+
+            name.textContent = "Quem será?";
+
+            name.style.fontSize = "70px";
+
+            prize.textContent =
+                "Revelação em instantes";
+
+            prize.style.fontSize = "33px";
+
+            $("drawMessage").textContent =
+                "Revelando número premiado...";
+
+            number.textContent = "????";
+
+            showScene("sceneDraw");
+
+            number.classList.add("rolling");
+
+            /*
+             * IMPORTANTE:
+             *
+             * Estes digitos sao exclusivamente
+             * decorativos.
+             *
+             * Nao selecionam ganhadores.
+             *
+             * O resultado verdadeiro foi recebido
+             * do servidor antes da apresentacao.
+             */
+
+            let interval = null;
+
+            try {
+
+                if (!reducedMotion) {
+
+                    interval = setInterval(() => {
+
+                        const digits =
+                            Array.from(
+
+                                { length: 4 },
+
+                                () => Math.floor(
+                                    Math.random() * 10
+                                )
+
+                            ).join("");
+
+                        number.textContent = digits;
+
+                        playRollingSound();
+
+                    }, 85);
+
+                }
+
+                await sleep(
+                    CONFIG.timing.rolling
+                );
+
+            } finally {
+
+                if (interval !== null) {
+
+                    clearInterval(interval);
+
+                }
+
+            }
+
+            number.classList.remove("rolling");
+
+            // Resultado real registrado no banco.
+
+            number.textContent =
+                formatNumber(winner.numero_da_sorte);
+
+            name.textContent =
+                winner.nome_publico;
+
+            prize.textContent =
+                winner.premio;
+
+            fitText(name, 70, 32, 240);
+
+            fitText(prize, 33, 22, 260);
+
+            $("drawHeadline").textContent =
+                "PARABÉNS!";
+
+            $("drawMessage").textContent =
+                "Ganhador registrado pelo sistema";
+
+            ticket.classList.add(
+                "winning-ticket"
+            );
+
+            winnerCard.classList.add(
+                "revealed"
+            );
+
+            playWinnerSound();
+
+            launchConfetti();
+
+            await sleep(
+                CONFIG.timing.reveal
+            );
+
+        }
+
+        /* ==========================================
+           12. MONTAR RESULTADOS FINAIS
+        ========================================== */
+
+        function buildFinalResults(data) {
+
+            const container = $("finalResults");
+
+            container.replaceChildren();
+
+            for (const winner of data.resultados) {
+
+                const card =
+                    document.createElement("article");
+
+                card.className = "result-card";
+
+                const number =
+                    document.createElement("div");
+
+                number.className = "result-number";
+
+                number.textContent =
+                    formatNumber(
+                        winner.numero_da_sorte
+                    );
+
+                const details =
+                    document.createElement("div");
+
+                details.className = "result-details";
+
+                const position =
+                    document.createElement("div");
+
+                position.className = "result-position";
+
+                position.textContent =
+
+                    (data.modalidade === "aniversariante" || (data.modalidade === "especial" && winner.posicao === 4))
+
+                        ? "ANIVERSARIANTE"
+
+                        : `${winner.posicao}º GANHADOR`;
+
+                const name =
+                    document.createElement("div");
+
+                name.className = "result-name";
+
+                name.textContent =
+                    winner.nome_publico;
+
+                const prize =
+                    document.createElement("div");
+
+                prize.className = "result-prize";
+
+                prize.textContent =
+                    winner.premio;
+
+                details.append(
+
+                    position,
+
+                    name,
+
+                    prize
+
+                );
+
+                card.append(
+
+                    number,
+
+                    details
+
+                );
+
+                container.append(card);
+
+                fitText(name, 42, 26, 150);
+
+                fitText(prize, 27, 20, 190);
+
+            }
+
+            $("finalPeriod").textContent =
+                formatPeriod(data);
+
+        }
+
+        /* ==========================================
+           13. EXECUTAR APRESENTACAO
+        ========================================== */
+
+        async function startPresentation(
+
+            rawData,
+
+            options = {}
+
+        ) {
+
+            if (running) {
+
+                throw new Error(
+                    "Apresentação já está em andamento."
+                );
+
+            }
+
+            running = true;
+
+            window.__OKSPIT_FINISHED__ = false;
+
+            window.__OKSPIT_ERROR__ = null;
+
+            $("errorMessage").textContent = "";
+
+            try {
+
+                const data =
+                    validatePayload(rawData);
+
+                const demo =
+                    options.demo === true;
+
+                $("demoWatermark").hidden =
+                    !demo;
+
+                $("officialLabel").textContent =
+
+                    demo
+
+                        ? "DEMONSTRAÇÃO"
+
+                        : "RESULTADO OFICIAL";
+
+                await initializeAudio(
+                    options.audio === true
+                );
+
+                $("introTitle").textContent =
+                    getTitle(data.modalidade);
+
+                fitText(
+                    $("introTitle"),
+                    90,
+                    58,
+                    350
+                );
+
+                $("introPeriod").textContent =
+                    formatPeriod(data);
+
+                $("eligibleCount").textContent =
+
+                    new Intl.NumberFormat(
+                        "pt-BR"
+                    ).format(data.total_elegiveis);
+
+                $("winnerCount").textContent =
+                    data.resultados.length;
+
+                buildFinalResults(data);
+
+                const duration =
+                    getDuration(
+                        data.resultados.length
+                    );
+
+                window.__OKSPIT_DURATION__ =
+                    duration;
+
+                startProgress(duration);
+
+                // Abertura.
+
+                showScene("sceneIntro");
+
+                await sleep(
+                    CONFIG.timing.intro
+                );
+
+                // Informacoes.
+
+                showScene("sceneInfo");
+
+                await sleep(
+                    CONFIG.timing.info
+                );
+
+                // Contagem regressiva.
+
+                await runCountdown();
+
+                // Revelar resultados existentes.
+
+                for (const winner of data.resultados) {
+
+                    await revealWinner(
+
+                        winner,
+
+                        data.modalidade
+
+                    );
+
+                }
+
+                // Resultado final.
+
+                showScene("sceneFinal");
+
+                launchConfetti();
+
+                playWinnerSound();
+
+                await sleep(
+                    CONFIG.timing.final
+                );
+
+                // Encerramento.
+
+                showScene("sceneOutro");
+
+                await sleep(
+                    CONFIG.timing.outro
+                );
+
+                $("progressBar").style.width =
+                    "100%";
+
+                window.__OKSPIT_STATE__ =
+                    "finished";
+
+                window.__OKSPIT_FINISHED__ =
+                    true;
+
+                window.dispatchEvent(
+
+                    new CustomEvent(
+
+                        "okspit:finished",
+
+                        {
+
+                            detail: {
+
+                                success: true,
+
+                                demo,
+
+                                duration,
+
+                                winners:
+                                    data.resultados.length
+
+                            }
+
+                        }
+
+                    )
+
+                );
+
+                return {
+
+                    ok: true,
+
+                    demo,
+
+                    duration
+
+                };
+
+            } catch (error) {
+
+                window.__OKSPIT_ERROR__ =
+                    error.message;
+
+                window.__OKSPIT_FINISHED__ =
+                    false;
+
+                showScene("sceneWaiting");
+
+                $("errorMessage").textContent =
+                    error.message;
+
+                window.__OKSPIT_STATE__ =
+                    "error";
+
+                throw error;
+
+            } finally {
+
+                running = false;
+
+                if (progressFrame !== null) {
+
+                    cancelAnimationFrame(
+                        progressFrame
+                    );
+
+                    progressFrame = null;
+
+                }
+
+            }
+
+        }
+
+        /* ==========================================
+           14. INTEGRACAO COM PLAYWRIGHT
+        ========================================== */
+
+        window.OKSPIT = Object.freeze({
+
+            start: startPresentation,
+
+            validate: validatePayload,
+
+            getDuration,
+
+            getState: () =>
+                window.__OKSPIT_STATE__
+
+        });
+
+        /* ==========================================
+           15. DEMONSTRACAO LOCAL
+           DADOS EXCLUSIVAMENTE FICTICIOS
+        ========================================== */
+
+        $("demoButton").addEventListener(
+
+            "click",
+
+            async () => {
+
+                const demoData = {
+
+                    modalidade: "semanal",
+
+                    periodo_inicio: "2026-12-14",
+
+                    periodo_fim: "2026-12-20",
+
+                    total_elegiveis: 150,
+
+                    resultados: [
+
+                        {
+
+                            posicao: 1,
+
+                            nome_publico:
+                                "Participante Exemplo A.",
+
+                            numero_da_sorte: 728,
+
+                            premio:
+                                "Primeiro prêmio demonstrativo"
+
+                        },
+
+                        {
+
+                            posicao: 2,
+
+                            nome_publico:
+                                "Participante Exemplo B.",
+
+                            numero_da_sorte: 3916,
+
+                            premio:
+                                "Segundo prêmio demonstrativo"
+
+                        }
+
+                    ]
+
+                };
+
+                try {
+
+                    await startPresentation(
+
+                        demoData,
+
+                        {
+
+                            demo: true,
+
+                            audio: true
+
+                        }
+
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                }
+
+            }
+
+        );
+
+        /* ==========================================
+           16. INICIALIZACAO
+        ========================================== */
+
+        async function initialize() {
+
+            try {
+
+                if (document.fonts) {
+
+                    await document.fonts.ready;
+
+                }
+
+                const images = Array.from(
+
+                    document.querySelectorAll(
+                        ".brand-logo"
+                    )
+
+                );
+
+                await Promise.all(
+
+                    images.map(img =>
+
+                        img.decode().catch(() => {
+
+                            fallbackLogo(img);
+
+                        })
+
+                    )
+
+                );
+
+                window.__OKSPIT_READY__ = true;
+
+                window.__OKSPIT_STATE__ = "ready";
+
+                window.dispatchEvent(
+
+                    new CustomEvent(
+                        "okspit:ready"
+                    )
+
+                );
+
+            } catch (error) {
+
+                window.__OKSPIT_ERROR__ =
+                    error.message;
+
+                window.__OKSPIT_STATE__ =
+                    "error";
+
+                $("errorMessage").textContent =
+                    error.message;
+
+            }
+
+        }
+
+        initialize();
+
+    </script>
+
+</body>
+
+</html>
