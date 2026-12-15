@@ -1,482 +1,2552 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
 
-    <title>OK.SPIT | Sorteios Semanais</title>
+<meta name="description"
+      content="Clube da Sorte OK.SPIT. Sorteios toda segunda-feira às 19h.">
 
-    <meta
-        name="description"
-        content="Compartilhe, marque a OK.SPIT e participe dos nossos sorteios semanais."
-    >
+<title>OK.SPIT | Clube da Sorte</title>
 
-    <meta name="theme-color" content="#ff6a00">
+<link rel="icon" href="img/logo-ok-spit.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet"
-    >
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+<style>
+
+/* ==========================================
+   OK.SPIT — CLUBE DA SORTE 5.1
+   DESENVOLVIDO POR S7 SYSTEMS
+========================================== */
+
+:root {
+    --bg: #09090b;
+    --surface: #121215;
+    --surface2: #1a1a20;
+    --border: #2a2a30;
+    --orange: #ff7300;
+    --gold: #ffd18a;
+    --white: #f7f7f8;
+    --muted: #a1a1aa;
+    --green: #25d366;
+    --season: #ff7300;
+    --season2: #ffd18a;
+    --radius: 22px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,h2,h3 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.section {
+    padding: 35px 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.orange {
+    color: var(--orange);
+}
+
+.eyebrow {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 900;
+    margin: 7px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   TEMAS COMEMORATIVOS
+========================================== */
+
+body[data-theme="natal"] {
+    --season: #b52b36;
+    --season2: #e5c67b;
+}
+
+body[data-theme="ano-novo"] {
+    --season: #c5a45c;
+    --season2: #ffffff;
+}
+
+body[data-theme="carnaval"] {
+    --season: #9c58ed;
+    --season2: #38d6b4;
+}
+
+body[data-theme="pascoa"] {
+    --season: #a76e48;
+    --season2: #f2d5a9;
+}
+
+body[data-theme="maes"] {
+    --season: #cf638b;
+    --season2: #ffc7d9;
+}
+
+body[data-theme="junina"] {
+    --season: #d99827;
+    --season2: #e15b45;
+}
+
+body[data-theme="pais"] {
+    --season: #477dbb;
+    --season2: #a8d3ff;
+}
+
+body[data-theme="brasil"] {
+    --season: #29914e;
+    --season2: #e4c84e;
+}
+
+body[data-theme="criancas"] {
+    --season: #4a9fe3;
+    --season2: #f5a7d2;
+}
+
+body[data-theme="halloween"] {
+    --season: #ff7300;
+    --season2: #a98bff;
+}
+
+body[data-theme="black-friday"] {
+    --season: #53535c;
+    --season2: #ffd18a;
+}
+
+.season-banner {
+    position: relative;
+    padding: 12px 18px;
+    text-align: center;
+    background: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--season) 32%, #09090b),
+        #121215,
+        color-mix(in srgb, var(--season) 32%, #09090b)
+    );
+    border-bottom: 1px solid var(--season);
+    color: var(--season2);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.season-decoration {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.season-particle {
+    position: absolute;
+    top: -50px;
+    animation: seasonalFall linear infinite;
+    opacity: .35;
+    user-select: none;
+}
+
+@keyframes seasonalFall {
+    to {
+        transform: translate3d(35px, 115vh, 0)
+                   rotate(180deg);
+    }
+}
+
+.festive-lights {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 0 10px;
+    overflow: hidden;
+    height: 24px;
+    background: #101012;
+}
+
+.festive-light {
+    position: relative;
+    width: 8px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--light-color);
+    box-shadow: 0 0 12px var(--light-color);
+    animation: lightBlink 2s infinite alternate;
+}
+
+.festive-light::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 1px;
+    width: 6px;
+    height: 5px;
+    background: #444;
+}
+
+@keyframes lightBlink {
+    50% { opacity: .35; }
+}
+
+/* ==========================================
+   APRESENTAÇÃO DE ENTRADA
+========================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #39220e,
+        #09090b 72%
+    );
+    transition: opacity .5s, visibility .5s;
+}
+
+.intro.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    width: min(500px, 90%);
+}
+
+.intro-brand {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 8px;
+}
+
+.intro-ticket {
+    width: 250px;
+    padding: 25px;
+    margin: 35px auto;
+    border-radius: 18px;
+    color: #351800;
+    background: linear-gradient(
+        135deg,
+        #ffe1ad,
+        #ffac50,
+        #ff7300
+    );
+    box-shadow: 0 20px 70px #ff730033;
+    animation: float 3s ease-in-out infinite;
+}
+
+.intro-ticket strong {
+    display: block;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 7px;
+}
+
+.intro-ticket small {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.intro h2 {
+    font-size: clamp(26px, 6vw, 38px);
+    line-height: 1.2;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+.intro-progress {
+    width: 180px;
+    height: 3px;
+    margin: 25px auto;
+    background: #ffffff15;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.intro-progress span {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    animation: introProgress 3s linear forwards;
+}
+
+.intro-credit {
+    position: absolute;
+    bottom: 25px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+@keyframes introProgress {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #09090bef;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.logo strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.logo small {
+    display: block;
+    color: var(--orange);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.menu {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.menu a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.menu a:hover {
+    color: var(--orange);
+}
+
+.campaign-strip {
+    background: linear-gradient(
+        90deg,#d45900,#ffa24d,#d45900
+    );
+    color: #211104;
+    text-align: center;
+    padding: 10px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 19px;
+    min-height: 45px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform .2s, background .2s;
+}
+
+.btn:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    color: #231104;
+    background: linear-gradient(
+        135deg,#ffab50,#ff7300
+    );
+}
+
+.btn-outline {
+    background: var(--surface2);
+    border-color: var(--border);
+    color: var(--white);
+}
+
+.btn-whatsapp {
+    background: var(--green);
+    color: #082a15;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+    padding: 55px 0 30px;
+    background:
+        radial-gradient(
+            ellipse at 12% 20%,
+            color-mix(in srgb, var(--season) 12%, transparent),
+            transparent 60%
+        );
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    gap: 45px;
+    align-items: start;
+}
+
+.campaign-badge {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    border: 1px solid #ff730044;
+    background: #ff730012;
+    color: var(--gold);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 12px 0 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--orange);
+    margin-top: 8px;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 560px;
+}
+
+.hero-ticket {
+    display: flex;
+    width: min(400px,100%);
+    margin: 30px 0 15px;
+    color: #351800;
+    border-radius: 17px;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,#ffe1ad,#ffb45f,#ed710c
+    );
+    transform: rotate(-2deg);
+    box-shadow: 0 20px 60px #ff73001a;
+}
+
+.ticket-main {
+    flex: 1;
+    padding: 25px;
+}
+
+.ticket-main small {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.ticket-main strong {
+    display: block;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 7px;
+}
+
+.ticket-main p {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ticket-stub {
+    width: 75px;
+    display: grid;
+    place-items: center;
+    border-left: 2px dashed #00000044;
+}
+
+.barcode {
+    width: 42px;
+    height: 65px;
+    background: repeating-linear-gradient(
+        90deg,
+        #48270c 0px,
+        #48270c 2px,
+        transparent 2px,
+        transparent 5px,
+        #48270c 5px,
+        #48270c 9px,
+        transparent 9px,
+        transparent 12px
+    );
+}
+
+.ticket-caption {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   CONTAGEM REGRESSIVA
+========================================== */
+
+.next-draw {
+    padding: 24px;
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.next-draw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.next-draw-header strong {
+    display: block;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+.next-draw-icon {
+    font-size: 32px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+}
+
+.time-box {
+    background: #0c0c0f;
+    border: 1px solid var(--border);
+    padding: 12px 4px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.time-box strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(23px,4vw,32px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.countdown-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   CADASTRO
+========================================== */
+
+.register-card {
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid #ff730044;
+    border-radius: var(--radius);
+    box-shadow: 0 25px 70px #00000040;
+}
+
+.register-card h2 {
+    font-size: 25px;
+    margin: 10px 0;
+    font-weight: 900;
+}
+
+.register-description {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 23px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.field input,
+.search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    color: var(--white);
+    background: #0c0c0f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color-scheme: dark;
+    font-size: 14px;
+}
+
+.field input:focus,
+.search-input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff730011;
+}
+
+.field small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 11px;
+    color: #c6c6cc;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.checkbox input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--orange);
+}
+
+.message {
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.success {
+    color: #8ce4ac;
+    background: #25d36612;
+    border: 1px solid #25d36633;
+}
+
+.message.error {
+    color: #ff9999;
+    background: #ff555512;
+    border: 1px solid #ff555533;
+}
+
+.message.info {
+    color: var(--gold);
+    background: #ff730012;
+    border: 1px solid #ff730033;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   CONTATO OFICIAL
+========================================== */
+
+.contact-box {
+    margin: 20px 0;
+    padding: 17px;
+    border: 1px solid #25d36633;
+    border-radius: 15px;
+    background: #25d36608;
+}
+
+.contact-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.contact-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.contact-avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #25d36618;
+    color: var(--green);
+    font-weight: 900;
+}
+
+.contact-profile strong {
+    display: block;
+    font-size: 14px;
+}
+
+.contact-profile small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.contact-number {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.contact-description {
+    color: #b8c7bd;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.contact-box .btn + .btn {
+    margin-top: 8px;
+}
+
+/* ==========================================
+   ESTATÍSTICAS
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ff730012;
+    font-size: 22px;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+/* ==========================================
+   CALENDÁRIO
+========================================== */
+
+.panel {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+    font-size: 17px;
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+.calendar-nav {
+    display: flex;
+    gap: 7px;
+}
+
+.calendar-nav button {
+    width: 36px;
+    height: 36px;
+    background: var(--surface2);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.calendar-week,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 6px;
+}
+
+.calendar-week span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 9px 0;
+    font-weight: 800;
+}
+
+.calendar-day {
+    min-height: 65px;
+    padding: 7px 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: var(--surface2);
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.calendar-day strong {
+    font-size: 15px;
+}
+
+.calendar-day small {
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.calendar-day.blank {
+    background: transparent;
+}
+
+.calendar-day.weekly {
+    background: #ff730019;
+    color: #ffad65;
+    border-color: #ff730044;
+}
+
+.calendar-day.monthly {
+    background: #ffd18a18;
+    color: var(--gold);
+    border-color: #ffd18a55;
+}
+
+.calendar-day.today {
+    outline: 2px solid var(--white);
+    outline-offset: -2px;
+}
+
+.calendar-day.past {
+    opacity: .65;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    border-radius: 3px;
+    background: var(--orange);
+}
+
+.legend-dot.gold {
+    background: var(--gold);
+}
+
+.draw-types {
+    display: grid;
+    gap: 12px;
+}
+
+.draw-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.draw-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #ff730012;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.draw-card h3 {
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.draw-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.draw-date {
+    display: block;
+    margin-top: 10px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ==========================================
+   ANIVERSARIANTES DO DIA
+========================================== */
+
+.birthday-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #ff730020,
+            transparent 60%
+        ),
+        linear-gradient(120deg,#21170f,#121215);
+    border: 1px solid #ff730044;
+    border-radius: var(--radius);
+}
+
+.birthday-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.birthday-icon {
+    font-size: 55px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.birthday-banner h2 {
+    font-size: clamp(23px,4vw,30px);
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.birthday-banner p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.birthday-date {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid #ffd18a33;
+    background: #ffd18a0a;
+    border-radius: 30px;
+    padding: 6px 15px;
+    margin-top: 18px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.birthday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.birthday-person {
+    padding: 25px 20px;
+    text-align: center;
+    background: #ffffff05;
+    border: 1px solid #ffd18a25;
+    border-radius: 17px;
+}
+
+.birthday-person .cake {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.birthday-person h3 {
+    color: var(--gold);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.birthday-person p {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.birthday-signature {
+    display: block;
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.birthday-empty {
+    padding: 20px;
+    border: 1px dashed #ffd18a22;
+    border-radius: 13px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   COMO PARTICIPAR
+========================================== */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.step {
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.step-number {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.step-icon {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.step h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   CENTRAL DE PARTICIPAÇÕES
+========================================== */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.tab.active {
+    background: var(--orange);
+    color: #211104;
+    border-color: var(--orange);
+}
+
+.search-input {
+    margin-bottom: 15px;
+}
+
+.list-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   LISTA ESTILO WHATSAPP
+========================================== */
+
+.whatsapp-panel {
+    background: #0b141a;
+    border: 1px solid #26373e;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.whatsapp-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #202c33;
+}
+
+.whatsapp-avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #005c4b;
+    font-size: 21px;
+}
+
+.whatsapp-header strong {
+    display: block;
+    font-size: 13px;
+}
+
+.whatsapp-header small {
+    color: #a8b6bf;
+    font-size: 10px;
+}
+
+.whatsapp-body {
+    padding: 24px;
+    background-image: radial-gradient(
+        circle,#ffffff08 1px,transparent 1px
+    );
+    background-size: 19px 19px;
+}
+
+.whatsapp-bubble {
+    position: relative;
+    width: min(760px,100%);
+    padding: 20px;
+    background: #005c4b;
+    border-radius: 0 13px 13px 13px;
+    color: #e9f4ef;
+}
+
+.whatsapp-bubble::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -9px;
+    border-top: 12px solid #005c4b;
+    border-left: 10px solid transparent;
+}
+
+.whatsapp-bubble h3 {
+    font-size: 15px;
+}
+
+.whatsapp-description {
+    color: #c3ded6;
+    font-size: 11px;
+    margin: 7px 0 15px;
+}
+
+.participant-list {
+    max-height: 530px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.participant-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.lucky-number {
+    min-width: 50px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffe1a2;
+    font-variant-numeric: tabular-nums;
+}
+
+.participant-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.participant-name small {
+    display: block;
+    color: #b9d7ce;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.participant-status {
+    color: #a5e9ba;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.participant-status.winner {
+    color: #ffe1a2;
+}
+
+.whatsapp-footer {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.whatsapp-time {
+    color: #9bc6ba;
+    font-size: 9px;
+    text-align: right;
+    margin-top: 8px;
+}
+
+.empty {
+    padding: 30px 10px;
+    text-align: center;
+    color: #c3ded6;
+    font-size: 12px;
+}
+
+/* ==========================================
+   COMPARTILHAMENTO E REGULAMENTO
+========================================== */
+
+.share-card {
+    text-align: center;
+    padding: 40px 25px;
+    background: radial-gradient(
+        ellipse at top,
+        #ff730012,
+        var(--surface) 65%
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.share-card h2 {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.share-card p {
+    max-width: 540px;
+    margin: auto;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.share-card .actions {
+    justify-content: center;
+}
+
+.rules {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.rules summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.rules-content {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.rules-content ol {
+    padding-left: 20px;
+}
+
+.rules-content li,
+.rules-content p {
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.footer {
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.footer-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 0 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+    margin-top: 25px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.mobile-nav {
+    display: none;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media(max-width:1000px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr 380px;
+        gap: 25px;
+    }
+
+    .stats,
+    .steps {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+}
+
+@media(max-width:760px) {
+
+    .nav {
+        min-height: 65px;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .logo strong {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 30px 0;
+    }
+
+    .hero-grid,
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: clamp(35px,9vw,52px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-ticket {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ticket-caption {
+        text-align: center;
+    }
+
+    .register-card,
+    .panel {
+        padding: 19px;
+    }
+
+    .section {
+        padding: 25px 0;
+    }
+
+    .stat-card {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .stat-card span {
+        font-size: 9px;
+    }
+
+    .calendar-grid,
+    .calendar-week {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 50px;
+    }
+
+    .calendar-day small {
+        font-size: 7px;
+    }
+
+    .birthday-banner {
+        padding: 23px;
+    }
+
+    .birthday-heading {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .birthday-date {
+        display: block;
+        text-align: center;
+    }
+
+    .birthday-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step {
+        padding: 17px;
+    }
+
+    .whatsapp-body {
+        padding: 17px 12px 17px 20px;
+    }
+
+    .whatsapp-bubble {
+        padding: 14px;
+    }
+
+    .participant-row {
+        gap: 7px;
+    }
+
+    .lucky-number {
+        min-width: 42px;
+        font-size: 12px;
+    }
+
+    .participant-name {
+        font-size: 12px;
+    }
+
+    .participant-status {
+        font-size: 9px;
+    }
+
+    .actions .btn {
+        flex: 1;
+    }
+
+    .copyright {
+        flex-direction: column;
+    }
+
+    .footer {
+        padding-bottom: 110px;
+    }
+
+    .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        padding: 10px 5px;
+        padding-bottom: max(10px,env(safe-area-inset-bottom));
+        background: #121215f5;
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--border);
+    }
+
+    .mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 9px;
+        font-weight: 800;
+        color: var(--muted);
+    }
+
+    .mobile-nav a span {
+        font-size: 20px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .season-decoration {
+        display: none;
+    }
+
+}
+
+
+/* Entrada 4.2 */
+.intro { isolation:isolate; background:radial-gradient(ellipse at 50% 35%,#49230c 0%,#16100e 35%,#09090b 75%); }
+.intro::before { content:""; position:absolute; z-index:-1; width: min(85vw,520px); aspect-ratio:1; border:1px solid #ff730033; border-radius:50%; box-shadow:0 0 0 35px #ff730009,0 0 0 75px #ff730007; animation:float 5s ease-in-out infinite; }
+.intro-content { animation: entrance .8s ease-out both; }
+.intro-brand { letter-spacing:5px; font-size:clamp(32px,8vw,58px); }
+.intro-ticket { position:relative; overflow:hidden; background:linear-gradient(125deg,#ffe9bd,#ffb45f 45%,#f36c00); border:1px solid #ffe1ad; }
+.intro-ticket::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 25%,#ffffff66 50%,transparent 75%); transform:translateX(-120%); animation:shine 2.5s ease-in-out infinite; }
+@keyframes shine { to { transform:translateX(120%); } }
+@keyframes entrance { from {opacity:0;transform:translateY(18px) scale(.96)} to {opacity:1;transform:none} }
+.whatsapp-panel { background:#101014; border-color:var(--border); }
+.whatsapp-header { background:#1b1b20; }
+.whatsapp-avatar { background:#ff730025; }
+.whatsapp-body { background:none; }
+.whatsapp-bubble { background:#17171b; border:1px solid var(--border); width:100%; }
+.whatsapp-bubble::before { display:none; }
+.participant-status { color:#a5e9ba; }
+/* OK.SPIT 4.3 — resultados oficiais */
+.winner-row { padding:14px 10px; margin-bottom:9px; border:1px solid #ff730044; border-radius:12px; background:linear-gradient(120deg,#ff730012,#ffd18a06); }
+.winner-row .lucky-number { color:var(--gold); text-align:center; }
+.winner-row .participant-name small { color:var(--muted); }
+.winner-row .participant-status { color:var(--gold); }
+.participant-status.restricted {color:#ff9999;background:#ef444420;border:1px solid #ef444455;padding:4px 7px;border-radius:7px;}
+.participant-status.pending {color:#ffd18a;}
+
+/* 5.0 — acabamento visual e central responsiva */
+body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#09090b;}
+.hero {padding-top:clamp(30px,5vw,72px);}
+.register-card,.panel,.stat-card,.draw-card,.step {background:linear-gradient(145deg,#19191e,#111114);box-shadow:0 12px 35px #0003;}
+.register-card {border-top:2px solid var(--orange);}
+.btn {transition:transform .2s,background .2s,box-shadow .2s;}
+.btn-primary:hover {box-shadow:0 8px 24px #ff730033;}
+.section-title h2,.panel-header h2 {letter-spacing:-.8px;}
+.stat-card strong {font-variant-numeric:tabular-nums;}
+.whatsapp-panel {border-color:#34343b;background:#0e0e12;}
+.whatsapp-header {background:linear-gradient(100deg,#25190f,#19191e);border-bottom:1px solid #ff730033;}
+.whatsapp-body {padding:clamp(10px,2vw,24px);}
+.whatsapp-bubble {background:transparent;border:0;padding:clamp(4px,1vw,12px);}
+.participant-list {max-height:620px;scrollbar-color:#ff730066 #17171b;}
+.participant-row {padding:13px 12px;margin:6px 0;background:#19191f;border:1px solid #292930;border-radius:12px;gap:12px;}
+.participant-row:hover {border-color:#ff730066;}
+.lucky-number {background:#ff730015;border:1px solid #ff730033;border-radius:8px;padding:7px 9px;min-width:62px;text-align:center;letter-spacing:1px;}
+.participant-name {font-size:14px;}
+.participant-status {font-size:11px;max-width:42%;}
+.participant-status.pending {color:#d5d5df;}
+.winner-row {background:linear-gradient(110deg,#ff730015,#19191f);border-color:#ff730044;}
+.list-tools {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 15px;}
+.list-tools label {font-size:12px;color:var(--muted);}
+.list-tools select {font:inherit;font-size:12px;color:var(--white);background:#15151a;border:1px solid var(--border);border-radius:10px;padding:10px;min-height:44px;}
+.list-tools .btn {margin-left:auto;}
+.search-input {font-size:16px;}
+@media(max-width:760px){.participant-row{padding:10px 7px;gap:7px}.lucky-number{min-width:48px;padding:5px;font-size:12px}.participant-name{font-size:12px}.participant-status{font-size:10px}.panel-header h2{font-size:21px}.field input{font-size:16px}.list-tools .btn{margin-left:0}.hero h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none!important}}
+
+
+.lucky-receipt{margin:18px 0;padding:24px 14px;border-radius:18px;background:linear-gradient(135deg,#ffe1ad,#ff7300);color:#241104;text-align:center;box-shadow:0 12px 35px #ff730025}.lucky-receipt strong{display:block;font-size:clamp(40px,10vw,64px);letter-spacing:6px;font-variant-numeric:tabular-nums;line-height:1.4}.lucky-receipt p{font-size:12px;font-weight:700}.lucky-receipt .btn{margin-top:12px;background:#241104;color:#fff}.lucky-receipt h3{font-size:14px}
+</style>
 </head>
 
 <body>
 
+<!-- DECORAÇÕES AUTOMÁTICAS -->
+
+<div id="seasonDecoration"
+     class="season-decoration"
+     aria-hidden="true">
+</div>
+
+<!-- APRESENTAÇÃO -->
+
+<div id="intro" class="intro" hidden>
+
+    <div class="intro-content">
+
+        <div class="intro-brand">
+            OK<span class="orange">.</span>SPIT
+        </div>
+
+        <div class="intro-ticket">
+
+            <small>CLUBE DA SORTE</small>
+
+            <strong id="introNumber">✦</strong>
+
+            <small>UMA NOVA CHANCE A CADA 7 DIAS</small>
+
+        </div>
+
+        <h2>
+            O próximo ganhador
+            <span class="orange">pode ser você.</span>
+        </h2>
+
+        <p>Toda segunda-feira, às 19h.</p>
+
+        <div class="intro-progress">
+            <span></span>
+        </div>
+
+        <button id="skipIntro"
+                class="btn btn-outline"
+                type="button">
+
+            ENTRAR NO SITE →
+
+        </button>
+
+    </div>
+
+    <div class="intro-credit">
+        Criado por @s7systems
+    </div>
+
+</div>
+
+<!-- CABEÇALHO -->
+
 <header class="header">
+
+    <div id="festiveLights"
+         class="festive-lights"
+         aria-hidden="true"
+         hidden>
+    </div>
+
     <div class="container nav">
 
-        <a href="index.html" class="logo" aria-label="OK.SPIT - Início">
-            <img
-                src="img/logo-ok-spit.png"
-                alt="Logo OK.SPIT"
-                onerror="this.style.display='none'"
-            >
-            <span>OK.SPIT</span>
+        <a href="#inicio" class="logo">
+
+            <img src="img/logo-ok-spit.png"
+                 alt=""
+                 onerror="this.hidden=true">
+
+            <div>
+                <strong>OK.SPIT</strong>
+                <small>CLUBE DA SORTE</small>
+            </div>
+
         </a>
 
-        <nav class="main-menu" aria-label="Menu principal">
+        <nav class="menu">
 
-    <a href="index.html" class="active">
-        Início
-    </a>
+            <a href="#inicio">Início</a>
+            <a href="#cadastro">Participar</a>
+            <a href="#calendario">Calendário</a>
+            <a href="#central">Participantes</a>
+            <a href="#aniversariantes">Aniversariantes</a>
 
-    <a href="aniversariantes.html">
-        🎂 Aniversariantes do Mês
-    </a>
+        </nav>
 
-</nav>
+        <a class="btn btn-outline"
+           href="https://www.instagram.com/ok.spit/"
+           target="_blank"
+           rel="noopener noreferrer">
 
-        <a
-            href="https://www.instagram.com/ok.spit/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="instagram-link"
-            aria-label="Instagram da OK.SPIT"
-        >
-            <span>@OK.SPIT</span>
-            <span aria-hidden="true">↗</span>
+            @OK.SPIT ↗
+
         </a>
 
     </div>
+
 </header>
+
+<div id="seasonBanner"
+     class="season-banner"
+     hidden>
+</div>
+
+<div class="campaign-strip">
+
+    UM CADASTRO • UM NÚMERO DA SORTE • VÁRIAS OPORTUNIDADES
+
+</div>
 
 <main id="inicio">
 
+<!-- HERO -->
+
 <section class="hero">
 
-    <div class="container hero-content">
+    <div class="container hero-grid">
 
-        <div class="hero-badge">
-            <span>🎁</span>
-            SORTEIOS TODA SEMANA
-        </div>
+        <div>
 
-        <h1>
-            Compartilhe.
-            <br>
-            <span>Marque.</span>
-            <br>
-            Concorra.
-        </h1>
+            <div class="campaign-badge">
 
-        <p class="hero-description">
-            Compartilhe nossas publicações,
-            marque <strong>@OK.SPIT</strong>
-            e participe dos nossos
-            <strong>sorteios semanais.</strong>
-        </p>
+                <span class="live-dot"></span>
 
-        <div class="hero-buttons">
+                EDIÇÃO DE
 
-            <button
-                type="button"
-                class="btn btn-primary"
-                id="abrirParticipacao"
-                aria-haspopup="dialog"
-                aria-controls="participar"
-            >
-                <span>🎁</span>
-                PARTICIPAR DO SORTEIO
-                <span>→</span>
-            </button>
+                <strong id="mesAtual">—</strong>
 
-            <a
-                href="https://www.instagram.com/ok.spit/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline"
-            >
-                <span>📸</span>
-                VER INSTAGRAM
-            </a>
-
-        </div>
-
-        <div class="hero-info">
-
-            <div>
-                <strong>01</strong>
-                <span>participação<br>por dia</span>
             </div>
 
-            <div class="hero-divider"></div>
+            <span class="eyebrow">
+                CLUBE DA SORTE OK.SPIT
+            </span>
 
-            <div>
-                <strong>🎁</strong>
-                <span>sorteios<br>semanais</span>
-            </div>
+            <h1>
 
-            <div class="hero-divider"></div>
+                Toda segunda-feira,
+                uma nova chance.
 
-            <div>
-                <strong>❤️</strong>
-                <span>participação<br>gratuita</span>
-            </div>
+                <span>A sorte pode ser sua.</span>
 
-        </div>
+            </h1>
 
-    </div>
+            <p class="hero-description">
 
-    <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+                Cadastre-se uma única vez e acompanhe
+                seu número da sorte durante o mês.
 
-</section>
+                São dois ganhadores nos sorteios semanais,
+                realizados às segundas-feiras, às 19h,
+                conforme o regulamento da campanha.
 
-<section class="como-section">
-
-    <div class="container">
-
-        <div class="section-heading">
-            <span>COMO PARTICIPAR</span>
-
-            <h2>É muito simples.</h2>
-
-            <p>
-                Em poucos passos você já estará
-                participando dos nossos sorteios.
             </p>
-        </div>
 
-        <div class="passos">
+            <div class="hero-ticket" aria-hidden="true">
 
-            <article class="passo">
-                <div class="numero">01</div>
-                <div class="passo-icon">📲</div>
-                <h3>Compartilhe</h3>
-                <p>
-                    Compartilhe uma publicação da
-                    OK.SPIT no seu Status ou Instagram.
-                </p>
-            </article>
+                <div class="ticket-main">
 
-            <article class="passo">
-                <div class="numero">02</div>
-                <div class="passo-icon">🏷️</div>
-                <h3>Marque</h3>
-                <p>
-                    Marque o perfil
-                    <strong>@OK.SPIT</strong>
-                    na sua publicação.
-                </p>
-            </article>
+                    <small>SEU PRÓXIMO NÚMERO</small>
 
-            <article class="passo">
-                <div class="numero">03</div>
-                <div class="passo-icon">📝</div>
-                <h3>Cadastre</h3>
-                <p>
-                    Informe seu nome, WhatsApp
-                    e onde realizou a divulgação.
-                </p>
-            </article>
+                    <strong>????</strong>
 
-            <article class="passo">
-                <div class="numero">04</div>
-                <div class="passo-icon">🎁</div>
-                <h3>Concorra</h3>
-                <p>
-                    Sua participação será registrada
-                    para os sorteios semanais.
-                </p>
-            </article>
+                    <p>CLUBE DA SORTE • OK.SPIT</p>
 
-        </div>
-
-    </div>
-
-</section>
-
-<!-- MODAL DE PARTICIPAÇÃO -->
-<section
-    class="participacao-modal"
-    id="participar"
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="tituloParticipacao"
->
-
-    <div
-        class="participacao-modal-backdrop"
-        data-fechar-participacao
-    ></div>
-
-    <div class="participacao-modal-container">
-
-        <button
-            type="button"
-            class="participacao-modal-close"
-            id="fecharParticipacao"
-            aria-label="Fechar participação"
-        >
-            ×
-        </button>
-
-        <div class="participacao-card">
-
-            <div class="participacao-info">
-
-                <div class="participacao-badge">
-                    <span class="badge-dot"></span>
-                    PARTICIPAÇÃO DIÁRIA
                 </div>
 
-                <h2 id="tituloParticipacao">
-                    Participe do
-                    <span>sorteio.</span>
-                </h2>
+                <div class="ticket-stub">
+                    <div class="barcode"></div>
+                </div>
 
-                <p class="participacao-subtitle">
-                    Compartilhou uma publicação da
-                    <strong>@OK.SPIT</strong> hoje?
-                    Registre sua divulgação e concorra
-                    aos nossos sorteios semanais.
-                </p>
+            </div>
 
-                <div class="regra-box">
-                    <div class="regra-icon">🔥</div>
+            <p class="ticket-caption">
 
-                    <div class="regra-content">
-                        <span class="regra-label">
-                            REGRA DA PARTICIPAÇÃO
+                Bilhete ilustrativo. Seu número oficial
+                será reservado no cadastro novo.
+
+            </p>
+
+            <div class="next-draw">
+
+                <div class="next-draw-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PRÓXIMO SORTEIO PREVISTO
                         </span>
 
-                        <strong>
-                            Uma participação por dia
+                        <strong id="proximoSorteio">
+                            Calculando...
                         </strong>
 
-                        <p>
-                            Depois de participar hoje,
-                            <span>volte amanhã</span>
-                            para concorrer novamente.
+                        <p id="tipoProximoSorteio"
+                           class="muted"
+                           style="font-size:11px">
                         </p>
-                    </div>
-                </div>
 
-                <div class="contador-box">
-
-                    <div class="contador-icon">👥</div>
-
-                    <div class="contador-content">
-                        <span>
-                            PARTICIPAÇÕES REGISTRADAS HOJE
-                        </span>
-
-                        <strong id="contadorHoje">0</strong>
                     </div>
 
-                    <div class="contador-live">
-                        <span></span>
-                        AO VIVO
-                    </div>
+                    <div class="next-draw-icon">🏆</div>
 
                 </div>
 
-                <div class="participacao-beneficios">
+                <div class="countdown">
 
-                    <div class="beneficio-item">
-                        <div class="beneficio-icon">🎁</div>
-
-                        <div>
-                            <strong>Sorteios semanais</strong>
-                            <span>
-                                Novas oportunidades toda semana.
-                            </span>
-                        </div>
+                    <div class="time-box">
+                        <strong id="dias">00</strong>
+                        <small>DIAS</small>
                     </div>
 
-                    <div class="beneficio-item">
-                        <div class="beneficio-icon">🔥</div>
+                    <div class="time-box">
+                        <strong id="horas">00</strong>
+                        <small>HORAS</small>
+                    </div>
 
-                        <div>
-                            <strong>Participação gratuita</strong>
-                            <span>
-                                Basta divulgar e registrar.
-                            </span>
-                        </div>
+                    <div class="time-box">
+                        <strong id="minutos">00</strong>
+                        <small>MINUTOS</small>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="segundos">00</strong>
+                        <small>SEGUNDOS</small>
                     </div>
 
                 </div>
+
+                <p id="countdownNote" class="countdown-note">
+
+                    Horário de Brasília.
+                    Os resultados serão disponibilizados
+                    após a finalização do processamento.
+
+                </p>
 
             </div>
 
-            <form
-                id="participacaoForm"
-                class="participacao-form"
-                autocomplete="on"
-            >
+        </div>
 
-                <div class="form-header">
+        <!-- FORMULÁRIO -->
 
-                    <span class="form-label">
-                        PARTICIPAÇÃO
-                    </span>
+        <article class="register-card" id="cadastro">
 
-                    <h3>
-                        Registre sua divulgação
-                    </h3>
+            <span class="eyebrow">
+                SUA PARTICIPAÇÃO COMEÇA AQUI
+            </span>
 
-                    <p>
-                        Preencha os dados abaixo para
-                        registrar sua participação.
-                    </p>
+            <h2>Garanta sua participação.</h2>
 
+            <p class="register-description">
+
+                Cadastro gratuito e único.
+                Receba seu número no novo cadastro. A habilitação depende da aprovação.
+
+            </p>
+
+            <form id="cadastroForm">
+                <div class="field">
+                    <label for="tipoCadastro">Você já participa do Clube da Sorte?</label>
+                    <select id="tipoCadastro" style="width:100%;padding:14px;background:#141417;color:#fff;border:1px solid #393939;border-radius:12px">
+                        <option value="novo">Primeiro cadastro</option>
+                        <option value="atualizar">Já tenho cadastro — atualizar dados</option>
+                    </select>
+                    <p id="avisoAtualizacao" class="form-note" hidden>Informe seus dados atuais. A equipe verificará sua identidade antes de atualizar o cadastro. Não é necessário criar outro registro.</p>
                 </div>
 
-                <div class="campo">
+                <div class="field">
 
                     <label for="nome">
-                        Seu nome
+                        Nome e sobrenome
                     </label>
 
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">👤</span>
-
-                        <input
-                            type="text"
-                            id="nome"
-                            name="nome"
-                            placeholder="Digite seu nome"
-                            autocomplete="name"
-                            required
-                        >
-
-                    </div>
+                    <input id="nome"
+                           type="text"
+                           autocomplete="name"
+                           minlength="5"
+                           maxlength="120"
+                           placeholder="Seu nome completo"
+                           required>
 
                 </div>
 
-                <div class="campo">
+                <div class="field">
+
+                    <label for="nascimento">
+                        Data de nascimento
+                    </label>
+
+                    <input id="nascimento"
+                           type="date"
+                           autocomplete="bday"
+                           required>
+
+                    <small>
+                        Também queremos celebrar seu aniversário.
+                    </small>
+
+                </div>
+
+                <div class="field">
 
                     <label for="telefone">
-                        WhatsApp
+                        WhatsApp com DDD
                     </label>
 
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">📱</span>
-
-                        <input
-                            type="tel"
-                            id="telefone"
-                            name="telefone"
-                            placeholder="(61) 99999-9999"
-                            autocomplete="tel"
-                            required
-                        >
-
-                    </div>
+                    <input id="telefone"
+                           type="tel"
+                           inputmode="tel"
+                           autocomplete="tel"
+                           maxlength="20"
+                           placeholder="(62) 99999-9999"
+                           required>
 
                 </div>
 
-                <div class="campo">
+                <div class="contact-box">
 
-                    <label for="plataforma">
-                        Onde você compartilhou?
-                    </label>
+                    <span class="contact-label">
+                        ETAPA OBRIGATÓRIA
+                    </span>
 
-                    <div class="input-wrapper select-wrapper">
+                    <div class="contact-profile">
 
-                        <span class="input-icon">📢</span>
+                        <div class="contact-avatar">SO</div>
 
-                        <select
-                            id="plataforma"
-                            name="plataforma"
-                            required
-                        >
+                        <div>
 
-                            <option value="">
-                                Selecione uma opção
-                            </option>
+                            <strong>Sarah Oliveira</strong>
 
-                            <option value="WhatsApp">
-                                📱 WhatsApp
-                            </option>
+                            <small>
+                                Equipe de Marketing OK.SPIT
+                            </small>
 
-                            <option value="Instagram">
-                                📸 Instagram
-                            </option>
+                            <span class="contact-number">
+                                (62) 99210-4211
+                            </span>
 
-                        </select>
+                        </div>
 
                     </div>
+
+                    <p class="contact-description">
+
+                        Salve o contato oficial da equipe
+                        de marketing e confira a privacidade
+                        dos seus status do WhatsApp.
+
+                    </p>
+
+                    <button id="salvarContato"
+                            class="btn btn-whatsapp btn-block"
+                            type="button">
+
+                        + SALVAR CONTATO DA SARAH
+
+                    </button>
+
+                    <a href="https://wa.me/5562992104211"
+                       class="btn btn-outline btn-block"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        ABRIR WHATSAPP ↗
+
+                    </a>
+
+                    <p id="contactStatus"
+                       class="message"
+                       role="status">
+                    </p>
 
                 </div>
 
                 <label class="checkbox">
 
-                    <input
-                        type="checkbox"
-                        id="confirmacao"
-                        name="confirmacao"
-                        required
-                    >
+                    <input id="contatoSalvo"
+                           type="checkbox"
+                           required>
 
                     <span>
-                        Confirmo que compartilhei uma
-                        publicação e marquei
-                        <strong>@OK.SPIT</strong>.
+                        Confirmo que salvei o contato oficial
+                        da equipe de marketing.
                     </span>
 
                 </label>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary btn-full"
-                    id="btnParticipar"
-                >
-                    <span>🎁</span>
-                    <span>PARTICIPAR DO SORTEIO</span>
-                    <span class="btn-arrow">→</span>
+                <label class="checkbox">
+
+                    <input id="confirmacaoDivulgacao"
+                           type="checkbox"
+                           required>
+
+                    <span>
+                        Comprometo-me a realizar as divulgações
+                        conforme o regulamento da campanha.
+                    </span>
+
+                </label>
+
+                <label class="checkbox">
+
+                    <input id="consentimento"
+                           type="checkbox"
+                           required>
+
+                    <span>
+
+                        Li as regras e autorizo o tratamento
+                        dos meus dados para a campanha e a
+                        exibição pública do meu nome abreviado,
+                        número da sorte, situação e felicitação
+                        no dia do meu aniversário.
+
+                        <a href="#privacidade"
+                           class="orange">
+
+                            Política de privacidade.
+
+                        </a>
+
+                    </span>
+
+                </label>
+
+                <button id="btnCadastrar"
+                        class="btn btn-primary btn-block"
+                        type="submit"
+                        disabled>
+
+                    SOLICITAR PARTICIPAÇÃO →
+
                 </button>
 
-                <div
-                    id="mensagem"
-                    class="mensagem"
-                    role="alert"
-                    aria-live="polite"
-                ></div>
-
-                <div class="form-security">
-                    <span>🔒</span>
-
-                    <p>
-                        Seus dados são utilizados apenas
-                        para registrar sua participação
-                        nas ações da OK.SPIT.
-                    </p>
+                <div id="mensagem"
+                     class="message"
+                     role="status"
+                     aria-live="polite">
                 </div>
 
+                <section id="luckyReceipt" class="lucky-receipt" hidden aria-live="polite" tabindex="-1">
+                    <h3>ESSE É O SEU NÚMERO DA SORTE</h3>
+                    <strong id="receiptNumber"></strong>
+                    <p>BOA SORTE! 🍀</p>
+                    <p id="receiptCampaign"></p>
+                    <p>Número reservado. Aguarde a confirmação da equipe para concorrer.</p>
+                    <button type="button" class="btn" id="receiptList">Ver lista de participantes</button>
+                </section>
+                <p class="form-note">
+
+                    Seus dados pessoais não serão exibidos
+                    na lista pública, exceto as informações
+                    autorizadas acima.
+
+                </p>
+
             </form>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ESTATÍSTICAS -->
+
+<section class="section">
+
+    <div class="container stats">
+
+        <article class="stat-card">
+
+            <div class="stat-icon">👥</div>
+
+            <div>
+                <span>Números publicados</span>
+                <strong id="totalParticipantes">—</strong>
+            </div>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">🏆</div>
+
+            <div>
+                <span>Ganhadores do mês</span>
+                <strong id="totalGanhadores">—</strong>
+            </div>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">🎂</div>
+
+            <div>
+                <span>Aniversariantes do mês</span>
+                <strong id="totalAniversariantes">—</strong>
+            </div>
+
+        </article>
+
+        <article class="stat-card">
+
+            <div class="stat-icon">🎁</div>
+
+            <div>
+                <span>Prêmios previstos no mês</span>
+                <strong id="totalPremios">—</strong>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ANIVERSARIANTES DO DIA -->
+
+<section class="section" id="aniversariantes">
+
+    <div class="container">
+
+        <article class="birthday-banner">
+
+            <div class="birthday-heading">
+
+                <div class="birthday-icon">🎂</div>
+
+                <div>
+
+                    <span class="eyebrow">
+                        SEU MÊS MERECE SER CELEBRADO
+                    </span>
+
+                    <h2>Parabéns, aniversariantes!</h2>
+
+                    <p>
+
+                        Além dos sorteios semanais, os
+                        aniversariantes elegíveis do mês
+                        participam de um sorteio especial
+                        realizado na última segunda-feira do mês.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="birthdayDate" class="birthday-date">
+                ANIVERSARIANTES DE HOJE
+            </div>
+
+            <div id="birthdayList" class="birthday-grid">
+
+                <div class="birthday-empty">
+
+                    Consultando os aniversariantes de hoje...
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CALENDÁRIO -->
+
+<section class="section" id="calendario">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="eyebrow">
+                PROGRAMAÇÃO OFICIAL
+            </span>
+
+            <h2>Calendário de sorteios</h2>
+
+            <p>
+                Acompanhe as próximas datas previstas.
+                Todos os horários seguem o fuso de Brasília.
+            </p>
+
+        </div>
+
+        <div class="calendar-layout">
+
+            <article class="panel">
+
+                <div class="calendar-header">
+
+                    <h3 id="calendarTitle">—</h3>
+
+                    <div class="calendar-nav">
+
+                        <button id="prevMonth"
+                                type="button"
+                                aria-label="Mês anterior">
+                            ‹
+                        </button>
+
+                        <button id="currentMonth"
+                                type="button"
+                                aria-label="Mês atual">
+                            ●
+                        </button>
+
+                        <button id="nextMonth"
+                                type="button"
+                                aria-label="Próximo mês">
+                            ›
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="calendar-week">
+
+                    <span>SEG</span>
+                    <span>TER</span>
+                    <span>QUA</span>
+                    <span>QUI</span>
+                    <span>SEX</span>
+                    <span>SÁB</span>
+                    <span>DOM</span>
+
+                </div>
+
+                <div id="calendarGrid"
+                     class="calendar-grid">
+                </div>
+
+                <div class="calendar-legend">
+
+                    <span>
+                        <i class="legend-dot"></i>
+                        Sorteio semanal
+                    </span>
+
+                    <span>
+                        <i class="legend-dot gold"></i>
+                        Especial na última segunda-feira
+                    </span>
+
+                </div>
+
+            </article>
+
+            <div class="draw-types">
+
+                <article class="draw-card">
+
+                    <div class="draw-icon">🏆</div>
+
+                    <div>
+
+                        <span class="eyebrow">TODA SEMANA</span>
+
+                        <h3>Sorteio semanal</h3>
+
+                        <p>
+                            Dois ganhadores toda segunda-feira,
+                            às 19h, referentes ao período semanal.
+                        </p>
+
+                        <span id="weeklyDate"
+                              class="draw-date">
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <article class="draw-card">
+
+                    <div class="draw-icon">🎁</div>
+
+                    <div>
+
+                        <span class="eyebrow">ENCERRAMENTO</span>
+
+                        <h3>Sorteio geral do mês</h3>
+
+                        <p>
+                            Um ganhador geral na última segunda-feira do mês.
+                        </p>
+
+                        <span id="monthlyDate"
+                              class="draw-date">
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <article class="draw-card">
+
+                    <div class="draw-icon">🎂</div>
+
+                    <div>
+
+                        <span class="eyebrow">ESPECIAL</span>
+
+                        <h3>Sorteio de aniversariantes</h3>
+
+                        <p>
+                            Um aniversariante elegível
+                            premiado na última segunda-feira do mês.
+                        </p>
+
+                        <span id="birthdayDrawDate"
+                              class="draw-date">
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
 
         </div>
 
@@ -484,25 +2554,418 @@
 
 </section>
 
-<section class="aviso-section">
+<!-- COMO PARTICIPAR -->
+
+<section class="section">
 
     <div class="container">
 
-        <div class="aviso">
+        <div class="section-title">
 
-            <div class="aviso-icon">📢</div>
+            <span class="eyebrow">SIMPLES E GRATUITO</span>
 
-            <div>
-                <strong>Importante</strong>
-
-                <p>
-                    A equipe da OK.SPIT poderá conferir
-                    as divulgações realizadas antes de
-                    validar a participação no sorteio.
-                </p>
-            </div>
+            <h2>Como participar?</h2>
 
         </div>
+
+        <div class="steps">
+
+            <article class="step">
+
+                <span class="step-number">ETAPA 01</span>
+
+                <div class="step-icon">📝</div>
+
+                <h3>Faça seu cadastro</h3>
+
+                <p>
+                    Informe seu nome, nascimento e WhatsApp.
+                </p>
+
+            </article>
+
+            <article class="step">
+
+                <span class="step-number">ETAPA 02</span>
+
+                <div class="step-icon">📱</div>
+
+                <h3>Salve nosso contato</h3>
+
+                <p>
+                    Adicione o número oficial da equipe
+                    de marketing.
+                </p>
+
+            </article>
+
+            <article class="step">
+
+                <span class="step-number">ETAPA 03</span>
+
+                <div class="step-icon">🎟️</div>
+
+                <h3>Receba seu número</h3>
+
+                <p>
+                    Após aprovação, consulte seu número
+                    da sorte na lista oficial.
+                </p>
+
+            </article>
+
+            <article class="step">
+
+                <span class="step-number">ETAPA 04</span>
+
+                <div class="step-icon">🏆</div>
+
+                <h3>Acompanhe os sorteios</h3>
+
+                <p>
+                    Confira os resultados publicados
+                    toda semana.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CENTRAL PÚBLICA -->
+
+<section class="section" id="central">
+
+    <div class="container">
+
+        <article class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TRANSPARÊNCIA
+                    </span>
+
+                    <h2>Central de participações</h2>
+
+                    <p id="centralCampanha">
+                        Campanha mensal
+                    </p>
+
+                </div>
+
+                <button id="atualizarLista"
+                        class="btn btn-outline"
+                        type="button">
+
+                    ↻ Atualizar
+
+                </button>
+
+            </div>
+
+            <div class="tabs">
+
+                <button class="tab active"
+                        data-tab="participantes"
+                        type="button">
+
+                    👥 Participantes
+
+                </button>
+
+                <button class="tab"
+                        data-tab="ganhadores"
+                        type="button">
+
+                    🏆 Ganhadores
+
+                </button>
+
+            </div>
+
+            <input id="busca"
+                   class="search-input"
+                   type="search"
+                   placeholder="Buscar nome ou número da sorte..."
+                   aria-label="Buscar participante">
+
+            <div class="list-tools">
+<label for="ordemLista">Ordenar por</label>
+<select id="ordemLista"><option value="numero">Número da sorte</option><option value="nome">Nome (A–Z)</option></select>
+<button type="button" id="limparBusca" class="btn btn-outline">Limpar busca</button>
+</div>
+<div class="list-info" aria-live="polite">
+
+                <span id="listCount">Carregando...</span>
+
+                <span id="lastUpdate">—</span>
+
+            </div>
+
+            <div class="whatsapp-panel">
+
+                <div class="whatsapp-header">
+
+                    <div class="whatsapp-avatar">🎟️</div>
+
+                    <div>
+
+                        <strong>Clube da Sorte OK.SPIT</strong>
+
+                        <small>
+                            Lista oficial da campanha
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="whatsapp-body">
+
+                    <div class="whatsapp-bubble">
+
+                        <h3 id="listTitle">
+
+                            🎟️ PARTICIPANTES DA CAMPANHA
+
+                        </h3>
+
+                        <p id="listDescription"
+                           class="whatsapp-description">
+
+                            Confira seu número da sorte.
+
+                        </p>
+
+                        <div id="participantList"
+                             class="participant-list">
+
+                            <div class="empty">
+                                Consultando participantes...
+                            </div>
+
+                        </div>
+
+                        <div class="whatsapp-footer">
+
+                            Boa sorte aos participantes habilitados! 🍀
+
+                        </div>
+
+                        <div id="whatsappTime"
+                             class="whatsapp-time">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- COMPARTILHAMENTO -->
+
+<section class="section">
+
+    <div class="container">
+
+        <article class="share-card">
+
+            <span class="eyebrow">
+                COMPARTILHE A SORTE
+            </span>
+
+            <h2>Convide seus amigos!</h2>
+
+            <p>
+
+                Compartilhe o Clube da Sorte OK.SPIT
+                e acompanhe as próximas oportunidades.
+
+            </p>
+
+            <div class="actions">
+
+                <button id="compartilharSite"
+                        class="btn btn-whatsapp"
+                        type="button">
+
+                    Compartilhar no WhatsApp
+
+                </button>
+
+                <button id="copiarLink"
+                        class="btn btn-outline"
+                        type="button">
+
+                    Copiar link
+
+                </button>
+
+            </div>
+
+            <div id="shareMessage"
+                 class="message"
+                 role="status">
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- REGULAMENTO -->
+
+<section class="section" id="regulamento">
+
+    <div class="container">
+
+        <details class="rules" id="regrasDetalhes">
+
+            <summary>
+                Regulamento da campanha
+            </summary>
+
+            <div class="rules-content">
+
+                <ol>
+
+                    <li>
+                        O cadastro é único e gratuito.
+                    </li>
+
+                    <li>
+                        A participação depende da aprovação
+                        da equipe de marketing.
+                    </li>
+
+                    <li>
+                        Cada participante elegível recebe
+                        um número da sorte exclusivo no mês.
+                    </li>
+
+                    <li>
+                        Os sorteios semanais estão previstos
+                        para segunda-feira, às 19h,
+                        no horário de Brasília.
+                    </li>
+
+                    <li>
+                        O período semanal de referência
+                        começa na segunda-feira e termina
+                        no domingo anterior ao sorteio.
+                    </li>
+
+                    <li>
+                        Há um único evento a cada sete dias, às segundas-feiras. Cada evento semanal contempla dois ganhadores regulares.
+                    </li>
+
+                    <li>
+                        Na última segunda-feira do mês, no mesmo evento semanal, está previsto
+                        um sorteio geral e um sorteio
+                        exclusivo para aniversariantes
+                        elegíveis do mês.
+                    </li>
+
+                    <li>
+                        A renovação mensal depende das
+                        condições da campanha e da autorização
+                        do participante.
+                    </li>
+
+                    <li>
+                        Os resultados oficiais são registrados
+                        pelo servidor e disponibilizados após
+                        o processamento da gravação.
+                    </li>
+
+                    <li>
+                        As gravações são de acesso restrito
+                        à administração.
+                    </li>
+
+                    <li>
+                        A realização dos sorteios depende
+                        do regulamento oficial e das
+                        autorizações legais aplicáveis.
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </details>
+
+        <details class="rules" id="privacidade">
+
+            <summary>
+                Política de privacidade
+            </summary>
+
+            <div class="rules-content">
+
+                <p>
+
+                    Os dados informados no cadastro são
+                    utilizados para identificação,
+                    verificação de elegibilidade,
+                    administração da campanha e contato
+                    com participantes.
+
+                </p>
+
+                <p>
+
+                    O nome abreviado, número da sorte,
+                    situação da participação, resultado
+                    e felicitação de aniversário poderão
+                    ser exibidos publicamente mediante
+                    autorização.
+
+                </p>
+
+                <p>
+
+                    O telefone e a data de nascimento
+                    completa não são disponibilizados
+                    na lista pública.
+
+                </p>
+
+                <p>
+
+                    Solicitações relacionadas aos dados
+                    pessoais podem ser encaminhadas à
+                    equipe de marketing.
+
+                </p>
+
+                <a href="https://wa.me/5562992104211"
+                   class="btn btn-outline"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Falar com a equipe
+
+                </a>
+
+            </div>
+
+        </details>
 
     </div>
 
@@ -510,39 +2973,65 @@
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer class="footer">
 
     <div class="container">
 
         <div class="footer-brand">
-            OK.SPIT
+
+            OK<span class="orange">.</span>SPIT
+
         </div>
 
         <p class="footer-description">
-            Sorteios, novidades e muito mais.
+
+            Clube da Sorte — Uma nova chance toda semana.
+
         </p>
 
-        <a
-            href="https://www.instagram.com/ok.spit/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer-instagram"
-        >
-            📸 Instagram: @OK.SPIT
-        </a>
+        <div class="footer-links">
 
-        <div class="footer-line"></div>
+            <a href="#cadastro">Participar</a>
+
+            <a href="#calendario">Calendário</a>
+
+            <a href="#central">Resultados</a>
+
+            <a href="#regulamento">Regulamento</a>
+
+            <a href="https://www.instagram.com/ok.spit/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Instagram
+
+            </a>
+
+        </div>
 
         <div class="copyright">
 
             <span>
-                © 2026 OK.SPIT.
+
+                © <span id="anoAtual"></span> OK.SPIT.
                 Todos os direitos reservados.
+
             </span>
 
-            <span class="created-by">
+            <span>
+
                 Criado por
-                <strong>iDigital Agência</strong>
+
+                <a href="https://www.instagram.com/s7systems/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <strong>@s7systems</strong>
+
+                </a>
+
             </span>
 
         </div>
@@ -551,63 +3040,2734 @@
 
 </footer>
 
+<nav class="mobile-nav" aria-label="Menu mobile">
+
+    <a href="#inicio">
+        <span>⌂</span>
+        Início
+    </a>
+
+    <a href="#cadastro">
+        <span>🎟️</span>
+        Participar
+    </a>
+
+    <a href="#calendario">
+        <span>📅</span>
+        Calendário
+    </a>
+
+    <a href="#central">
+        <span>🏆</span>
+        Resultados
+    </a>
+
+</nav>
+
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="supabase.js"></script>
-<script src="script.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
 
-    const abrir = document.getElementById("abrirParticipacao");
-    const fechar = document.getElementById("fecharParticipacao");
-    const modal = document.getElementById("participar");
-    const backdrop = document.querySelector("[data-fechar-participacao]");
+(() => {
 
-    if (!abrir || !modal) return;
+"use strict";
 
-    let ultimoFoco = null;
+/* ==========================================
+   01. CONFIGURAÇÕES
+========================================== */
 
-    function abrirModal() {
-        ultimoFoco = document.activeElement;
+const CONFIG = Object.freeze({
 
-        modal.classList.add("ativo");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-aberto");
+    empresa: "OK.SPIT",
+
+    marketing: "Sarah Oliveira",
+
+    whatsappMarketing: "5562992104211",
+
+    fusoHorario: "America/Sao_Paulo",
+
+    horaSorteio: 19,
+
+    rpcCadastro: "okspit_cadastro_v51",
+
+    rpcPainel: "okspit_painel_publico_v45",
+
+    rpcAniversariantes: "okspit_aniversariantes_hoje",
+
+    versaoRegulamento: "2026-12-v2",
+
+    intervaloAtualizacao: 60000
+
+});
+
+const $ = id => document.getElementById(id);
+
+const db = window.supabaseClient || null;
+
+const reduzido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const MESES = [
+
+    "Janeiro",
+    "Fevereiro",
+    "Março",
+    "Abril",
+    "Maio",
+    "Junho",
+    "Julho",
+    "Agosto",
+    "Setembro",
+    "Outubro",
+    "Novembro",
+    "Dezembro"
+
+];
+
+let abaAtual = "participantes";
+
+let enviandoCadastro = false;
+
+let carregandoPainel = false;
+
+let painelDisponivel = false;
+
+let campanhaCarregada = null;
+
+let carregandoAniversariantes = false;
+
+let dados = {
+
+    participantes: [],
+
+    ganhadores: [],
+
+    aniversariantes: []
+
+};
+
+/* ==========================================
+   02. DATAS DE BRASÍLIA
+========================================== */
+
+function obterDataBrasil() {
+
+    const parts = new Intl.DateTimeFormat(
+
+        "en-CA",
+
+        {
+
+            timeZone: CONFIG.fusoHorario,
+
+            year: "numeric",
+
+            month: "2-digit",
+
+            day: "2-digit"
+
+        }
+
+    ).formatToParts(new Date());
+
+    const get = type =>
+        parts.find(p => p.type === type).value;
+
+    const ano = Number(get("year"));
+
+    const mes = Number(get("month"));
+
+    const dia = Number(get("day"));
+
+    return {
+
+        ano,
+
+        mes,
+
+        dia,
+
+        iso: `${get("year")}-${get("month")}-${get("day")}`
+
+    };
+
+}
+
+function civil(ano, mes, dia) {
+
+    return new Date(
+        Date.UTC(ano, mes - 1, dia, 12)
+    );
+
+}
+
+function hojeCivil() {
+
+    const hoje = obterDataBrasil();
+
+    return civil(hoje.ano, hoje.mes, hoje.dia);
+
+}
+
+function isoCivil(data) {
+
+    return data.toISOString().slice(0,10);
+
+}
+
+function adicionarDias(data, quantidade) {
+
+    const nova = new Date(data);
+
+    nova.setUTCDate(
+        nova.getUTCDate() + quantidade
+    );
+
+    return nova;
+
+}
+
+function ultimoDiaMes(ano, mes) {
+
+    return new Date(
+        Date.UTC(ano, mes, 0, 12)
+    );
+
+}
+
+function obterCampanha() {
+
+    return obterDataBrasil().iso.slice(0,7);
+
+}
+
+function formatarData(data) {
+
+    return new Intl.DateTimeFormat(
+
+        "pt-BR",
+
+        {
+
+            timeZone: "UTC",
+
+            day: "2-digit",
+
+            month: "2-digit",
+
+            year: "numeric"
+
+        }
+
+    ).format(data);
+
+}
+
+function tituloCampanha(referencia) {
+
+    const [ano, mes] =
+        referencia.split("-").map(Number);
+
+    return `${MESES[mes - 1]} de ${ano}`;
+
+}
+
+/*
+ * Brasília atualmente utiliza UTC-3.
+ * Esta conversão usa o fuso IANA para não depender
+ * do fuso configurado no dispositivo do participante.
+ */
+
+function instanteSorteio(data) {
+
+    const iso = isoCivil(data);
+
+    const hora = String(
+        CONFIG.horaSorteio
+    ).padStart(2,"0");
+
+    const base = Date.parse(
+        `${iso}T${hora}:00:00Z`
+    );
+
+    const formatter = new Intl.DateTimeFormat(
+
+        "en-GB",
+
+        {
+
+            timeZone: CONFIG.fusoHorario,
+
+            year: "numeric",
+
+            month: "2-digit",
+
+            day: "2-digit",
+
+            hour: "2-digit",
+
+            minute: "2-digit",
+
+            second: "2-digit",
+
+            hourCycle: "h23"
+
+        }
+
+    );
+
+    let instante = base;
+
+    for (let i = 0; i < 3; i++) {
+
+        const partes =
+            formatter.formatToParts(
+                new Date(instante)
+            );
+
+        const get = tipo =>
+            Number(
+                partes.find(p => p.type === tipo).value
+            );
+
+        const local = Date.UTC(
+
+            get("year"),
+
+            get("month") - 1,
+
+            get("day"),
+
+            get("hour"),
+
+            get("minute"),
+
+            get("second")
+
+        );
+
+        const diferenca = base - local;
+
+        instante += diferenca;
+
+        if (diferenca === 0) break;
+
+    }
+
+    return instante;
+
+}
+
+/* ==========================================
+   03. APRESENTAÇÃO INICIAL
+========================================== */
+
+function iniciarIntro() {
+
+    if (reduzido) return;
+
+    try {
+
+        if (
+            sessionStorage.getItem("okspit_intro_42")
+        ) return;
+
+    } catch {}
+
+    const intro = $("intro");
+
+    intro.hidden = false;
+
+    const overflowAnterior =
+        document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    let finalizado = false;
+
+
+
+    function finalizar() {
+
+        if (finalizado) return;
+
+        finalizado = true;
+
+
+
+        intro.classList.add("finished");
+
+        document.body.style.overflow =
+            overflowAnterior;
+
+        try {
+
+            sessionStorage.setItem(
+                "okspit_intro_42","1"
+            );
+
+        } catch {}
 
         setTimeout(() => {
-            const campo = document.getElementById("nome");
-            if (campo) campo.focus();
-        }, 120);
+
+            intro.hidden = true;
+
+        },550);
+
     }
 
-    function fecharModal() {
-        modal.classList.remove("ativo");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("modal-aberto");
+    $("skipIntro").addEventListener(
 
-        if (ultimoFoco) ultimoFoco.focus();
+        "click",
+
+        finalizar,
+
+        { once:true }
+
+    );
+
+    setTimeout(finalizar,3000);
+
+}
+
+/* ==========================================
+   04. DATAS COMEMORATIVAS
+========================================== */
+
+/*
+ * Cálculo da Páscoa pelo calendário gregoriano.
+ */
+
+function obterPascoa(ano) {
+
+    const a = ano % 19;
+
+    const b = Math.floor(ano / 100);
+
+    const c = ano % 100;
+
+    const d = Math.floor(b / 4);
+
+    const e = b % 4;
+
+    const f = Math.floor((b + 8) / 25);
+
+    const g = Math.floor((b - f + 1) / 3);
+
+    const h = (19*a + b - d - g + 15) % 30;
+
+    const i = Math.floor(c / 4);
+
+    const k = c % 4;
+
+    const l = (32 + 2*e + 2*i - h - k) % 7;
+
+    const m = Math.floor((a + 11*h + 22*l) / 451);
+
+    const mes = Math.floor(
+        (h + l - 7*m + 114) / 31
+    );
+
+    const dia = (
+        (h + l - 7*m + 114) % 31
+    ) + 1;
+
+    return civil(ano,mes,dia);
+
+}
+
+function segundoDomingo(ano,mes) {
+
+    const primeiro = civil(ano,mes,1);
+
+    const ajuste =
+        (7 - primeiro.getUTCDay()) % 7;
+
+    return adicionarDias(
+        primeiro,
+        ajuste + 7
+    );
+
+}
+
+function dentroPeriodo(data,inicio,fim) {
+
+    return data >= inicio && data <= fim;
+
+}
+
+function obterTemaComemorativo() {
+
+    const hoje = obterDataBrasil();
+
+    const data = hojeCivil();
+
+    const pascoa = obterPascoa(hoje.ano);
+
+    const carnaval = adicionarDias(pascoa,-47);
+
+    const maes = segundoDomingo(hoje.ano,5);
+
+    const pais = segundoDomingo(hoje.ano,8);
+
+    if (hoje.mes === 12) {
+
+        return {
+
+            tema: "natal",
+
+            mensagem:
+                "🎄 NATAL OK.SPIT — QUE A SORTE ILUMINE SUAS FESTAS",
+
+            simbolos: ["❄","✦","❅","✧"],
+
+            luzes: true
+
+        };
+
     }
 
-    abrir.addEventListener("click", abrirModal);
+    if (hoje.mes === 1 && hoje.dia <= 15) {
 
-    if (fechar) {
-        fechar.addEventListener("click", fecharModal);
+        return {
+
+            tema: "ano-novo",
+
+            mensagem:
+                "✨ NOVO ANO, NOVAS CHANCES. FELIZ ANO NOVO!",
+
+            simbolos: ["✦","✧","✨","★"]
+
+        };
+
     }
 
-    if (backdrop) {
-        backdrop.addEventListener("click", fecharModal);
+    if (dentroPeriodo(
+
+        data,
+
+        adicionarDias(carnaval,-10),
+
+        adicionarDias(carnaval,1)
+
+    )) {
+
+        return {
+
+            tema: "carnaval",
+
+            mensagem:
+                "🎊 CARNAVAL OK.SPIT — ENTRE NA FOLIA DA SORTE",
+
+            simbolos: ["🎊","✦","●","◆"]
+
+        };
+
     }
 
-    document.addEventListener("keydown", event => {
-        if (
-            event.key === "Escape" &&
-            modal.classList.contains("ativo")
-        ) {
-            fecharModal();
+    if (dentroPeriodo(
+
+        data,
+
+        adicionarDias(pascoa,-14),
+
+        pascoa
+
+    )) {
+
+        return {
+
+            tema: "pascoa",
+
+            mensagem:
+                "🐰 UMA PÁSCOA RECHEADA DE BOAS OPORTUNIDADES",
+
+            simbolos: ["✦","🍫","🥚"]
+
+        };
+
+    }
+
+    if (dentroPeriodo(
+
+        data,
+
+        adicionarDias(maes,-7),
+
+        maes
+
+    )) {
+
+        return {
+
+            tema: "maes",
+
+            mensagem:
+                "🌷 FELIZ DIA DAS MÃES — UMA HOMENAGEM ESPECIAL",
+
+            simbolos: ["♥","🌷","✿"]
+
+        };
+
+    }
+
+    if (hoje.mes === 6) {
+
+        return {
+
+            tema: "junina",
+
+            mensagem:
+                "🌽 ARRAIÁ DA SORTE OK.SPIT",
+
+            simbolos: ["◆","▲","✦"]
+
+        };
+
+    }
+
+    if (dentroPeriodo(
+
+        data,
+
+        adicionarDias(pais,-7),
+
+        pais
+
+    )) {
+
+        return {
+
+            tema: "pais",
+
+            mensagem:
+                "💙 FELIZ DIA DOS PAIS",
+
+            simbolos: ["✦","★","♥"]
+
+        };
+
+    }
+
+    if (hoje.mes === 9 && hoje.dia <= 7) {
+
+        return {
+
+            tema: "brasil",
+
+            mensagem:
+                "🇧🇷 SEMANA DA INDEPENDÊNCIA DO BRASIL",
+
+            simbolos: ["◆","✦","★"]
+
+        };
+
+    }
+
+    if (hoje.mes === 10 && hoje.dia <= 12) {
+
+        return {
+
+            tema: "criancas",
+
+            mensagem:
+                "🎈 MÊS DAS CRIANÇAS — CELEBRE A ALEGRIA",
+
+            simbolos: ["🎈","★","✦"]
+
+        };
+
+    }
+
+    if (hoje.mes === 10 && hoje.dia >= 24) {
+
+        return {
+
+            tema: "halloween",
+
+            mensagem:
+                "🎃 HALLOWEEN OK.SPIT — SUSTOS NÃO, SORTE!",
+
+            simbolos: ["🎃","✦","★"]
+
+        };
+
+    }
+
+    if (hoje.mes === 11) {
+
+        const ultimo = ultimoDiaMes(
+            hoje.ano,11
+        );
+
+        const ultimaSexta = adicionarDias(
+
+            ultimo,
+
+            -((ultimo.getUTCDay() - 5 + 7) % 7)
+
+        );
+
+        if (dentroPeriodo(
+
+            data,
+
+            adicionarDias(ultimaSexta,-7),
+
+            ultimaSexta
+
+        )) {
+
+            return {
+
+                tema: "black-friday",
+
+                mensagem:
+                    "⚡ SEMANA BLACK FRIDAY OK.SPIT",
+
+                simbolos: ["✦","⚡","◆"]
+
+            };
+
         }
+
+    }
+
+    return null;
+
+}
+
+function aplicarTemaComemorativo() {
+
+    const tema = obterTemaComemorativo();
+
+    const banner = $("seasonBanner");
+
+    const decoracao = $("seasonDecoration");
+
+    const luzes = $("festiveLights");
+
+    decoracao.replaceChildren();
+
+    luzes.replaceChildren();
+
+    banner.hidden = true;
+
+    luzes.hidden = true;
+
+    delete document.body.dataset.theme;
+
+    if (!tema) return;
+
+    document.body.dataset.theme = tema.tema;
+
+    banner.textContent = tema.mensagem;
+
+    banner.hidden = false;
+
+    if (tema.luzes) {
+
+        luzes.hidden = false;
+
+        const cores = [
+
+            "#ff4545",
+
+            "#ffd166",
+
+            "#32c875",
+
+            "#ffb34d"
+
+        ];
+
+        for (let i = 0; i < 32; i++) {
+
+            const luz = document.createElement("span");
+
+            luz.className = "festive-light";
+
+            luz.style.setProperty(
+
+                "--light-color",
+
+                cores[i % cores.length]
+
+            );
+
+            luz.style.animationDelay =
+                `${i * .17}s`;
+
+            luzes.append(luz);
+
+        }
+
+    }
+
+    if (reduzido) return;
+
+    const quantidade =
+
+        window.innerWidth < 760 ? 12 : 24;
+
+    for (let i = 0; i < quantidade; i++) {
+
+        const elemento =
+            document.createElement("span");
+
+        elemento.className = "season-particle";
+
+        elemento.textContent =
+
+            tema.simbolos[
+                i % tema.simbolos.length
+            ];
+
+        elemento.style.left =
+            `${Math.random()*100}%`;
+
+        elemento.style.fontSize =
+            `${10 + Math.random()*14}px`;
+
+        elemento.style.color =
+            "var(--season2)";
+
+        elemento.style.animationDuration =
+            `${12 + Math.random()*12}s`;
+
+        elemento.style.animationDelay =
+            `-${Math.random()*20}s`;
+
+        decoracao.append(elemento);
+
+    }
+
+}
+
+/* ==========================================
+   05. PROGRAMAÇÃO DOS SORTEIOS
+========================================== */
+
+function proximaSegunda() {
+
+    const hoje = hojeCivil();
+
+    let data = adicionarDias(
+
+        hoje,
+
+        (1 - hoje.getUTCDay() + 7) % 7
+
+    );
+
+    if (instanteSorteio(data) <= Date.now()) {
+
+        data = adicionarDias(data,7);
+
+    }
+
+    return data;
+
+}
+
+function ultimaSegunda(ano, mes) {
+    const fim = ultimoDiaMes(ano, mes);
+    return adicionarDias(fim, -((fim.getUTCDay() + 6) % 7));
+}
+
+function proximoEncerramento() {
+
+    const hoje = obterDataBrasil();
+
+    let data = ultimaSegunda(
+        hoje.ano,hoje.mes
+    );
+
+    if (instanteSorteio(data) <= Date.now()) {
+
+        data = ultimaSegunda(
+            hoje.ano,hoje.mes + 1
+        );
+
+    }
+
+    return data;
+
+}
+
+function atualizarContagem() {
+
+    const semanal = proximaSegunda();
+
+    const mensal = proximoEncerramento();
+
+    const mesmaData =
+        isoCivil(semanal) === isoCivil(mensal);
+
+    const proxima =
+        semanal <= mensal ? semanal : mensal;
+
+    const eSemanal =
+        isoCivil(proxima) === isoCivil(semanal);
+
+    let descricao;
+
+    if (mesmaData) {
+
+        descricao =
+            "Evento semanal especial — 4 ganhadores";
+
+    } else if (eSemanal) {
+
+        descricao =
+            "Sorteio semanal — 2 ganhadores";
+
+    } else {
+
+        descricao =
+            "Encerramento — 1 geral + 1 aniversariante";
+
+    }
+
+    $("proximoSorteio").textContent =
+
+        `${formatarData(proxima)} às 19h`;
+
+    $("tipoProximoSorteio").textContent =
+        descricao;
+
+    $("weeklyDate").textContent =
+
+        `Próxima segunda: ${formatarData(semanal)} às 19h`;
+
+    $("monthlyDate").textContent =
+
+        `${formatarData(mensal)} às 19h`;
+
+    $("birthdayDrawDate").textContent =
+
+        `${formatarData(mensal)} às 19h`;
+
+    const restante = Math.max(
+
+        0,
+
+        Math.floor(
+
+            (instanteSorteio(proxima) - Date.now()) / 1000
+
+        )
+
+    );
+
+    const dias = Math.floor(restante / 86400);
+
+    const horas = Math.floor(
+        restante % 86400 / 3600
+    );
+
+    const minutos = Math.floor(
+        restante % 3600 / 60
+    );
+
+    const segundos = restante % 60;
+
+    $("dias").textContent =
+        String(dias).padStart(2,"0");
+
+    $("horas").textContent =
+        String(horas).padStart(2,"0");
+
+    $("minutos").textContent =
+        String(minutos).padStart(2,"0");
+
+    $("segundos").textContent =
+        String(segundos).padStart(2,"0");
+
+}
+
+/* ==========================================
+   06. CALENDÁRIO
+========================================== */
+
+let mesCalendario = civil(
+
+    obterDataBrasil().ano,
+
+    obterDataBrasil().mes,
+
+    1
+
+);
+
+function renderizarCalendario() {
+
+    const ano = mesCalendario.getUTCFullYear();
+
+    const mes = mesCalendario.getUTCMonth() + 1;
+
+    const primeiro = civil(ano,mes,1);
+
+    const ultimo = ultimoDiaMes(ano,mes);
+
+    const totalDias = ultimo.getUTCDate();
+
+    const inicio =
+        (primeiro.getUTCDay() + 6) % 7;
+
+    const grid = $("calendarGrid");
+
+    const hoje = obterDataBrasil().iso;
+
+    grid.replaceChildren();
+
+    $("calendarTitle").textContent =
+        `${MESES[mes-1]} de ${ano}`;
+
+    for (let i = 0; i < inicio; i++) {
+
+        const vazio = document.createElement("div");
+
+        vazio.className = "calendar-day blank";
+
+        grid.append(vazio);
+
+    }
+
+    for (let dia = 1; dia <= totalDias; dia++) {
+
+        const data = civil(ano,mes,dia);
+
+        const segunda = data.getUTCDay() === 1;
+
+        const encerramento = isoCivil(data) === isoCivil(ultimaSegunda(ano, mes));
+
+        const celula = document.createElement("div");
+
+        celula.className = "calendar-day";
+
+        if (segunda) {
+
+            celula.classList.add("weekly");
+
+        }
+
+        if (encerramento) {
+
+            celula.classList.add("monthly");
+
+        }
+
+        if (isoCivil(data) === hoje) {
+
+            celula.classList.add("today");
+
+        }
+
+        if (isoCivil(data) < hoje) {
+
+            celula.classList.add("past");
+
+        }
+
+        const numero =
+            document.createElement("strong");
+
+        numero.textContent = dia;
+
+        celula.append(numero);
+
+        if (segunda || encerramento) {
+
+            const legenda =
+                document.createElement("small");
+
+            legenda.textContent =
+
+                segunda && encerramento
+
+                    ? "4 prêmios • 1 evento"
+
+                    : "2 prêmios";
+
+            celula.title =
+
+                segunda && encerramento
+
+                    ? "2 semanais, 1 geral e 1 aniversariante"
+
+                    : segunda
+
+                        ? "Sorteio semanal às 19h"
+
+                        : "Geral e aniversariante às 19h";
+
+            celula.append(legenda);
+
+        }
+
+        grid.append(celula);
+
+    }
+
+    atualizarPremiosPrevistos();
+
+}
+
+function atualizarPremiosPrevistos() {
+
+    const hoje = obterDataBrasil();
+
+    const totalDias = ultimoDiaMes(
+
+        hoje.ano,
+
+        hoje.mes
+
+    ).getUTCDate();
+
+    let segundas = 0;
+
+    for (let dia = 1; dia <= totalDias; dia++) {
+
+        if (
+
+            civil(
+
+                hoje.ano,
+
+                hoje.mes,
+
+                dia
+
+            ).getUTCDay() === 1
+
+        ) {
+
+            segundas++;
+
+        }
+
+    }
+
+    $("totalPremios").textContent =
+
+        segundas * 2 + 2;
+
+}
+
+$("prevMonth").addEventListener("click",() => {
+
+    mesCalendario.setUTCMonth(
+        mesCalendario.getUTCMonth()-1
+    );
+
+    renderizarCalendario();
+
+});
+
+$("nextMonth").addEventListener("click",() => {
+
+    mesCalendario.setUTCMonth(
+        mesCalendario.getUTCMonth()+1
+    );
+
+    renderizarCalendario();
+
+});
+
+$("currentMonth").addEventListener("click",() => {
+
+    const hoje = obterDataBrasil();
+
+    mesCalendario = civil(
+        hoje.ano,hoje.mes,1
+    );
+
+    renderizarCalendario();
+
+});
+
+/* ==========================================
+   07. MENSAGENS E VALIDAÇÕES
+========================================== */
+
+function mensagem(id,texto,tipo="success") {
+
+    const elemento = $(id);
+
+    elemento.textContent = texto;
+
+    elemento.className = `message ${tipo}`;
+
+}
+
+function normalizarTelefone(valor) {
+
+    let telefone = String(valor)
+        .replace(/\D/g,"");
+
+    if (telefone.length === 11) {
+
+        telefone = "55" + telefone;
+
+    }
+
+    return /^55[1-9][0-9]9[0-9]{8}$/
+        .test(telefone)
+
+        ? telefone
+
+        : null;
+
+}
+
+function formatarTelefone(valor) {
+
+    const numero = normalizarTelefone(valor);
+
+    if (!numero) return valor;
+
+    const nacional = numero.slice(2);
+
+    return nacional.replace(
+
+        /^(\d{2})(\d{5})(\d{4})$/,
+
+        "($1) $2-$3"
+
+    );
+
+}
+
+function formatarNumero(valor) {
+
+    if (
+
+        valor === null ||
+
+        valor === undefined ||
+
+        valor === ""
+
+    ) return "—";
+
+    const numero = Number(valor);
+
+    if (
+
+        !Number.isInteger(numero) ||
+
+        numero < 1 ||
+
+        numero > 9999
+
+    ) return "—";
+
+    return String(numero).padStart(4,"0");
+
+}
+
+function dataValida(valor) {
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+
+        return false;
+
+    }
+
+    const data = new Date(
+        valor + "T12:00:00Z"
+    );
+
+    return (
+
+        !Number.isNaN(data.getTime()) &&
+
+        isoCivil(data) === valor &&
+
+        valor <= obterDataBrasil().iso
+
+    );
+
+}
+
+function atualizarTextoCadastro() {
+    const atualizar = $("tipoCadastro").value === "atualizar";
+    $("avisoAtualizacao").hidden = !atualizar;
+    $("btnCadastrar").textContent = atualizar ? "SOLICITAR ATUALIZAÇÃO →" : "SOLICITAR PARTICIPAÇÃO →";
+}
+$("tipoCadastro").addEventListener("change", atualizarTextoCadastro);
+
+function atualizarBotaoCadastro() {
+
+    $("btnCadastrar").disabled =
+
+        enviandoCadastro ||
+
+        !$("contatoSalvo").checked ||
+
+        !$("confirmacaoDivulgacao").checked ||
+
+        !$("consentimento").checked;
+
+}
+
+[
+
+    "contatoSalvo",
+
+    "confirmacaoDivulgacao",
+
+    "consentimento"
+
+].forEach(id => {
+
+    $(id).addEventListener(
+        "change",
+        atualizarBotaoCadastro
+    );
+
+});
+
+$("telefone").addEventListener("blur",() => {
+
+    $("telefone").value = formatarTelefone(
+        $("telefone").value
+    );
+
+});
+
+/* ==========================================
+   08. SALVAR CONTATO OFICIAL
+========================================== */
+
+$("salvarContato").addEventListener("click",() => {
+
+    const vcard = [
+
+        "BEGIN:VCARD",
+
+        "VERSION:3.0",
+
+        "N:Oliveira;Sarah;;;",
+
+        "FN:Sarah Oliveira - Marketing OK.SPIT",
+
+        "ORG:OK.SPIT",
+
+        "TEL;TYPE=CELL:+5562992104211",
+
+        "END:VCARD"
+
+    ].join("\r\n");
+
+    const blob = new Blob(
+
+        [vcard],
+
+        { type:"text/vcard;charset=utf-8" }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "Sarah-Oliveira-OKSPIT.vcf";
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    },1000);
+
+    mensagem(
+
+        "contactStatus",
+
+        "Abra o arquivo de contato e confirme que ele foi salvo na sua agenda.",
+
+        "info"
+
+    );
+
+});
+
+/* ==========================================
+   09. TRATAMENTO DE ERROS DO SUPABASE
+========================================== */
+
+function erroCadastro(error) {
+
+    const codigo = String(error?.code || "");
+    if (codigo === "P0001") return mensagemRecusa({mensagem:error?.message});
+    if (codigo === "23505") return "Não foi possível registrar outra solicitação. Se você já enviou seus dados, aguarde a equipe de marketing.";
+
+    const status = Number(error?.status || 0);
+
+    if (
+
+        codigo === "PGRST202" ||
+
+        codigo === "42883"
+
+    ) {
+
+        return "O cadastro está temporariamente em manutenção. A equipe precisa atualizar a integração do sistema.";
+
+    }
+
+    if (
+
+        codigo === "42501" ||
+
+        status === 401 ||
+
+        status === 403
+
+    ) {
+
+        return "O cadastro está temporariamente indisponível. Entre em contato com a equipe de marketing.";
+
+    }
+
+    if (
+
+        status === 429 ||
+
+        codigo === "429"
+
+    ) {
+
+        return "Muitas solicitações. Aguarde alguns minutos antes de tentar novamente.";
+
+    }
+
+    if (
+
+        codigo === "23514" ||
+
+        codigo === "22007" ||
+
+        codigo === "22P02"
+
+    ) {
+
+        return "Confira os dados informados, principalmente o WhatsApp e a data de nascimento.";
+
+    }
+
+    if (
+
+        error instanceof TypeError ||
+
+        /fetch|network|timeout/i.test(
+            String(error?.message || "")
+        )
+
+    ) {
+
+        return "Não foi possível conectar ao servidor. Confira sua internet e tente novamente.";
+
+    }
+
+    return "Não foi possível confirmar o envio. Tente novamente ou fale com a equipe de marketing.";
+
+}
+
+function mensagemRecusa(resultado) {
+
+    const texto = String(
+
+        resultado?.mensagem || ""
+
+    ).trim();
+
+    /*
+     * Exibe apenas mensagens conhecidas e seguras.
+     * Não expõe detalhes internos do banco de dados.
+     */
+
+    if (/fechad|encerrad|indispon.vel/i.test(texto)) {
+
+        return "Os cadastros estão temporariamente fechados. Aguarde a liberação da equipe de marketing.";
+
+    }
+
+    if (/vers.o|regulamento/i.test(texto)) {
+
+        return "O regulamento foi atualizado. Recarregue a página antes de continuar.";
+
+    }
+
+    if (/telefone|whatsapp/i.test(texto)) {
+
+        return "Confira o número do WhatsApp informado.";
+
+    }
+
+    if (/nascimento|idade/i.test(texto)) {
+
+        return "Confira sua data de nascimento.";
+
+    }
+
+    if (/nome/i.test(texto)) {
+
+        return "Informe seu nome e sobrenome corretamente.";
+
+    }
+
+    if (/consentimento|confirma/i.test(texto)) {
+
+        return "Conclua todas as confirmações obrigatórias.";
+
+    }
+
+    return "A solicitação não foi aceita neste momento. Fale com a equipe de marketing.";
+
+}
+
+/* ==========================================
+   10. CADASTRO INTEGRADO AO SUPABASE
+========================================== */
+
+$("receiptList").addEventListener("click", () => { location.hash = "central"; });
+$("cadastroForm").addEventListener(
+
+    "submit",
+
+    async event => {
+
+        event.preventDefault();
+
+        if (enviandoCadastro) return;
+        $("luckyReceipt").hidden = true;
+        $("receiptNumber").textContent = "";
+
+        const nome = $("nome").value
+
+            .trim()
+
+            .replace(/\s+/g," ");
+
+        const nascimento =
+            $("nascimento").value;
+
+        const telefone = normalizarTelefone(
+            $("telefone").value
+        );
+
+        if (
+
+            nome.length < 5 ||
+
+            nome.length > 120 ||
+
+            nome.split(" ").length < 2
+
+        ) {
+
+            mensagem(
+
+                "mensagem",
+
+                "Informe seu nome e sobrenome.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (!dataValida(nascimento)) {
+
+            mensagem(
+
+                "mensagem",
+
+                "Informe uma data de nascimento válida.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (!telefone) {
+
+            mensagem(
+
+                "mensagem",
+
+                "Informe um WhatsApp válido com DDD.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (
+
+            !$("contatoSalvo").checked ||
+
+            !$("confirmacaoDivulgacao").checked ||
+
+            !$("consentimento").checked
+
+        ) {
+
+            mensagem(
+
+                "mensagem",
+
+                "Conclua todas as confirmações obrigatórias.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (!db) {
+
+            mensagem(
+
+                "mensagem",
+
+                "Sistema temporariamente indisponível. A equipe precisa verificar a conexão com o servidor.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        enviandoCadastro = true;
+
+        atualizarBotaoCadastro();
+
+        $("btnCadastrar").textContent =
+            "ENVIANDO SOLICITAÇÃO...";
+
+        mensagem(
+
+            "mensagem",
+
+            "Enviando seus dados com segurança...",
+
+            "info"
+
+        );
+
+        try {
+
+            const {data,error} = await db.rpc(
+
+                CONFIG.rpcCadastro,
+
+                {
+
+                    p_nome: nome,
+
+                    p_whatsapp: telefone,
+
+                    p_nascimento: nascimento,
+
+                    p_contato_salvo:
+                        $("contatoSalvo").checked,
+
+                    p_consentimento:
+                        $("consentimento").checked,
+
+                    p_confirmacao_divulgacao:
+                        $("confirmacaoDivulgacao").checked,
+
+                    p_versao_regulamento:
+                        CONFIG.versaoRegulamento
+
+                }
+
+            );
+
+            if (error) throw error;
+
+            const resultado = Array.isArray(data)
+
+                ? data[0]
+
+                : data;
+
+            if (!resultado || resultado.ok !== true) {
+
+                mensagem(
+
+                    "mensagem",
+
+                    mensagemRecusa(resultado),
+
+                    "error"
+
+                );
+
+                return;
+
+            }
+
+            const numero = formatarNumero(
+
+                resultado.numero_da_sorte
+
+            );
+
+            if (resultado.campanha === obterCampanha() && numero !== "—") {
+                $("receiptNumber").textContent = numero;
+                $("receiptCampaign").textContent = "Campanha: " + resultado.campanha;
+                $("luckyReceipt").hidden = false;
+                mensagem("mensagem", "Cadastro recebido! Seu número foi reservado.", "success");
+                $("luckyReceipt").focus();
+            } else {
+                mensagem("mensagem", "Solicitação recebida! A equipe confirmará sua identidade e seu número existente, sem gerar outro para o mesmo mês.", "success");
+            }
+
+            $("cadastroForm").reset();
+            atualizarTextoCadastro();
+
+            $("contactStatus").textContent = "";
+
+            carregarPainel();
+
+        } catch(error) {
+
+            /*
+             * Não registrar nome, telefone,
+             * nascimento ou conteúdo da solicitação.
+             */
+
+            console.error(
+
+                "OKSPIT: falha no cadastro",
+
+                error?.code || "CONEXAO"
+
+            );
+
+            mensagem(
+
+                "mensagem",
+
+                erroCadastro(error),
+
+                "error"
+
+            );
+
+        } finally {
+
+            enviandoCadastro = false;
+
+            atualizarTextoCadastro();
+
+            atualizarBotaoCadastro();
+
+        }
+
+    }
+
+);
+
+/* ==========================================
+   11. ANIVERSARIANTES DO DIA
+========================================== */
+
+function renderizarAniversariantes(lista) {
+
+    const container = $("birthdayList");
+
+    container.replaceChildren();
+
+    const hoje = obterDataBrasil();
+
+    $("birthdayDate").textContent =
+
+        `ANIVERSARIANTES DE HOJE • ${hoje.dia} DE ${MESES[hoje.mes-1].toUpperCase()}`;
+
+    if (!lista.length) {
+
+        const vazio =
+            document.createElement("div");
+
+        vazio.className = "birthday-empty";
+
+        vazio.textContent =
+
+            "Nenhum aniversariante autorizado para exibição hoje. Que seu mês seja repleto de boas oportunidades!";
+
+        container.append(vazio);
+
+        return;
+
+    }
+
+    lista.forEach(item => {
+
+        if (
+
+            !item ||
+
+            typeof item.nome_publico !== "string" ||
+
+            !item.nome_publico.trim()
+
+        ) return;
+
+        const card =
+            document.createElement("article");
+
+        card.className = "birthday-person";
+
+        const bolo =
+            document.createElement("div");
+
+        bolo.className = "cake";
+
+        bolo.textContent = "🎂";
+
+        const nome =
+            document.createElement("h3");
+
+        nome.textContent = item.nome_publico;
+
+        const texto =
+            document.createElement("p");
+
+        texto.textContent =
+
+            "Hoje é o seu dia! Que este novo ciclo seja repleto de saúde, conquistas, felicidade e muita sorte. Feliz aniversário!";
+
+        const assinatura =
+            document.createElement("span");
+
+        assinatura.className =
+            "birthday-signature";
+
+        assinatura.textContent =
+            "COM CARINHO, EQUIPE OK.SPIT";
+
+        card.append(
+
+            bolo,
+
+            nome,
+
+            texto,
+
+            assinatura
+
+        );
+
+        container.append(card);
+
+    });
+
+    if (!container.children.length) {
+
+        const vazio =
+            document.createElement("div");
+
+        vazio.className = "birthday-empty";
+
+        vazio.textContent =
+            "Nenhum aniversariante disponível.";
+
+        container.append(vazio);
+
+    }
+
+}
+
+async function carregarAniversariantes() {
+
+    if (carregandoAniversariantes) return;
+
+    carregandoAniversariantes = true;
+
+    const dataConsulta =
+        obterDataBrasil().iso;
+
+    try {
+
+        if (!db) {
+
+            throw new Error("SUPABASE_INDISPONIVEL");
+
+        }
+
+        const {data,error} = await db.rpc(
+
+            CONFIG.rpcAniversariantes
+
+        );
+
+        if (error) throw error;
+
+        if (
+
+            dataConsulta !== obterDataBrasil().iso
+
+        ) return;
+
+        if (!Array.isArray(data)) {
+
+            throw new Error("RESPOSTA_INVALIDA");
+
+        }
+
+        renderizarAniversariantes(data);
+
+    } catch(error) {
+
+        $("birthdayList").replaceChildren();
+
+        const aviso =
+            document.createElement("div");
+
+        aviso.className = "birthday-empty";
+
+        aviso.textContent =
+
+            "Não foi possível consultar os aniversariantes de hoje.";
+
+        $("birthdayList").append(aviso);
+
+        console.warn(
+
+            "OKSPIT: aniversariantes indisponíveis",
+
+            error?.code || "CONSULTA"
+
+        );
+
+    } finally {
+
+        carregandoAniversariantes = false;
+
+    }
+
+}
+
+/* ==========================================
+   12. CENTRAL PÚBLICA
+========================================== */
+
+function registroValido(item) {
+
+    return (
+
+        item &&
+
+        typeof item.nome_publico === "string" &&
+
+        item.nome_publico.trim().length > 0 &&
+
+        formatarNumero(item.numero_da_sorte) !== "—"
+
+    );
+
+}
+
+function ganhadorValido(item) {
+    if (!item || typeof item.nome_publico !== "string" || !item.nome_publico.trim()) return false;
+    return item.origem === "historico" || item.modalidade === "historico" || registroValido(item);
+}
+
+function atualizarEstatisticas() {
+
+    const disponivel =
+
+        painelDisponivel &&
+
+        campanhaCarregada === obterCampanha();
+
+    $("totalParticipantes").textContent =
+
+        disponivel
+
+            ? dados.participantes.length
+
+            : "—";
+
+    $("totalGanhadores").textContent =
+
+        disponivel
+
+            ? dados.ganhadores.length
+
+            : "—";
+
+    $("totalAniversariantes").textContent =
+
+        disponivel
+
+            ? dados.aniversariantes.length
+
+            : "—";
+
+}
+
+function invalidarPainel() {
+
+    painelDisponivel = false;
+
+    campanhaCarregada = null;
+
+    dados = {
+
+        participantes: [],
+
+        ganhadores: [],
+
+        aniversariantes: []
+
+    };
+
+    atualizarEstatisticas();
+
+    $("lastUpdate").textContent = "Indisponível";
+    $("whatsappTime").textContent = "";
+
+    renderizarLista();
+
+}
+
+async function carregarPainel() {
+
+    if (carregandoPainel) return;
+
+    carregandoPainel = true;
+
+    $("atualizarLista").disabled = true;
+    $("atualizarLista").textContent = "Consultando…";
+
+    const campanhaConsulta =
+        obterCampanha();
+
+    try {
+
+        if (!db) {
+
+            throw new Error("SUPABASE_INDISPONIVEL");
+
+        }
+
+        const {data,error} = await db.rpc(
+
+            CONFIG.rpcPainel
+
+        );
+
+        if (error) throw error;
+
+        const resultado = Array.isArray(data)
+
+            ? data[0]
+
+            : data;
+
+        if (
+
+            !resultado ||
+
+            resultado.campanha !== campanhaConsulta ||
+
+            campanhaConsulta !== obterCampanha() ||
+
+            !Array.isArray(resultado.participantes) ||
+
+            !Array.isArray(resultado.ganhadores) ||
+
+            !Array.isArray(resultado.aniversariantes)
+
+        ) {
+
+            throw new Error("PAINEL_INVALIDO");
+
+        }
+
+        dados = {
+
+            participantes:
+                resultado.participantes.filter(item => registroValido(item) && ["ativo","pendente","ganhador"].includes(item.status)),
+
+            ganhadores:
+                resultado.ganhadores.filter(
+                    ganhadorValido
+                ),
+
+            aniversariantes:
+                resultado.aniversariantes.filter(
+                    registroValido
+                )
+
+        };
+
+        campanhaCarregada = resultado.campanha;
+
+        painelDisponivel = true;
+
+        const hora = new Intl.DateTimeFormat(
+
+            "pt-BR",
+
+            {
+
+                timeZone: CONFIG.fusoHorario,
+
+                hour: "2-digit",
+
+                minute: "2-digit"
+
+            }
+
+        ).format(new Date());
+
+        $("lastUpdate").textContent =
+            `Atualizado às ${hora}`;
+
+        $("whatsappTime").textContent =
+            `Consulta realizada às ${hora}`;
+
+        atualizarEstatisticas();
+
+        renderizarLista();
+
+    } catch(error) {
+
+        invalidarPainel();
+
+        console.warn(
+
+            "OKSPIT: painel indisponível",
+
+            error?.code || "CONSULTA"
+
+        );
+
+    } finally {
+
+        carregandoPainel = false;
+
+        $("atualizarLista").disabled = false;
+    $("atualizarLista").textContent = "↻ Atualizar";
+
+    }
+
+}
+
+function normalizarBusca(texto) {
+
+    return String(texto || "")
+
+        .normalize("NFD")
+
+        .replace(/[\u0300-\u036f]/g,"")
+
+        .toLowerCase()
+
+        .trim();
+
+}
+
+function statusParticipante(item) {
+    if (abaAtual !== "ganhadores" && item.status === "restrito") return "🔒 RESTRITO";
+    if (abaAtual !== "ganhadores" && ["inativo","bloqueado"].includes(item.status)) return "Não habilitado";
+
+    if (
+
+        abaAtual === "ganhadores" ||
+
+        item.status === "ganhador"
+
+    ) {
+
+        return "🏆 Ganhador";
+
+    }
+
+    if (item.status === "ativo") {
+
+        return "✓ Habilitado";
+
+    }
+
+    if (item.status === "pendente") {
+
+        return "Número reservado";
+
+    }
+
+    return "Indisponível";
+
+}
+
+function renderizarLista() {
+
+    const container = $("participantList");
+
+    container.replaceChildren();
+
+    const ganhadores =
+        abaAtual === "ganhadores";
+
+    $("listTitle").textContent =
+
+        ganhadores
+
+            ? "🏆 GANHADORES OFICIAIS"
+
+            : "🎟️ PARTICIPANTES DA CAMPANHA";
+
+    $("listDescription").textContent =
+
+        ganhadores
+
+            ? "Confira os resultados disponibilizados."
+
+            : "Consulte seu número oficial. Número reservado não significa habilitação para o sorteio.";
+
+    if (
+
+        !painelDisponivel ||
+
+        campanhaCarregada !== obterCampanha()
+
+    ) {
+
+        const aviso =
+            document.createElement("div");
+
+        aviso.className = "empty";
+
+        aviso.textContent =
+
+            "A lista oficial está temporariamente indisponível.";
+
+        container.append(aviso);
+
+        $("listCount").textContent =
+            "Consulta indisponível";
+
+
+
+
+
+        return;
+
+    }
+
+    const lista = dados[abaAtual];
+
+    const busca = normalizarBusca(
+        $("busca").value
+    );
+
+    const filtrados = lista.filter(item => {
+
+        const nome = normalizarBusca(
+            item.nome_publico
+        );
+
+        const numero = formatarNumero(
+            item.numero_da_sorte
+        );
+
+        return (
+
+            !busca ||
+
+            nome.includes(busca) ||
+
+            (numero !== "—" && numero.includes(busca))
+
+        );
+
+    });
+
+    if (!ganhadores) filtrados.sort((a,b) => $("ordemLista").value === "nome"
+        ? a.nome_publico.localeCompare(b.nome_publico,"pt-BR")
+        : Number(a.numero_da_sorte)-Number(b.numero_da_sorte));
+    $("listCount").textContent = `${filtrados.length} de ${lista.length} registros`;
+
+
+
+
+
+    if (!filtrados.length) {
+
+        const aviso =
+            document.createElement("div");
+
+        aviso.className = "empty";
+
+        aviso.textContent =
+
+            busca
+
+                ? "Nenhum resultado encontrado."
+
+                : ganhadores
+
+                    ? "Nenhum resultado publicado nesta campanha."
+
+                    : "Nenhum participante disponível para divulgação nesta campanha.";
+
+        container.append(aviso);
+
+        return;
+
+    }
+
+    const fragmento =
+        document.createDocumentFragment();
+
+    filtrados.forEach(item => {
+
+        const linha =
+            document.createElement("div");
+
+        linha.className = ganhadores ? "participant-row winner-row" : "participant-row";
+
+        const numero =
+            document.createElement("span");
+
+        numero.className = "lucky-number";
+
+        const numeroFormatado = formatarNumero(item.numero_da_sorte);
+        numero.textContent = ganhadores && numeroFormatado === "—" ? "🏆" : numeroFormatado;
+
+        const nome =
+            document.createElement("div");
+
+        nome.className = "participant-name";
+
+        nome.textContent = item.nome_publico;
+
+        if (ganhadores) {
+
+            const premio =
+                document.createElement("small");
+
+            premio.textContent = item.premio || "Resultado oficial da campanha";
+
+            nome.append(premio);
+
+        }
+
+        const status =
+            document.createElement("span");
+
+        status.className = "participant-status";
+        if (!ganhadores && item.status === "restrito") status.classList.add("restricted");
+        if (!ganhadores && item.status === "pendente") status.classList.add("pending");
+
+        if (
+
+            ganhadores ||
+
+            item.status === "ganhador"
+
+        ) {
+
+            status.classList.add("winner");
+
+        }
+
+        status.textContent =
+            statusParticipante(item);
+
+        linha.append(
+
+            numero,
+
+            nome,
+
+            status
+
+        );
+
+        fragmento.append(linha);
+
+    });
+
+    container.append(fragmento);
+
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+
+    tab.addEventListener("click",() => {
+
+        const novaAba = tab.dataset.tab;
+
+        if (
+
+            !["participantes","ganhadores"]
+                .includes(novaAba)
+
+        ) return;
+
+        abaAtual = novaAba;
+
+        document.querySelectorAll(".tab")
+            .forEach(item => {
+
+                item.classList.toggle(
+
+                    "active",
+
+                    item === tab
+
+                );
+
+            });
+
+        $("busca").value = "";
+
+        renderizarLista();
+
     });
 
 });
+
+$("ordemLista").addEventListener("change", renderizarLista);
+$("limparBusca").addEventListener("click", () => { $("busca").value = ""; renderizarLista(); $("busca").focus(); });
+
+$("busca").addEventListener(
+    "input",
+    renderizarLista
+);
+
+$("atualizarLista").addEventListener(
+
+    "click",
+
+    () => {
+
+        carregarPainel();
+
+        carregarAniversariantes();
+
+    }
+
+);
+
+/* ==========================================
+   13. COMPARTILHAMENTO
+========================================== */
+
+function obterLinkSite() {
+
+    return location.origin + location.pathname;
+
+}
+
+async function copiarTexto(texto,idMensagem) {
+
+    if (!texto) return false;
+
+    try {
+
+        if (!navigator.clipboard) {
+
+            throw new Error("CLIPBOARD");
+
+        }
+
+        await navigator.clipboard.writeText(texto);
+
+        mensagem(
+
+            idMensagem,
+
+            "Copiado com sucesso!",
+
+            "success"
+
+        );
+
+        return true;
+
+    } catch {
+
+        mensagem(
+
+            idMensagem,
+
+            "Não foi possível copiar automaticamente. Utilize o site em HTTPS ou localhost.",
+
+            "error"
+
+        );
+
+        return false;
+
+    }
+
+}
+
+function abrirWhatsApp(texto) {
+
+    if (!texto) return;
+
+    const url =
+
+        "https://wa.me/?text=" +
+
+        encodeURIComponent(texto);
+
+    window.open(
+
+        url,
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+}
+
+$("compartilharSite").addEventListener("click",() => {
+
+    abrirWhatsApp(
+
+        [
+
+            "🎟️ *CLUBE DA SORTE OK.SPIT*",
+
+            "",
+
+            "Toda segunda-feira, às 19h!",
+
+            "Dois ganhadores por semana.",
+
+            "",
+
+            "Faça seu cadastro e acompanhe seu número da sorte.",
+
+            "",
+
+            obterLinkSite()
+
+        ].join("\n")
+
+    );
+
+});
+
+$("copiarLink").addEventListener("click",() => {
+
+    copiarTexto(
+
+        obterLinkSite(),
+
+        "shareMessage"
+
+    );
+
+});
+
+/* ==========================================
+   14. REGULAMENTO
+========================================== */
+
+document.querySelectorAll(
+
+    'a[href="#regulamento"]'
+
+).forEach(link => {
+
+    link.addEventListener("click",() => {
+
+        $("regrasDetalhes").open = true;
+
+    });
+
+});
+
+document.querySelectorAll(
+
+    'a[href="#privacidade"]'
+
+).forEach(link => {
+
+    link.addEventListener("click",() => {
+
+        $("privacidade").open = true;
+
+    });
+
+});
+
+/* ==========================================
+   15. INICIALIZAÇÃO
+========================================== */
+
+function atualizarIdentidadeMensal() {
+
+    const hoje = obterDataBrasil();
+
+    $("mesAtual").textContent =
+
+        MESES[hoje.mes-1].toUpperCase();
+
+    $("anoAtual").textContent =
+        hoje.ano;
+
+    $("nascimento").max =
+        hoje.iso;
+
+    $("centralCampanha").textContent =
+
+        `Campanha de ${tituloCampanha(obterCampanha())}`;
+
+    $("birthdayDate").textContent =
+
+        `ANIVERSARIANTES DE HOJE • ${hoje.dia} DE ${MESES[hoje.mes-1].toUpperCase()}`;
+
+}
+
+iniciarIntro();
+
+atualizarIdentidadeMensal();
+
+aplicarTemaComemorativo();
+
+atualizarBotaoCadastro();
+
+atualizarContagem();
+
+renderizarCalendario();
+
+carregarPainel();
+
+carregarAniversariantes();
+
+/* ==========================================
+   16. ATUALIZAÇÃO AUTOMÁTICA
+========================================== */
+
+let ultimaData =
+    obterDataBrasil().iso;
+
+let ultimoMes =
+    obterCampanha();
+
+setInterval(() => {
+
+    atualizarContagem();
+
+    const dataAtual =
+        obterDataBrasil().iso;
+
+    if (dataAtual !== ultimaData) {
+
+        ultimaData = dataAtual;
+
+        atualizarIdentidadeMensal();
+
+        aplicarTemaComemorativo();
+
+        $("birthdayList").replaceChildren();
+
+        if (ultimoMes !== obterCampanha()) {
+
+            ultimoMes = obterCampanha();
+
+            const hoje = obterDataBrasil();
+
+            mesCalendario = civil(
+
+                hoje.ano,
+
+                hoje.mes,
+
+                1
+
+            );
+
+            invalidarPainel();
+
+        }
+
+        renderizarCalendario();
+
+        carregarPainel();
+
+        carregarAniversariantes();
+
+    }
+
+},1000);
+
+setInterval(() => {
+
+    if (!document.hidden) {
+
+        carregarPainel();
+
+        carregarAniversariantes();
+
+    }
+
+},CONFIG.intervaloAtualizacao);
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    () => {
+
+        if (!document.hidden) {
+
+            atualizarContagem();
+
+            carregarPainel();
+
+            carregarAniversariantes();
+
+        }
+
+    }
+
+);
+
+})();
 
 </script>
 
