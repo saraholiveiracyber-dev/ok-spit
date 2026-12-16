@@ -2401,27 +2401,27 @@ async function loadDashboard() {
 
     text("dashboardWinnerNote", "");
     const [base, publicResult, historicalResult] = await Promise.allSettled([
-        rpc(RPC.dashboard), rpc("okspit_painel_publico"), rpc("okspit_v9_admin_ganhadores")
+        rpc(RPC.dashboard), rpc("okspit_painel_publico_v62"), rpc("okspit_v9_admin_ganhadores")
     ]);
     if (!state.authorized || generation !== state.generation) return;
     const data = base.status === "fulfilled" ? base.value : {};
     const panel = publicResult.status === "fulfilled" ? publicResult.value : null;
-    const valid = panel?.campanha === month && Array.isArray(panel.ganhadores);
+    const valid = String(panel?.campanha || "").slice(0,7) === month && Array.isArray(panel.ganhadores);
     const published = valid ? panel.ganhadores : [];
     const historical = historicalResult.status === "fulfilled" && Array.isArray(historicalResult.value) ? historicalResult.value.filter(x => String(x.campanha).slice(0,7) === month) : null;
     $("dashboardWinners").replaceChildren();
-    for (const item of published) row("dashboardWinners", [item.nome_publico || "—", item.numero_da_sorte == null ? "—" : ticket(item.numero_da_sorte), item.premio || "—", "Publicado"]);
+    for (const item of published) row("dashboardWinners", [item.nome_publico || "—", item.numero_da_sorte == null ? "—" : ticket(item.numero_da_sorte), item.premio || "—", item.origem === "historico" || item.modalidade === "historico" || item.publicado_em ? "Publicado" : "Resultado disponível"]);
     for (const item of historical || []) {
-        if (item.publicado && published.some(x => (x.origem === "historico" || x.modalidade === "historico") && x.nome_publico === item.nome_publicacao)) continue;
+        if (item.publicado && published.some(x => (x.origem === "historico" || x.modalidade === "historico") && x.nome_publico === String(item.nome_publicacao || "").trim().split(/\s+/).slice(0,2).join(" "))) continue;
         row("dashboardWinners", [item.nome_publicacao || "—", "—", item.premio || "—", item.publicado ? "Publicado no histórico" : "Privado"]);
     }
     if (!$("dashboardWinners").children.length) empty("dashboardWinners",4,valid && historical !== null ? "Nenhum resultado neste mês." : "Consulta incompleta.");
-    text("dashboardWinnerNote", "O contador mostra resultados do painel público. Registros históricos privados aparecem somente nesta área administrativa." + (!valid || historical === null ? " Uma das consultas está indisponível." : ""));
+    text("dashboardWinnerNote", "Resultados disponíveis independentemente da gravação. Registros históricos privados aparecem somente nesta área administrativa." + (!valid || historical === null ? " Uma das consultas está indisponível." : ""));
     const items = [
         ["users", "Participantes", data.participantes],
         ["user-plus", "Solicitações", data.solicitacoes],
         ["ticket", "Números do mês", data.participacoes_mes],
-        ["trophy", "Ganhadores publicados do mês", valid ? published.length : null],
+        ["trophy", "Ganhadores do mês", valid ? published.length : null],
         ["archive", "Sorteios anteriores", data.sorteios]
     ];
 
@@ -3142,18 +3142,22 @@ $("drawForm").addEventListener("submit", async event => {
             throw new Error("Resultado oficial incompleto.");
         }
 
+        if (!state.authorized || generation !== state.generation) return;
         state.lastDraw = data;
-        await loadDrawPool();
+        text("drawMessage", "Resultado registrado. Atualizando ganhadores do mês...");
+        const updates = await Promise.allSettled([loadDrawPool(), loadDashboard(), loadRecordings(), loadHistory()]);
+        if (!state.authorized || generation !== state.generation) return;
+        const refreshFailed = updates.some(x => x.status === "rejected");
 
         $("replayDraw").disabled = false;
 
-        await playDraw(data);
+        try { await playDraw(data); } catch (error) { text("drawMessage", "Resultado registrado. Falha na apresentação: " + errorText(error)); return; }
 
         text(
             "drawMessage",
             data.ja_sorteado
                 ? "Reproduzindo resultado já registrado."
-                : "Resultado registrado. Aguarde o processamento oficial do vídeo."
+                : "Resultado registrado. Ganhadores disponíveis sem aguardar o vídeo." + (refreshFailed ? " Algumas consultas precisam ser atualizadas novamente." : "")
         );
 
     } catch (error) {
@@ -3825,7 +3829,7 @@ async function loadRecordings() {
             );
         }
 
-        if (item.gravacao_status === "erro") {
+        if (item.gravacao_status === "erro" && item.status !== "cancelado") {
 
             actions.appendChild(
 
