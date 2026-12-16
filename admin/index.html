@@ -853,11 +853,13 @@ body.presentation-open {
 }
 
  .priority-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}.approve-action{color:#22c55e;border-color:#22543b}.decline-action{color:#fca5a5;border-color:#633333}button[aria-pressed=true]{outline:2px solid currentColor}.panel{box-shadow:0 8px 28px #0002}.table-wrap{border-radius:12px;border:1px solid var(--border)}#weekSearch{margin:14px 0}#listPreview{margin-top:16px}.workspace{min-width:0}@media(max-width:1000px){.priority-grid{grid-template-columns:1fr}} 
-/* 11.5 — mobile e atualizações discretas */
+/* 12.0 — mobile e atualizações discretas */
 .page{animation:none} html{scroll-behavior:auto} button,a,input,select{touch-action:manipulation} button:hover:not(:disabled){transform:none} .panel{border-radius:14px;box-shadow:none} .hero::after{display:none} .hero{background:#171719} .actions button{font-weight:700} #drawPool{background:var(--surface);border-color:var(--border)} .approve-action[aria-pressed=true]{background:#163b28;outline:none} .decline-action[aria-pressed=true]{background:#422525;outline:none} #participantsBody .actions{gap:6px} .list-preview{overscroll-behavior:contain} .panel,.draw-layout>div{min-width:0}
 @media(max-width:800px){input,select,textarea{font-size:16px!important} .main{padding:12px} .panel{padding:14px} .tabs button{padding:10px 6px} button{min-height:44px} #participantsBody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;border-bottom:1px solid var(--border)} #participantsBody td{display:block;padding:5px 0;border:0;white-space:normal;overflow-wrap:anywhere} #participantsBody td:first-child,#participantsBody td:last-child{grid-column:1/-1} #participantsBody td:first-child{font-weight:800;font-size:15px} table:has(#participantsBody) thead{display:none} table:has(#participantsBody){white-space:normal} #participantsBody .actions button{flex:1 1 40%;font-size:12px} .pagination{flex-wrap:wrap} .toast{bottom:12px;right:12px} }
 
 .birth-missing{color:var(--orange-light);font-size:12px;font-weight:700;white-space:normal}.birth-request{color:#86efac;border-color:#28543b;background:#13251b}
+
+.readonly-admin [data-page="configuracoes"], .readonly-admin [data-go="configuracoes"], .readonly-admin [data-section="configuracoes"], .readonly-admin [data-mode="automatico"], .readonly-admin [data-mode="demo"], .readonly-admin #approvalDialog, .readonly-admin #editDialog {display:none!important}
 </style>
 </head>
 
@@ -1292,7 +1294,7 @@ body.presentation-open {
 
                                     <div class="field" id="weekField">
                                         <label for="drawWeek">
-                                            Segunda-feira da semana anterior (período de referência)
+                                            Segunda-feira da semana atual (período de referência)
                                         </label>
                                         <input id="drawWeek" type="date">
                                     </div>
@@ -1529,7 +1531,7 @@ body.presentation-open {
                 <div class="panel">
 
                     <div class="panel-heading">
-                        <h2>Aniversariantes do mês</h2><button id="exportCalendar">Exportar agenda (.ics)</button><a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Importar no Google Agenda</a><small>Exportação manual • sem sincronização automática</small>
+                        <h2>Aniversariantes do mês</h2><button id="exportCalendar">Exportar agenda (.ics)</button><a href="https://calendar.google.com/calendar/u/0/r/settings/import" target="_blank" rel="noopener">Importar no Google Agenda</a><small>Exportação manual • sem sincronização automática</small>
                     </div>
 
                     <div class="table-wrap">
@@ -1782,7 +1784,7 @@ body.presentation-open {
                     <p>Responsável: Sarah Oliveira</p>
                     <p>Empresa: OK.SPIT</p>
                     <p>Fuso horário: America/Sao_Paulo</p>
-                    <p>Versão do painel: 11.5</p>
+                    <p>Versão do painel: 12.0</p>
                     <p>Desenvolvimento: S7 Systems</p>
 
                 </div>
@@ -1792,7 +1794,7 @@ body.presentation-open {
         </main>
 
         <footer>
-            OK.SPIT Marketing Center 11.5
+            OK.SPIT Marketing Center 12.0
             <br><br>
             Criado por
             <a href="https://www.instagram.com/s7systems/"
@@ -1861,7 +1863,7 @@ const TZ = "America/Sao_Paulo";
 const PAGE_SIZE = 50;
 
 const RPC = {
-    admin: "okspit_automacao_e_admin",
+    admin: "okspit_admin_perfil_v120",
     dashboard: "okspit_admin_dashboard",
     config: "okspit_admin_configuracoes",
     registration: "okspit_admin_alterar_cadastro",
@@ -1884,6 +1886,7 @@ const RPC = {
 
 const state = {
     authorized: false,
+    canEdit: false,
     generation: 0,
     page: "dashboard",
     config: null,
@@ -1979,6 +1982,8 @@ async function rpc(name, params = {}, requireAuth = true) {
         throw new Error("Sessão não autorizada.");
     }
 
+    const readOnlyRPC = new Set([RPC.admin,RPC.dashboard,RPC.config,RPC.automation,RPC.requests,RPC.participants,RPC.period,RPC.birthdays,RPC.draw,RPC.recordings,RPC.history,"okspit_admin_lista_v100","okspit_painel_publico_v62","okspit_v9_admin_ganhadores","okspit_admin_motor_v110","okspit_admin_semana_v110"]);
+    if (requireAuth && !state.canEdit && !readOnlyRPC.has(name)) throw new Error("Operação exclusiva do superadmin.");
     const generation = state.generation;
 
     const { data, error } = await db.rpc(name, params);
@@ -2073,6 +2078,7 @@ function action(label, handler, className = "") {
     button.type = "button";
     button.className = className;
     button.textContent = label;
+    if (!state.canEdit && label !== "Baixar vídeo") { button.hidden = true; button.disabled = true; return button; }
 
     button.onclick = safe(async () => {
 
@@ -2142,6 +2148,8 @@ function download(blob, filename) {
 ========================================= */
 
 function lock() {
+    state.canEdit = false;
+    document.body.classList.add("readonly-admin");
 
     state.generation++;
     state.authorized = false;
@@ -2216,10 +2224,16 @@ async function authorize(session) {
 
     if (version !== authVersion) return;
 
-    if (allowed !== true) {
+    if (allowed?.autorizado !== true) {
         throw new Error("Acesso administrativo negado.");
     }
 
+    state.canEdit = allowed.pode_editar === true && allowed.cargo === "superadmin";
+    document.body.classList.toggle("readonly-admin", !state.canEdit);
+    document.querySelector('.sidebar-info strong').textContent = allowed.nome || session.user.email;
+    document.querySelector('.sidebar-info small').textContent = state.canEdit ? 'Superadmin' : 'Consulta e sorteios';
+    document.querySelector('.hero h1').textContent = 'Olá, ' + (allowed.nome || 'administrador') + '!';
+    document.querySelector('.avatar').textContent = (allowed.nome || 'OK').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
     state.authorized = true;
 
     $("loginScreen").hidden = true;
@@ -2310,7 +2324,7 @@ $("overlay").onclick = closeMenu;
 
 async function openPage(page) {
 
-    if (!state.authorized || !pageNames[page]) return;
+    if (!state.authorized || !pageNames[page] || (page === "configuracoes" && !state.canEdit)) return;
 
     state.page = page;
 
