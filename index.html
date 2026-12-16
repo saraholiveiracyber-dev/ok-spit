@@ -3,7 +3,7 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
 
 <meta name="description"
@@ -881,7 +881,7 @@ body[data-theme="black-friday"] {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 13px;
 }
 
@@ -1812,6 +1812,13 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
 
 .lucky-receipt{margin:18px 0;padding:24px 14px;border-radius:18px;background:linear-gradient(135deg,#ffe1ad,#ff7300);color:#241104;text-align:center;box-shadow:0 12px 35px #ff730025}.lucky-receipt strong{display:block;font-size:clamp(40px,10vw,64px);letter-spacing:6px;font-variant-numeric:tabular-nums;line-height:1.4}.lucky-receipt p{font-size:12px;font-weight:700}.lucky-receipt .btn{margin-top:12px;background:#241104;color:#fff}.lucky-receipt h3{font-size:14px}
+/* 6.1 — mobile e atualização discreta */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}input:not([type=checkbox]),select,textarea{font-size:16px!important;min-width:0} .hero-grid>* ,.calendar-layout>* ,.stat-card>*{min-width:0}.participant-row{padding:10px 12px;gap:10px;border-radius:10px}.participant-name{font-size:13px;line-height:1.45}.lucky-number{font-size:12px;letter-spacing:.4px}.participant-status{font-size:10px;flex-shrink:0}.panel,.register-card{box-shadow:0 8px 24px #0002}.participant-list{overscroll-behavior:contain;overflow-anchor:none}.btn{touch-action:manipulation}.list-info{min-height:24px}.tabs{scrollbar-width:none}
+@media(max-width:760px){.container{width:94%}.panel,.register-card{padding:14px;border-radius:16px}.whatsapp-body{padding:8px}.whatsapp-bubble{padding:0}.participant-row{padding:10px 7px;gap:7px}.participant-name{font-size:12px;overflow-wrap:anywhere}.participant-status{font-size:9px;max-width:25%}.lucky-number{min-width:49px;padding:6px 4px}.list-tools select{max-width:100%}.panel-header{flex-wrap:wrap}.panel-header h2{font-size:20px}.hero-ticket{transform:none}.ticket-main{min-width:0;padding:18px}.ticket-main strong{font-size:36px}.stat-card{padding:10px}.stat-icon{width:28px;height:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.season-decoration{display:none}.btn:hover{transform:none!important}.mobile-nav a{min-height:44px;justify-content:center}.birthday-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat-card{flex-direction:column;align-items:flex-start;padding:10px;min-width:0}.stat-card span{overflow-wrap:anywhere}.stat-card strong{font-size:22px}}
+
+/* 6.3 — transparência e celebrações */
+#central .panel-header{align-items:center;margin-bottom:18px;gap:12px}#central .eyebrow,#aniversariantes .eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:700;color:#e8ad78}#central .panel-header h2{font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.65px;line-height:1.25;margin:5px 0}#centralCampanha{font-size:13px;color:#b4b4bd}#central .panel{border-radius:18px;box-shadow:none}#central .whatsapp-header{background:#18181c;border-bottom:1px solid #29292f}#central .whatsapp-avatar{background:#ff730012}#central .list-tools{justify-content:flex-end;margin-bottom:8px}#central .list-tools .btn{min-height:44px;font-weight:600}#aniversariantes .birthday-banner{background:radial-gradient(ellipse at 95% 0%,#9a552323,transparent 65%),linear-gradient(145deg,#1c1816,#121215);border-color:#b77d4938;box-shadow:none}#aniversariantes .birthday-icon{font-size:38px;animation:none}#aniversariantes h2{font-weight:700;letter-spacing:-.5px}#aniversariantes .birthday-person{background:#ffffff04;border-color:#d9a66d29;padding:22px 16px}#aniversariantes .birthday-person h3{font-weight:700;font-size:19px}#aniversariantes .birthday-person .cake{font-size:26px}#aniversariantes .birthday-signature{letter-spacing:.7px;font-weight:600}@media(max-width:760px){#central .panel-header{flex-wrap:nowrap;align-items:center}#central .panel-header>div{min-width:0}#central .panel-header .btn{padding:8px 10px;flex-shrink:0}#aniversariantes .birthday-banner{padding:20px 14px}#aniversariantes .birthday-heading{align-items:flex-start;text-align:left;flex-direction:row;gap:12px}#aniversariantes .birthday-icon{font-size:30px;flex-shrink:0}#aniversariantes h2{font-size:21px}}
 </style>
 </head>
 
@@ -1926,7 +1933,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
 <div class="campaign-strip">
 
-    UM CADASTRO • UM NÚMERO DA SORTE • VÁRIAS OPORTUNIDADES
+    UM CADASTRO • QUATRO NÚMEROS DA SORTE • VÁRIAS OPORTUNIDADES
 
 </div>
 
@@ -1966,7 +1973,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
             <p class="hero-description">
 
                 Cadastre-se uma única vez e acompanhe
-                seu número da sorte durante o mês.
+                seus quatro números da sorte durante o mês.
 
                 São dois ganhadores nos sorteios semanais,
                 realizados às segundas-feiras, às 19h,
@@ -2230,7 +2237,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
                         Li as regras e autorizo o tratamento
                         dos meus dados para a campanha e a
-                        exibição pública do meu nome abreviado,
+                        exibição pública do meu nome abreviado (ou nome e sobrenome mediante autorização específica),
                         número da sorte, situação e felicitação
                         no dia do meu aniversário.
 
@@ -2261,7 +2268,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
                 </div>
 
                 <section id="luckyReceipt" class="lucky-receipt" hidden aria-live="polite" tabindex="-1">
-                    <h3>ESSE É O SEU NÚMERO DA SORTE</h3>
+                    <h3>SEUS NÚMEROS DA SORTE</h3>
                     <strong id="receiptNumber"></strong>
                     <p>BOA SORTE! 🍀</p>
                     <p id="receiptCampaign"></p>
@@ -2290,12 +2297,14 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
     <div class="container stats">
 
+
+
         <article class="stat-card">
 
             <div class="stat-icon">👥</div>
 
             <div>
-                <span>Números publicados</span>
+                <span>Participações deste mês</span>
                 <strong id="totalParticipantes">—</strong>
             </div>
 
@@ -2312,16 +2321,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
         </article>
 
-        <article class="stat-card">
-
-            <div class="stat-icon">🎂</div>
-
-            <div>
-                <span>Aniversariantes do mês</span>
-                <strong id="totalAniversariantes">—</strong>
-            </div>
-
-        </article>
+        
 
         <article class="stat-card">
 
@@ -2340,6 +2340,144 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
 <!-- ANIVERSARIANTES DO DIA -->
 
+<section class="section" id="central">
+
+    <div class="container">
+
+        <article class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TRANSPARÊNCIA
+                    </span>
+
+                    <h2>Central de participações</h2>
+
+                    <p id="centralCampanha">
+                        Edição mensal
+                    </p>
+
+                </div>
+
+                <button id="atualizarLista"
+                        class="btn btn-outline"
+                        type="button">
+
+                    ↻ Atualizar
+
+                </button>
+
+            </div>
+
+            <div class="tabs">
+
+                <button class="tab active"
+                        data-tab="participantes"
+                        type="button">
+
+                    👥 Participantes
+
+                </button>
+
+                <button class="tab"
+                        data-tab="ganhadores"
+                        type="button">
+
+                    🏆 Ganhadores
+
+                </button>
+
+            </div>
+
+            <input id="busca"
+                   class="search-input"
+                   type="search"
+                   placeholder="Buscar nome ou número da sorte..."
+                   aria-label="Buscar participante">
+
+            <div class="list-tools">
+
+<button type="button" id="limparBusca" class="btn btn-outline">Limpar busca</button>
+</div>
+<div class="list-info" aria-live="polite">
+
+                <span id="listCount">Carregando...</span>
+
+                <span id="lastUpdate">—</span>
+
+            </div>
+
+            <div class="whatsapp-panel">
+
+                <div class="whatsapp-header">
+
+                    <div class="whatsapp-avatar">🎟️</div>
+
+                    <div>
+
+                        <strong>Clube da Sorte OK.SPIT</strong>
+
+                        <small>
+                            Lista oficial da campanha
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="whatsapp-body">
+
+                    <div class="whatsapp-bubble">
+
+                        <h3 id="listTitle">
+
+                            🎟️ PARTICIPANTES DA CAMPANHA
+
+                        </h3>
+
+                        <p id="listDescription"
+                           class="whatsapp-description">
+
+                            Confira seu número da sorte.
+
+                        </p>
+
+                        <div id="participantList"
+                             class="participant-list">
+
+                            <div class="empty">
+                                Consultando participantes...
+                            </div>
+
+                        </div>
+
+                        <div class="whatsapp-footer">
+
+                            Boa sorte aos participantes habilitados! 🍀
+
+                        </div>
+
+                        <div id="whatsappTime"
+                             class="whatsapp-time">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </article>
+
+    </div>
+
+</section>
+
 <section class="section" id="aniversariantes">
 
     <div class="container">
@@ -2353,7 +2491,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
                 <div>
 
                     <span class="eyebrow">
-                        SEU MÊS MERECE SER CELEBRADO
+                        CELEBRAMOS VOCÊ
                     </span>
 
                     <h2>Parabéns, aniversariantes!</h2>
@@ -2637,144 +2775,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
 <!-- CENTRAL PÚBLICA -->
 
-<section class="section" id="central">
 
-    <div class="container">
-
-        <article class="panel">
-
-            <div class="panel-header">
-
-                <div>
-
-                    <span class="eyebrow">
-                        TRANSPARÊNCIA
-                    </span>
-
-                    <h2>Central de participações</h2>
-
-                    <p id="centralCampanha">
-                        Campanha mensal
-                    </p>
-
-                </div>
-
-                <button id="atualizarLista"
-                        class="btn btn-outline"
-                        type="button">
-
-                    ↻ Atualizar
-
-                </button>
-
-            </div>
-
-            <div class="tabs">
-
-                <button class="tab active"
-                        data-tab="participantes"
-                        type="button">
-
-                    👥 Participantes
-
-                </button>
-
-                <button class="tab"
-                        data-tab="ganhadores"
-                        type="button">
-
-                    🏆 Ganhadores
-
-                </button>
-
-            </div>
-
-            <input id="busca"
-                   class="search-input"
-                   type="search"
-                   placeholder="Buscar nome ou número da sorte..."
-                   aria-label="Buscar participante">
-
-            <div class="list-tools">
-<label for="ordemLista">Ordenar por</label>
-<select id="ordemLista"><option value="numero">Número da sorte</option><option value="nome">Nome (A–Z)</option></select>
-<button type="button" id="limparBusca" class="btn btn-outline">Limpar busca</button>
-</div>
-<div class="list-info" aria-live="polite">
-
-                <span id="listCount">Carregando...</span>
-
-                <span id="lastUpdate">—</span>
-
-            </div>
-
-            <div class="whatsapp-panel">
-
-                <div class="whatsapp-header">
-
-                    <div class="whatsapp-avatar">🎟️</div>
-
-                    <div>
-
-                        <strong>Clube da Sorte OK.SPIT</strong>
-
-                        <small>
-                            Lista oficial da campanha
-                        </small>
-
-                    </div>
-
-                </div>
-
-                <div class="whatsapp-body">
-
-                    <div class="whatsapp-bubble">
-
-                        <h3 id="listTitle">
-
-                            🎟️ PARTICIPANTES DA CAMPANHA
-
-                        </h3>
-
-                        <p id="listDescription"
-                           class="whatsapp-description">
-
-                            Confira seu número da sorte.
-
-                        </p>
-
-                        <div id="participantList"
-                             class="participant-list">
-
-                            <div class="empty">
-                                Consultando participantes...
-                            </div>
-
-                        </div>
-
-                        <div class="whatsapp-footer">
-
-                            Boa sorte aos participantes habilitados! 🍀
-
-                        </div>
-
-                        <div id="whatsappTime"
-                             class="whatsapp-time">
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-        </article>
-
-    </div>
-
-</section>
 
 <!-- COMPARTILHAMENTO -->
 
@@ -2855,7 +2856,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
                     <li>
                         Cada participante elegível recebe
-                        um número da sorte exclusivo no mês.
+                        quatro números da sorte exclusivos no mês.
                     </li>
 
                     <li>
@@ -2930,7 +2931,7 @@ body {background:radial-gradient(ellipse at 85% 0%,#ff73000b,transparent 35%),#0
 
                 <p>
 
-                    O nome abreviado, número da sorte,
+                    O nome abreviado (ou nome e sobrenome mediante autorização específica), número da sorte,
                     situação da participação, resultado
                     e felicitação de aniversário poderão
                     ser exibidos publicamente mediante
@@ -3094,9 +3095,9 @@ const CONFIG = Object.freeze({
 
     rpcCadastro: "okspit_cadastro_v51",
 
-    rpcPainel: "okspit_painel_publico_v45",
+    rpcPainel: "okspit_painel_publico_v62",
 
-    rpcAniversariantes: "okspit_aniversariantes_hoje",
+    rpcAniversariantes: "okspit_aniversariantes_hoje_v63",
 
     versaoRegulamento: "2026-12-v2",
 
@@ -4265,7 +4266,7 @@ function formatarNumero(valor) {
 
         numero < 1 ||
 
-        numero > 9999
+        numero > 39996
 
     ) return "—";
 
@@ -4746,10 +4747,13 @@ $("cadastroForm").addEventListener(
             );
 
             if (resultado.campanha === obterCampanha() && numero !== "—") {
-                $("receiptNumber").textContent = numero;
+                const base = Number(resultado.numero_da_sorte);
+                $("receiptNumber").textContent = [base,10000+3*(base-1),10001+3*(base-1),10002+3*(base-1)].map(formatarNumero).join(" · ");
+                $("receiptNumber").style.fontSize = "clamp(18px,4vw,28px)";
+                $("receiptNumber").style.letterSpacing = "1px";
                 $("receiptCampaign").textContent = "Campanha: " + resultado.campanha;
                 $("luckyReceipt").hidden = false;
-                mensagem("mensagem", "Cadastro recebido! Seu número foi reservado.", "success");
+                mensagem("mensagem", "Cadastro recebido! Seus números foram reservados.", "success");
                 $("luckyReceipt").focus();
             } else {
                 mensagem("mensagem", "Solicitação recebida! A equipe confirmará sua identidade e seu número existente, sem gerar outro para o mesmo mês.", "success");
@@ -4805,7 +4809,11 @@ $("cadastroForm").addEventListener(
    11. ANIVERSARIANTES DO DIA
 ========================================== */
 
+let assinaturaAniversarios = null;
 function renderizarAniversariantes(lista) {
+    const assinatura = JSON.stringify([obterDataBrasil().iso,lista]);
+    if (assinatura === assinaturaAniversarios) return;
+    assinaturaAniversarios = assinatura;
 
     const container = $("birthdayList");
 
@@ -4861,7 +4869,7 @@ function renderizarAniversariantes(lista) {
         const nome =
             document.createElement("h3");
 
-        nome.textContent = item.nome_publico;
+        nome.textContent = item.nome_publico.trim().split(/\s+/).slice(0,2).join(" ");
 
         const texto =
             document.createElement("p");
@@ -4952,6 +4960,8 @@ async function carregarAniversariantes() {
 
     } catch(error) {
 
+        if (assinaturaAniversarios && JSON.parse(assinaturaAniversarios)[0] === obterDataBrasil().iso) return;
+        assinaturaAniversarios = null;
         $("birthdayList").replaceChildren();
 
         const aviso =
@@ -5018,7 +5028,7 @@ function atualizarEstatisticas() {
 
         disponivel
 
-            ? dados.participantes.length
+            ? dados.totalMes
 
             : "—";
 
@@ -5030,13 +5040,7 @@ function atualizarEstatisticas() {
 
             : "—";
 
-    $("totalAniversariantes").textContent =
 
-        disponivel
-
-            ? dados.aniversariantes.length
-
-            : "—";
 
 }
 
@@ -5120,9 +5124,10 @@ async function carregarPainel() {
         }
 
         dados = {
-
+            totalAptos: resultado.total_aptos,
+            totalMes: resultado.participacoes_mes,
             participantes:
-                resultado.participantes.filter(item => registroValido(item) && ["ativo","pendente","ganhador"].includes(item.status)),
+                resultado.participantes.filter(item => registroValido(item) && item.status === "ativo"),
 
             ganhadores:
                 resultado.ganhadores.filter(
@@ -5168,7 +5173,8 @@ async function carregarPainel() {
 
     } catch(error) {
 
-        invalidarPainel();
+        if (!painelDisponivel || campanhaCarregada !== obterCampanha()) invalidarPainel();
+        else $("lastUpdate").textContent = "Última lista mantida • reconectando";
 
         console.warn(
 
@@ -5235,10 +5241,15 @@ function statusParticipante(item) {
 
 }
 
+let ultimaListaRenderizada = null;
 function renderizarLista() {
 
     const container = $("participantList");
 
+    const assinatura = JSON.stringify([abaAtual, painelDisponivel, campanhaCarregada, obterCampanha(), dados[abaAtual], $("busca").value]);
+    if (assinatura === ultimaListaRenderizada) return;
+    ultimaListaRenderizada = assinatura;
+    const scrollAnterior = container.scrollTop;
     container.replaceChildren();
 
     const ganhadores =
@@ -5258,7 +5269,7 @@ function renderizarLista() {
 
             ? "Confira os resultados disponibilizados."
 
-            : "Consulte seu número oficial. Número reservado não significa habilitação para o sorteio.";
+            : "Confira os quatro números de cada participante aprovado nesta semana.";
 
     if (
 
@@ -5318,10 +5329,26 @@ function renderizarLista() {
 
     });
 
-    if (!ganhadores) filtrados.sort((a,b) => $("ordemLista").value === "nome"
-        ? a.nome_publico.localeCompare(b.nome_publico,"pt-BR")
-        : Number(a.numero_da_sorte)-Number(b.numero_da_sorte));
-    $("listCount").textContent = `${filtrados.length} de ${lista.length} registros`;
+    if (!ganhadores) {
+        filtrados.sort((a,b) => Number(a.numero_da_sorte)-Number(b.numero_da_sorte));
+        {
+            const grupos = new Map();
+            for (const item of filtrados) {
+                const chave = normalizarBusca(item.nome_publico);
+                if (!grupos.has(chave)) grupos.set(chave, []);
+                grupos.get(chave).push(item);
+            }
+            const ordenados = []; let anterior = null;
+            while (grupos.size) {
+                const opcoes = [...grupos.entries()].sort((a,b)=>b[1].length-a[1].length);
+                const [chave, itens] = opcoes.find(([k])=>k!==anterior) || opcoes[0];
+                ordenados.push(itens.shift()); anterior=chave;
+                if (!itens.length) grupos.delete(chave);
+            }
+            filtrados.splice(0,filtrados.length,...ordenados);
+        }
+    }
+    $("listCount").textContent = `${filtrados.length} de ${lista.length} ${ganhadores ? "resultados" : "números da sorte"}`;
 
 
 
@@ -5375,7 +5402,7 @@ function renderizarLista() {
 
         nome.className = "participant-name";
 
-        nome.textContent = item.nome_publico;
+        nome.textContent = item.nome_publico.trim().split(/\s+/).slice(0,2).join(" ");
 
         if (ganhadores) {
 
@@ -5425,6 +5452,7 @@ function renderizarLista() {
     });
 
     container.append(fragmento);
+    container.scrollTop = scrollAnterior;
 
 }
 
@@ -5464,7 +5492,7 @@ document.querySelectorAll(".tab").forEach(tab => {
 
 });
 
-$("ordemLista").addEventListener("change", renderizarLista);
+
 $("limparBusca").addEventListener("click", () => { $("busca").value = ""; renderizarLista(); $("busca").focus(); });
 
 $("busca").addEventListener(
@@ -5654,7 +5682,7 @@ function atualizarIdentidadeMensal() {
 
     $("centralCampanha").textContent =
 
-        `Campanha de ${tituloCampanha(obterCampanha())}`;
+        tituloCampanha(obterCampanha());
 
     $("birthdayDate").textContent =
 
