@@ -852,6 +852,12 @@ body.presentation-open {
     overflow: hidden;
 }
 
+ .priority-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}.approve-action{color:#22c55e;border-color:#22543b}.decline-action{color:#fca5a5;border-color:#633333}button[aria-pressed=true]{outline:2px solid currentColor}.panel{box-shadow:0 8px 28px #0002}.table-wrap{border-radius:12px;border:1px solid var(--border)}#weekSearch{margin:14px 0}#listPreview{margin-top:16px}.workspace{min-width:0}@media(max-width:1000px){.priority-grid{grid-template-columns:1fr}} 
+/* 11.5 — mobile e atualizações discretas */
+.page{animation:none} html{scroll-behavior:auto} button,a,input,select{touch-action:manipulation} button:hover:not(:disabled){transform:none} .panel{border-radius:14px;box-shadow:none} .hero::after{display:none} .hero{background:#171719} .actions button{font-weight:700} #drawPool{background:var(--surface);border-color:var(--border)} .approve-action[aria-pressed=true]{background:#163b28;outline:none} .decline-action[aria-pressed=true]{background:#422525;outline:none} #participantsBody .actions{gap:6px} .list-preview{overscroll-behavior:contain} .panel,.draw-layout>div{min-width:0}
+@media(max-width:800px){input,select,textarea{font-size:16px!important} .main{padding:12px} .panel{padding:14px} .tabs button{padding:10px 6px} button{min-height:44px} #participantsBody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;border-bottom:1px solid var(--border)} #participantsBody td{display:block;padding:5px 0;border:0;white-space:normal;overflow-wrap:anywhere} #participantsBody td:first-child,#participantsBody td:last-child{grid-column:1/-1} #participantsBody td:first-child{font-weight:800;font-size:15px} table:has(#participantsBody) thead{display:none} table:has(#participantsBody){white-space:normal} #participantsBody .actions button{flex:1 1 40%;font-size:12px} .pagination{flex-wrap:wrap} .toast{bottom:12px;right:12px} }
+
+.birth-missing{color:var(--orange-light);font-size:12px;font-weight:700;white-space:normal}.birth-request{color:#86efac;border-color:#28543b;background:#13251b}
 </style>
 </head>
 
@@ -932,10 +938,7 @@ body.presentation-open {
             Cadastros
         </button>
 
-        <button class="nav-button" data-page="participacoes">
-            <i data-lucide="ticket"></i>
-            Participações
-        </button>
+        
 
         <div class="nav-label">CAMPANHAS</div>
 
@@ -1028,9 +1031,31 @@ body.presentation-open {
                     <p>Gerencie os participantes, sorteios e campanhas do OK.SPIT.</p>
                 </div>
 
-                <div class="stats" id="stats"></div>
+                <div class="stats" id="stats"></div><div class="priority-grid"><div class="panel"><div class="panel-heading"><h2>Ganhadores do mês</h2><button data-go="gravacoes">Gerenciar resultados</button></div><p class="muted" id="dashboardWinnerNote"></p><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Número</th><th>Prêmio</th><th>Publicação</th></tr></thead><tbody id="dashboardWinners"></tbody></table></div></div>                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="icon-box">
+                                    <i data-lucide="cake"></i>
+                                </div>
+                                <h2>Aniversariantes de hoje</h2>
+                            </div>
+                        </div>
+
+                        <div id="birthdaySummary"></div>
+
+                        <div class="space"></div>
+
+                        <button data-go="aniversarios" class="primary full">
+                            <i data-lucide="image"></i>
+                            Criar homenagem
+                        </button>
+
+                    </div>
+
+</div>
 <div class="panel"><div class="panel-heading"><h2>Participantes da campanha</h2><button id="refreshCampaign">Atualizar</button></div><p id="campaignSummary" class="muted"></p><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Número da sorte</th><th>Situação</th></tr></thead><tbody id="campaignBody"></tbody></table></div></div>
-                <div class="panel"><div class="panel-heading"><h2>Ganhadores do mês</h2><button data-go="gravacoes">Gerenciar resultados</button></div><p class="muted" id="dashboardWinnerNote"></p><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Número</th><th>Prêmio</th><th>Publicação</th></tr></thead><tbody id="dashboardWinners"></tbody></table></div></div>
+                
 
                 <div class="grid-two">
 
@@ -1102,28 +1127,6 @@ body.presentation-open {
                 </div>
 
                 <div class="grid-two">
-
-                    <div class="panel">
-
-                        <div class="panel-heading">
-                            <div class="panel-title">
-                                <div class="icon-box">
-                                    <i data-lucide="cake"></i>
-                                </div>
-                                <h2>Aniversariantes de hoje</h2>
-                            </div>
-                        </div>
-
-                        <div id="birthdaySummary"></div>
-
-                        <div class="space"></div>
-
-                        <button data-go="aniversarios" class="primary full">
-                            <i data-lucide="image"></i>
-                            Criar homenagem
-                        </button>
-
-                    </div>
 
                     <div class="panel">
 
@@ -1206,7 +1209,7 @@ body.presentation-open {
                 <div class="panel">
 
                     <div class="panel-heading">
-                        <h2>Participantes cadastrados</h2>
+                        <h2>Participantes cadastrados</h2><small id="weekLabel"></small><button id="refreshWeek" type="button">Atualizar</button>
                     </div>
 
                     <form id="searchForm" class="actions">
@@ -1227,6 +1230,7 @@ body.presentation-open {
                                 <tr>
                                     <th>Nome</th>
                                     <th>WhatsApp</th>
+                                    <th>Nascimento</th>
                                     <th>Número</th>
                                     <th>Status</th>
                                     <th>Ações</th>
@@ -1246,82 +1250,7 @@ body.presentation-open {
 
             </section>
 
-            <!-- PARTICIPACOES -->
-
-            <section class="page" data-section="participacoes" hidden>
-
-                <div class="page-heading">
-                    <div class="eyebrow">Clube da Sorte</div>
-                    <h1>Participações</h1>
-                    <p class="muted">Consulte números da sorte por período.</p>
-                </div>
-
-                <div class="panel">
-
-                    <form id="periodForm">
-
-                        <div class="grid-two">
-
-                            <div class="field">
-                                <label for="periodStart">Data inicial</label>
-                                <input id="periodStart" type="date" required>
-                            </div>
-
-                            <div class="field">
-                                <label for="periodEnd">Data final</label>
-                                <input id="periodEnd" type="date" required>
-                            </div>
-
-                        </div>
-
-                        <div class="actions">
-                            <button class="primary">Consultar período</button>
-                            <button type="button" id="lastWeek">Semana anterior</button>
-                            <button type="button" id="thisMonth">Mês atual</button>
-                        </div>
-
-                    </form>
-
-                </div>
-
-                <div class="panel">
-
-                    <div class="panel-heading">
-                        <h2>Lista oficial</h2>
-                        <small id="participationCount"></small>
-                    </div>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Número</th>
-                                    <th>Participante</th>
-                                    <th>Campanha</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="participationsBody"></tbody>
-                        </table>
-                    </div>
-
-                    <div class="space"></div>
-
-                    <button id="copyList" class="primary" disabled>
-                        <i data-lucide="copy"></i>
-                        Copiar lista para WhatsApp
-                    </button>
-
-                    <div class="space"></div>
-
-                    <div class="list-preview" id="listPreview">
-                        Consulte um período.
-                    </div>
-
-                </div>
-
-            </section>
-
+<div hidden><input id="periodStart"><input id="periodEnd"></div>
             <!-- SORTEADOR -->
 
             <section class="page" data-section="sorteios" hidden>
@@ -1334,7 +1263,9 @@ body.presentation-open {
                     </p>
                 </div>
 
-                <div class="draw-layout">
+                <div class="panel"><div class="panel-heading"><h2>Lista oficial para WhatsApp</h2><small id="participationCount"></small></div><div hidden><table><thead><tr><th>Participante</th><th>Número da sorte</th></tr></thead><tbody id="participationsBody"></tbody></table></div><div class="actions" style="margin-top:16px"><button id="shuffleList" disabled>Embaralhar lista</button><button id="copyList" class="primary" disabled>Copiar lista para WhatsApp</button></div><div id="listPreview" class="list-preview"></div></div>
+            
+<div class="draw-layout">
 
                     <div>
 
@@ -1598,7 +1529,7 @@ body.presentation-open {
                 <div class="panel">
 
                     <div class="panel-heading">
-                        <h2>Aniversariantes do mês</h2>
+                        <h2>Aniversariantes do mês</h2><button id="exportCalendar">Exportar agenda (.ics)</button><a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Importar no Google Agenda</a><small>Exportação manual • sem sincronização automática</small>
                     </div>
 
                     <div class="table-wrap">
@@ -1851,7 +1782,7 @@ body.presentation-open {
                     <p>Responsável: Sarah Oliveira</p>
                     <p>Empresa: OK.SPIT</p>
                     <p>Fuso horário: America/Sao_Paulo</p>
-                    <p>Versão do painel: 10.1</p>
+                    <p>Versão do painel: 11.5</p>
                     <p>Desenvolvimento: S7 Systems</p>
 
                 </div>
@@ -1861,7 +1792,7 @@ body.presentation-open {
         </main>
 
         <footer>
-            OK.SPIT Marketing Center 10.1
+            OK.SPIT Marketing Center 11.5
             <br><br>
             Criado por
             <a href="https://www.instagram.com/s7systems/"
@@ -1912,7 +1843,7 @@ body.presentation-open {
 
 </dialog>
 
-<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="editDialog"><h2>Editar participante</h2><form id="editForm"><div class="field"><label for="editName">Nome completo</label><input id="editName" required maxlength="150"></div><div class="field"><label for="editPhone">WhatsApp</label><input id="editPhone" required></div><div class="field"><label for="editBirth">Data de nascimento</label><input id="editBirth" type="date"></div><div class="actions"><button class="primary">Salvar dados</button><button type="button" id="editCancel">Cancelar</button></div></form></dialog><div id="toast" class="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase.js"></script>
@@ -1945,7 +1876,7 @@ const RPC = {
     status: "okspit_admin_alterar_status",
     period: "okspit_admin_periodo",
     birthdays: "okspit_admin_aniversariantes",
-    draw: "okspit_admin_sortear_v101",
+    draw: "okspit_admin_sortear_v110",
     recordings: "okspit_admin_gravacoes",
     retryRecording: "okspit_admin_reprocessar_gravacao",
     history: "okspit_admin_historico"
@@ -2115,7 +2046,7 @@ function ticket(value) {
 
     const n = Number(value);
 
-    return Number.isInteger(n) && n >= 1 && n <= 9999
+    return Number.isInteger(n) && n >= 1 && n <= 39996
         ? String(n).padStart(4, "0")
         : "—";
 }
@@ -2256,7 +2187,7 @@ function lock() {
     [
         "registrationButton", "automationButton",
         "drawPermissionButton", "savePrizes", "drawButton",
-        "copyList", "replayDraw", "saveBirthday",
+        "copyList", "shuffleList", "replayDraw", "saveBirthday",
         "videoBirthday"
     ].forEach(id => $(id).disabled = true);
 
@@ -2265,6 +2196,7 @@ function lock() {
     $("birthdayCanvas").getContext("2d")
         .clearRect(0, 0, 1080, 1920);
 
+    invalidatePeriod();
     text("listPreview", "Consulte um período.");
 
     if ($("approvalDialog").open) {
@@ -2358,7 +2290,6 @@ $("logout").onclick = async () => {
 const pageNames = {
     dashboard: "Visão geral",
     cadastros: "Cadastros",
-    participacoes: "Participações",
     sorteios: "Sorteador oficial",
     aniversarios: "Aniversariantes",
     gravacoes: "Gravações e histórico",
@@ -2398,8 +2329,7 @@ async function openPage(page) {
     const loaders = {
         dashboard: [loadDashboard, loadSettings, loadBirthdays],
         cadastros: [loadRequests, loadParticipants],
-        participacoes: [loadParticipations],
-        sorteios: [loadSettings, loadDrawPool],
+        sorteios: [loadSettings, loadParticipations],
         aniversarios: [loadBirthdays],
         gravacoes: [loadRecordings, loadHistory],
         configuracoes: [loadSettings]
@@ -2440,7 +2370,7 @@ $("refresh").onclick = safe(() => openPage(state.page));
 
 async function loadCampaign() {
     const generation = state.generation;
-    empty("campaignBody",3,"Consultando...");
+
     text("campaignSummary", "");
     try {
         const data = await rpc("okspit_admin_lista_v100");
@@ -2468,7 +2398,7 @@ async function loadDashboard() {
 
     const generation = state.generation;
     const month = today().slice(0,7);
-    empty("dashboardWinners", 4, "Consultando...");
+
     text("dashboardWinnerNote", "");
     const [base, publicResult, historicalResult] = await Promise.allSettled([
         rpc(RPC.dashboard), rpc("okspit_painel_publico"), rpc("okspit_v9_admin_ganhadores")
@@ -2644,7 +2574,7 @@ async function loadSettings() {
     const results = await Promise.allSettled([
         rpc(RPC.config),
         rpc(RPC.automation),
-        rpc("okspit_admin_motor_v101")
+        rpc("okspit_admin_motor_v110")
     ]);
 
     if (!state.authorized) return;
@@ -2779,7 +2709,7 @@ async function loadRequests() {
     $("requestsPrev").disabled = true;
     $("requestsNext").disabled = true;
 
-    empty("requestsBody", 5, "Carregando...");
+
 
     const data = array(await rpc(RPC.requests, {
         p_limite: PAGE_SIZE + 1,
@@ -2892,12 +2822,14 @@ $("approvalForm").addEventListener("submit", async event => {
     }
 });
 
+let participantsRequest=0;
 async function loadParticipants() {
 
     $("participantsPrev").disabled = true;
     $("participantsNext").disabled = true;
 
-    empty("participantsBody", 5, "Carregando...");
+    const generation = state.generation;
+    const request = ++participantsRequest;
 
     const data = array(await rpc(RPC.participants, {
         p_busca: $("search").value.trim(),
@@ -2905,67 +2837,52 @@ async function loadParticipants() {
         p_offset: state.participantsOffset
     }));
 
-    const restricoes = new Map(array(await rpc("okspit_admin_restricoes")).map(r => [r.id,r]));
+    const d = await rpc("okspit_admin_semana_v110");
+    if (!state.authorized || generation !== state.generation || request !== participantsRequest) return;
+    weeklyData=d; renderWeek();
+    const decisions=new Map(array(d.participantes).map(x=>[x.id,x]));
     $("participantsBody").replaceChildren();
 
     data.slice(0, PAGE_SIZE).forEach(item => {
 
         const actions = document.createElement("div");
         actions.className = "actions";
-        actions.append(action("Editar", async () => {
-            const nome = prompt("Nome completo", item.nome || "");
-            if (nome === null) return;
-            const whatsapp = prompt("WhatsApp com DDD", item.whatsapp || "");
-            if (whatsapp === null) return;
-            const nascimento = prompt("Nascimento (AAAA-MM-DD; vazio se desconhecido)", item.nascimento || "");
-            if (nascimento === null) return;
-            if (!nome.trim() || !whatsapp.trim() || (nascimento && !/^\d{4}-\d{2}-\d{2}$/.test(nascimento))) throw new Error("Confira os dados informados.");
-            if (!confirm("Salvar alterações? O backend poderá exigir nova verificação e consentimento.")) return;
-            await rpc("okspit_v9_admin_editar_participante", {p_id:item.id,p_nome:nome.trim(),p_whatsapp:whatsapp.trim(),p_nascimento:nascimento || null});
-            await loadParticipants();
+        actions.append(action("Editar dados", () => {
+            editingPerson=item; $("editName").value=item.nome||""; $("editPhone").value=item.whatsapp||""; $("editBirth").value=item.nascimento||""; $("editDialog").showModal();
         }));
-
-        const restricao = restricoes.get(item.id);
-        if (restricao || ["ativo", "pendente"].includes(item.status)) {
-            actions.append(action(restricao ? "Liberar WhatsApp" : "Restringir WhatsApp", async () => {
-                const motivo = restricao ? "Liberação após revisão administrativa" : prompt("Motivo da restrição", "Não está divulgando nos status do WhatsApp");
-                if (motivo === null || !motivo.trim()) return;
-                if (!confirm(restricao ? "Confirmar liberação?" : "Impedir novas premiações deste participante?")) return;
-                await rpc("okspit_admin_restringir", {p_id:item.id,p_restringir:!restricao,p_motivo:motivo.trim()});
-                await Promise.all([loadParticipants(), loadCampaign()]);
-                notify("Controle atualizado.");
-            }, restricao ? "" : "danger"));
-        }
-        if (!restricao && ["ativo", "pendente"].includes(item.status)) {
-
-            actions.appendChild(
-
-                action("Desativar", async () => {
-
-                    if (!confirm("Desativar este participante?")) return;
-
-                    await rpc(RPC.status, {
-                        p_participante_id: item.id,
-                        p_status: "inativo"
-                    });
-
+        const decision=decisions.get(item.id);
+        for(const yes of [true,false]) {
+            const btn=action(yes?'Participar':'Não participar',async()=>{
+                for(const el of actions.querySelectorAll('button')) el.disabled=true;
+                try {
+                    await rpc('okspit_admin_decidir_v110',{p_id:item.id,p_aprovado:yes,p_semana:d.semana});
                     await loadParticipants();
-
-                }, "danger")
-            );
+                    notify(yes?'Participação confirmada.':'Participação removida.');
+                } finally { for(const el of actions.querySelectorAll('button')) el.disabled=false; }
+            },yes?'approve-action':'decline-action');
+            btn.setAttribute('aria-pressed',String(decision?.aprovado===yes));
+            actions.append(btn);
         }
-
+        actions.append(action('WhatsApp',()=>whatsappAction(item,decision?.aprovado===true)));
+        const missingBirth = !item.nascimento;
+        if (missingBirth) {
+            actions.append(action('Solicitar nascimento', () => requestBirthDate(item), 'birth-request'));
+        }
+        const birthCell = document.createElement('span');
+        birthCell.textContent = missingBirth ? 'Cadastro incompleto — sem nascimento' : formatDate(item.nascimento);
+        if (missingBirth) birthCell.className = 'birth-missing';
         row("participantsBody", [
             item.nome,
             item.whatsapp,
+            birthCell,
             ticket(item.numero_da_sorte),
-            restricao ? "RESTRITO — " + restricao.motivo : item.status,
+            decision?.aprovado===true ? "Participa" : decision?.aprovado===false ? "Não participa" : "Aguardando decisão",
             actions
         ]);
     });
 
     if (!data.length) {
-        empty("participantsBody", 5, "Nenhum participante encontrado.");
+        empty("participantsBody", 6, "Nenhum participante encontrado.");
     }
 
     text("participantsPage", "Página " + (state.participantsOffset / PAGE_SIZE + 1));
@@ -3007,129 +2924,52 @@ $("participantsNext").onclick = safe(async () => {
    PARTICIPACOES
 ========================================= */
 
-function invalidatePeriod() {
-
-    periodVersion++;
-    state.listText = "";
-
-    $("copyList").disabled = true;
-
-    text("listPreview", "Consulte um período.");
-    text("participationCount", "");
-
-    empty("participationsBody", 4, "Aguardando consulta.");
+let weeklyData=null;
+let officialTickets=[];
+let officialSignature="";
+function invalidatePeriod(){ weeklyData=null; officialTickets=[]; officialSignature=""; state.listText=""; $("copyList").disabled=true; $("shuffleList").disabled=true; }
+function requestBirthDate(item){
+ const phone=String(item.whatsapp||'').replace(/\D/g,'');
+ if(!/^55[1-9]\d9\d{8}$/.test(phone)){notify('WhatsApp inválido. Corrija o telefone no cadastro.');return;}
+ const name=String(item.nome||'').trim().split(/\s+/)[0];
+ const msg=`Olá, ${name}! Tudo bem? Aqui é a Sarah, do marketing do OK.SPIT. Estamos atualizando os cadastros do Clube da Sorte. Pode me informar sua data de nascimento completa (dia/mês/ano), por favor? Assim conseguimos atualizar seu cadastro e lembrar do seu aniversário. Obrigada! 🧡`;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+}
+function whatsappAction(item,approved){
+ const phone=String(item.whatsapp||"").replace(/\D/g,"");
+ if(!/^55\d{11}$/.test(phone)) return;
+ const msg=approved ? `Olá, ${item.nome}! Sua participação no OK.SPIT está confirmada. Salve meu contato (Sarah — 62 99210-4211) para acompanhar os sorteios!` : `Olá, ${item.nome}! O OK.SPIT está com um novo sistema de sorteios. Confira e atualize seu cadastro: https://s7systems-okspit.vercel.app/`;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+}
+function renderWeek(){
+ if(!weeklyData||!state.authorized)return;
+ text('weekLabel',`Semana de ${weeklyData.semana} • ${array(weeklyData.participantes).length} cadastros`);
+ renderOfficialList();
+ renderDrawPool();
+}
+function shuffleTickets(list){
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]];}
+}
+function renderOfficialList(force=false){
+ if(!weeklyData||!state.authorized)return;
+ const pool=array(weeklyData.participantes).filter(x=>x.aprovado===true&&Array.isArray(x.numeros)&&x.numeros.length===4);
+ const entries=pool.flatMap(x=>x.numeros.map(n=>({id:x.id,nome:x.nome,numero:ticket(n)})));
+ const signature=JSON.stringify([weeklyData.semana,entries.map(x=>JSON.stringify(x)).sort()]);
+ if(force||signature!==officialSignature){officialTickets=entries;shuffleTickets(officialTickets);officialSignature=signature;}
+ const firstNames=new Map();
+ for(const x of pool){const first=x.nome.trim().split(/\s+/)[0].toLocaleLowerCase('pt-BR');firstNames.set(first,(firstNames.get(first)||0)+1);}
+ function publicName(name){const parts=name.trim().split(/\s+/);return firstNames.get(parts[0].toLocaleLowerCase('pt-BR'))>1&&parts.length>1?parts[0]+' '+parts.at(-1):parts[0];}
+ $('participationsBody').replaceChildren();
+ for(const x of officialTickets)row('participationsBody',[x.nome,x.numero]);
+ text('participationCount',`${pool.length} pessoas • ${officialTickets.length} números da sorte`);
+ state.listText=['🔥 *OK.SPIT — LISTA OFICIAL* 🔥',`Semana: ${weeklyData.semana.split('-').reverse().join('/')}`,`🎟️ *${officialTickets.length} números da sorte na lista desta semana!*`,`👥 ${pool.length} participantes • 4 números por pessoa`,'',...officialTickets.map(x=>`${publicName(x.nome)} — ${x.numero}`),'','🍀 Boa sorte a todos!'].join('\n');
+ text('listPreview',state.listText); $('copyList').disabled=!entries.length; $('shuffleList').disabled=!entries.length;
 }
 
-async function loadParticipations() {
-
-    invalidatePeriod();
-
-    const version = periodVersion;
-    const start = $("periodStart").value;
-    const end = $("periodEnd").value;
-
-    if (!start || !end || start > end) {
-        throw new Error("Selecione um período válido.");
-    }
-
-    const [data, campaign] = await Promise.all([
-        rpc(RPC.period, {p_inicio: start,p_fim: end}),
-        rpc("okspit_admin_lista_v100")
-    ]);
-    const current = new Map(array(campaign.participantes).filter(x=>x.numero_da_sorte != null).map(x=>[Number(x.numero_da_sorte),x]));
-
-    if (version !== periodVersion) return;
-
-    const items = array(data.participacoes);
-
-    $("participationsBody").replaceChildren();
-
-    const lines = [
-        "🎟️ *OK.SPIT — CLUBE DA SORTE*",
-        "",
-        "Período: " + formatDate(start) + " a " + formatDate(end),
-        ""
-    ];
-
-    let total = 0;
-
-    items.forEach(item => {
-        const currentItem = String(item.campanha).slice(0,7) === campaign.campanha ? current.get(Number(item.numero_da_sorte)) : null;
-        row("participationsBody", [
-            ticket(item.numero_da_sorte),
-            item.nome_publico,
-            item.campanha,
-            currentItem?.situacao || item.status
-        ]);
-
-        if (currentItem?.situacao === "HABILITADO" && item.status === "ativo") {
-
-            lines.push(
-                ticket(item.numero_da_sorte) +
-                " — " + item.nome_publico +
-                " (" + item.campanha + ")" +
-                (item.status === "ganhador" ? " 🏆" : "")
-            );
-
-            total++;
-        }
-    });
-
-    if (!items.length) {
-        empty("participationsBody", 4, "Nenhuma participação.");
-    }
-
-    lines.push(
-        "",
-        "Total habilitados da campanha atual no período: " + total,
-        "",
-        "Sorteios toda segunda-feira às 19h.",
-        "Equipe de Marketing OK.SPIT"
-    );
-
-    state.listText = lines.join("\n");
-
-    text("listPreview", state.listText);
-    text("participationCount", items.length + " registros");
-
-    $("copyList").disabled = total === 0;
-}
-
-$("periodForm").addEventListener("submit", event => {
-    event.preventDefault();
-    safe(loadParticipations)();
-});
-
-$("periodStart").onchange = invalidatePeriod;
-$("periodEnd").onchange = invalidatePeriod;
-
-$("lastWeek").onclick = safe(async () => {
-
-    const start = addDays(weekStart(today()), -7);
-
-    $("periodStart").value = start;
-    $("periodEnd").value = addDays(start, 6);
-
-    await loadParticipations();
-});
-
-$("thisMonth").onclick = safe(async () => {
-
-    $("periodStart").value = today().slice(0, 7) + "-01";
-    $("periodEnd").value = today();
-
-    await loadParticipations();
-});
-
-$("copyList").onclick = safe(async () => {
-
-    if (!state.authorized || !state.listText) return;
-
-    await navigator.clipboard.writeText(state.listText);
-
-    notify("Lista copiada para a área de transferência.");
-});
-
+async function loadParticipations(){ const g=state.generation; const d=await rpc('okspit_admin_semana_v110'); if(state.authorized&&g===state.generation){weeklyData=d;renderWeek();} }
+$('refreshWeek').onclick=safe(loadParticipants);
+$('shuffleList').onclick=()=>renderOfficialList(true);
+$('copyList').onclick=safe(async()=>{if(state.authorized&&state.listText&&!$('copyList').disabled){await navigator.clipboard.writeText(state.listText);notify('Lista copiada!');}});
 /* =========================================
    SORTEADOR
 ========================================= */
@@ -3172,17 +3012,14 @@ function configuredPrizes() {
     }
 }
 
-async function loadDrawPool() {
-    const generation = state.generation;
-    text("drawPool", "Consultando...");
-    try {
-        const data = await rpc("okspit_admin_lista_v100");
-        if (!state.authorized || generation !== state.generation) return;
-        const pool = array(data.participantes).filter(x => x.situacao === "HABILITADO");
-        text("drawPoolCount", `${pool.length} cadastrados aptos (sujeitos à conferência no banco)`);
-        text("drawPool", pool.map(x => `${x.numero_da_sorte == null ? "A atribuir" : ticket(x.numero_da_sorte)} — ${x.nome}`).join("\n") || "Nenhum participante apto.");
-    } catch(error) { text("drawPoolCount", "Consulta indisponível"); text("drawPool", errorText(error)); }
+function renderDrawPool(){
+ const pool=array(weeklyData.participantes).filter(x=>x.aprovado===true&&Array.isArray(x.numeros)&&x.numeros.length===4);
+ state.weekPool=pool.length;
+ text('drawPoolCount',`${pool.length} participantes aptos`);
+ text('drawPool',pool.map(x=>x.nome).join('\n')||'Nenhum aprovado nesta semana.');
+ updateDrawFields();
 }
+async function loadDrawPool(){ await loadParticipations(); }
 $("refreshDrawPool").onclick = safe(loadDrawPool);
 function updateDrawFields() {
 
@@ -3210,10 +3047,10 @@ function updateDrawFields() {
     if (!authorized) message += "\nSorteios não autorizados no banco.";
     message += "\nModo manual: qualquer dia e horário, sem intervalo mínimo.";
     if (!realPrizes) message += "\nInforme os prêmios reais.";
-    if (state.automation?.ativo === true) message += "\nDesligue a automação para usar o motor manual 10.1.";
+    if (state.automation?.ativo === true) message += "\nDesligue a automação para usar o motor manual 11.1.";
     if (state.automation?.ativo !== true) message += "\nAutomação desligada. Modo manual independente, após validação do motor.";
     text("drawPrizes", message);
-    $("drawButton").disabled = !state.authorized || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false;
+    $("drawButton").disabled = !state.authorized || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false || (state.weekPool||0)<prizes.length;
 }
 
 $("drawType").onchange = updateDrawFields;
@@ -3273,7 +3110,7 @@ $("drawForm").addEventListener("submit", async event => {
     if (!state.authorized || state.drawBusy || $("drawButton").disabled) return;
 
     const type = $("drawType").value;
-    const start = today();
+    const start = weekStart(today());
     const campaign = today().slice(0, 7) + "-01";
 
     const prizes = configuredPrizes();
@@ -3580,9 +3417,11 @@ async function loadBirthdays() {
         p_data: today()
     });
 
-    state.birthdays = array(data.dia);
-
-    const monthly = array(data.mes);
+    const registry = await rpc("okspit_admin_semana_v110");
+    const names = new Map(array(registry.participantes).map(p => [p.id, p.nome]));
+    const fullName = p => ({...p, nome_publico: names.get(p.id) || p.nome_publico});
+    state.birthdays = array(data.dia).map(fullName);
+    const monthly = array(data.mes).map(fullName);
 
     text(
         "birthdayStatus",
@@ -3713,25 +3552,32 @@ function drawBirthday(time = 0) {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 1080, 1920);
 
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(45, 45, 990, 1830);
-
-    for (let i = 0; i < 110; i++) {
-
-        const x = 60 + (i * 137) % 960;
-        const y = 60 + ((i * 193 + time * .06) % 1800);
-
-        ctx.globalAlpha = .2 + (i % 5) * .13;
-
-        ctx.fillStyle = i % 2 ? accent : light;
-
-        ctx.beginPath();
-        ctx.arc(x, y, 3 + i % 7, 0, Math.PI * 2);
-        ctx.fill();
+    // Fundo festivo vetorial, sem dependências externas.
+    for (let i = 0; i < 24; i++) {
+        const x = (i * 173 + 50) % 1080, y = (i * 293 + 70) % 1920;
+        const r = 35 + (i % 5) * 24;
+        const glow = ctx.createRadialGradient(x,y,0,x,y,r);
+        glow.addColorStop(0, accent + '44'); glow.addColorStop(1, accent + '00');
+        ctx.fillStyle = glow; ctx.fillRect(x-r,y-r,r*2,r*2);
     }
-
-    ctx.globalAlpha = 1;
+    for (const side of [0,1]) {
+        ctx.save(); ctx.translate(side ? 1080 : 0,0); ctx.scale(side ? -1 : 1,1);
+        for(let i=0;i<5;i++) {
+            const x=35+i*40, y=90+i*76;
+            const g=ctx.createLinearGradient(x-60,y,x+60,y+150);
+            g.addColorStop(0,light); g.addColorStop(.45,accent); g.addColorStop(1,background);
+            ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,62,88,-.3,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle=light+'88'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y+88); ctx.bezierCurveTo(x+40,y+140,x-40,y+180,x+10,y+250); ctx.stroke();
+        }
+        ctx.restore();
+    }
+    ctx.strokeStyle = accent+'99'; ctx.lineWidth=2; ctx.strokeRect(45,45,990,1830);
+    for(let i=0;i<70;i++) {
+        const x=60+(i*137)%960, y=60+((i*193+time*.04)%1800);
+        if(x>220 && x<860 && y>320 && y<1550) continue;
+        ctx.save(); ctx.translate(x,y); ctx.rotate(i*.7); ctx.fillStyle=i%2?accent:light; ctx.globalAlpha=.45;
+        ctx.fillRect(-3,-8,6,16); ctx.restore();
+    }
 
     if (logo.complete && logo.naturalWidth) {
 
@@ -3763,7 +3609,12 @@ function drawBirthday(time = 0) {
     ctx.lineTo(900, 1080);
     ctx.stroke();
 
-    fitText(ctx, birthdayName(), 1220, 80, "#ffffff");
+    const words = birthdayName().trim().split(/\s+/);
+    if (birthdayName().length > 25 && words.length > 2) {
+        const mid = Math.ceil(words.length / 2);
+        fitText(ctx, words.slice(0,mid).join(" "), 1185, 72, "#ffffff");
+        fitText(ctx, words.slice(mid).join(" "), 1270, 72, "#ffffff");
+    } else fitText(ctx, birthdayName(), 1220, 80, "#ffffff");
 
     ctx.textAlign = "center";
     ctx.font = "400 40px Arial";
@@ -3929,7 +3780,7 @@ $("videoBirthday").onclick = safe(async () => {
 
 async function loadRecordings() {
 
-    empty("recordingsBody", 5, "Carregando...");
+
 
     const data = await rpc(RPC.recordings);
 
@@ -4014,7 +3865,7 @@ async function loadRecordings() {
 $("refreshRecordings").onclick = safe(loadRecordings);
 
 async function loadHistorical() {
-    empty("historicalBody", 4, "Carregando...");
+
     try {
         const items = array(await rpc("okspit_v9_admin_ganhadores"));
         $("historicalBody").replaceChildren();
@@ -4111,6 +3962,17 @@ async function init() {
     }
 }
 
+let editingPerson=null;
+$("editCancel").onclick=()=>$("editDialog").close();
+$("editForm").onsubmit=e=>{e.preventDefault();safe(async()=>{if(!editingPerson||!state.authorized)return;await rpc("okspit_admin_editar_v110",{p_id:editingPerson.id,p_nome:$("editName").value.trim(),p_whatsapp:$("editPhone").value.trim(),p_nascimento:$("editBirth").value||null});$("editDialog").close();await loadParticipants();notify("Dados atualizados.");})()};
+$("exportCalendar").onclick=safe(async()=>{
+ const data=await rpc("okspit_admin_semana_v110"); const day=today(); const month=day.slice(5,7); const year=day.slice(0,4);
+ const esc=v=>String(v).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/[,;]/g,m=>"\\"+m);
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//S7 Systems//OKSPIT//PT-BR","CALSCALE:GREGORIAN"];
+ for(const p of array(data.participantes)){if(!p.nascimento||p.nascimento.slice(5,7)!==month)continue;const date=year+p.nascimento.slice(5).replace("-","");lines.push("BEGIN:VEVENT","UID:okspit-birthday-"+p.id+"-"+year+"@s7systems","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+date,"SUMMARY:"+esc("Aniversário OK.SPIT: "+p.nome),"CLASS:PRIVATE","BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT15H","DESCRIPTION:Aniversariante OK.SPIT","END:VALARM","END:VEVENT");}
+ lines.push("END:VCALENDAR");download(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}),"okspit-aniversarios-"+day.slice(0,7)+".ics");
+});
 init();
 </script>
 
