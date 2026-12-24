@@ -2259,7 +2259,7 @@ async function authorize(session) {
     $("drawWeek").value = addDays(weekStart(today()), -7);
     $("drawMonth").value = today().slice(0, 7);
 
-    $("presentation").src = "../automacao/apresentacao.html";
+    $("presentation").src = "../automacao/apresentacao.html?v=14.1";
 
     text("headerDate", formatDate(today()));
 
@@ -3129,7 +3129,7 @@ async function waitPresentation() {
     throw new Error("Arquivo automacao/apresentacao.html indisponível.");
 }
 
-async function playDraw(data, demo = false) {
+async function playDraw(data, demo = false, replay = false) {
 
     const frame = await waitPresentation();
 
@@ -3149,7 +3149,7 @@ async function playDraw(data, demo = false) {
     };
 
     await frame.OKSPIT.start(payload, {
-        demo,
+        demo, replay,
         audio: false
     });
 }
@@ -3180,6 +3180,10 @@ $("drawForm").addEventListener("submit", async event => {
         if (!state.authorized || generation !== state.generation) return;
         if (state.weekPool < prizes.length) throw new Error("Participantes insuficientes.");
 
+        const frame = await waitPresentation();
+        if (!frame.OKSPIT.supports?.(type)) throw new Error("Apresentação incompatível. Atualize a página antes de sortear.");
+        if (!screenRecorder || screenRecorder.state !== "recording") throw new Error("Inicie Gravar tela e autorize a captura antes de executar o sorteio.");
+        if (!state.authorized || generation !== state.generation) return;
         text("drawMessage", "Consultando resultado oficial...");
 
         const data = await rpc(RPC.draw, {
@@ -3196,6 +3200,7 @@ $("drawForm").addEventListener("submit", async event => {
 
         if (!state.authorized || generation !== state.generation) return;
         state.lastDraw = data;
+        $("replayDraw").disabled = false;
         text("drawMessage", "Resultado registrado. Atualizando ganhadores do mês...");
         const updates = await Promise.allSettled([loadDrawPool(), loadDashboard(), loadRecordings(), loadHistory()]);
         if (!state.authorized || generation !== state.generation) return;
@@ -3259,7 +3264,11 @@ $("demoButton").onclick = safe(async () => {
 
 $("replayDraw").onclick = safe(async () => {
     if (state.lastDraw && !state.drawBusy) {
-        await playDraw(state.lastDraw);
+        if (!screenRecorder || screenRecorder.state !== "recording") throw new Error("Inicie Gravar tela antes de reproduzir.");
+        state.drawBusy = true;
+        updateDrawFields();
+        try { await playDraw(state.lastDraw, false, true); text("drawMessage", "Reapresentação concluída. Clique em Parar para baixar o vídeo."); }
+        finally { state.drawBusy = false; updateDrawFields(); }
     }
 });
 
@@ -3894,6 +3903,21 @@ async function loadRecordings() {
                     await loadRecordings();
                 })
             );
+        }
+
+        if (item.status !== "cancelado" && Array.isArray(item.resultados) && item.resultados.length) {
+            actions.appendChild(action("Recuperar apresentação", async () => {
+                if (state.drawBusy) throw new Error("Aguarde a execução atual.");
+                const frame = await waitPresentation();
+                const payload = { modalidade: item.modalidade, periodo_inicio: item.periodo_inicio,
+                    periodo_fim: item.periodo_fim, total_elegiveis: item.total_elegiveis,
+                    resultados: item.resultados };
+                frame.OKSPIT.validate(payload);
+                state.lastDraw = payload;
+                await openPage("sorteios");
+                $("replayDraw").disabled = false;
+                text("drawMessage", "Resultado recuperado. Clique em Gravar tela, autorize a captura e depois Reproduzir. Nenhum novo sorteio será realizado.");
+            }, "primary"));
         }
 
         const winners = Array.isArray(item.resultados)

@@ -2355,6 +2355,7 @@
 
             const modalities = [
 
+                "unico",
                 "semanal",
 
                 "geral",
@@ -2595,6 +2596,7 @@
 
             const titles = {
 
+                unico: "SORTEIO ÚNICO",
                 semanal: "SORTEIO SEMANAL",
                 especial: "EVENTO ESPECIAL DO MÊS",
 
@@ -3006,7 +3008,8 @@
                     options.demo === true;
 
                 $("demoWatermark").hidden =
-                    !demo;
+                    !demo && options.replay !== true;
+                $("demoWatermark").textContent = demo ? "DEMONSTRAÇÃO — SEM VALIDADE" : "REAPRESENTAÇÃO — RESULTADO JÁ REGISTRADO";
 
                 $("officialLabel").textContent =
 
@@ -3201,6 +3204,7 @@
             validate: validatePayload,
 
             getDuration,
+            supports: (modality) => ["unico", "semanal", "geral", "aniversariante", "especial"].includes(modality),
 
             getState: () =>
                 window.__OKSPIT_STATE__
