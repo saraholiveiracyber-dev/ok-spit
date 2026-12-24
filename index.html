@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#09090b">
 
 <meta name="description"
-      content="Clube da Sorte OK.SPIT. Sorteios toda segunda-feira às 19h.">
+      content="Clube da Sorte OK.SPIT. Confira a programação oficial de sorteios.">
 
 <title>OK.SPIT | Clube da Sorte</title>
 
@@ -1819,6 +1819,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
 /* 6.3 — transparência e celebrações */
 #central .panel-header{align-items:center;margin-bottom:18px;gap:12px}#central .eyebrow,#aniversariantes .eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:700;color:#e8ad78}#central .panel-header h2{font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:-.65px;line-height:1.25;margin:5px 0}#centralCampanha{font-size:13px;color:#b4b4bd}#central .panel{border-radius:18px;box-shadow:none}#central .whatsapp-header{background:#18181c;border-bottom:1px solid #29292f}#central .whatsapp-avatar{background:#ff730012}#central .list-tools{justify-content:flex-end;margin-bottom:8px}#central .list-tools .btn{min-height:44px;font-weight:600}#aniversariantes .birthday-banner{background:radial-gradient(ellipse at 95% 0%,#9a552323,transparent 65%),linear-gradient(145deg,#1c1816,#121215);border-color:#b77d4938;box-shadow:none}#aniversariantes .birthday-icon{font-size:38px;animation:none}#aniversariantes h2{font-weight:700;letter-spacing:-.5px}#aniversariantes .birthday-person{background:#ffffff04;border-color:#d9a66d29;padding:22px 16px}#aniversariantes .birthday-person h3{font-weight:700;font-size:19px}#aniversariantes .birthday-person .cake{font-size:26px}#aniversariantes .birthday-signature{letter-spacing:.7px;font-weight:600}@media(max-width:760px){#central .panel-header{flex-wrap:nowrap;align-items:center}#central .panel-header>div{min-width:0}#central .panel-header .btn{padding:8px 10px;flex-shrink:0}#aniversariantes .birthday-banner{padding:20px 14px}#aniversariantes .birthday-heading{align-items:flex-start;text-align:left;flex-direction:row;gap:12px}#aniversariantes .birthday-icon{font-size:30px;flex-shrink:0}#aniversariantes h2{font-size:21px}}
+ .calendar-day.holiday{border-color:#d6ad6655;background:#d6ad6610;color:#ffe0a6}.calendar-day.holiday.weekly{border-color:#ff7300;background:#ff730022}.calendar-day small{overflow-wrap:anywhere;line-height:1.25}.calendar-celebrations{font-size:11px;color:var(--gold);margin-top:12px;line-height:1.7}.season-particle{opacity:.16}.festive-light{animation:none}.calendar-day.today{opacity:1}@media(max-width:760px){.calendar-day{min-height:68px}.calendar-day small{font-size:8px}}
 </style>
 </head>
 
@@ -1847,7 +1848,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
             <strong id="introNumber">✦</strong>
 
-            <small>UMA NOVA CHANCE A CADA 7 DIAS</small>
+            <small>ACOMPANHE A PROGRAMAÇÃO OFICIAL</small>
 
         </div>
 
@@ -1856,7 +1857,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
             <span class="orange">pode ser você.</span>
         </h2>
 
-        <p>Toda segunda-feira, às 19h.</p>
+        <p>Confira as datas oficiais de sorteio.</p>
 
         <div class="intro-progress">
             <span></span>
@@ -1963,8 +1964,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
             <h1>
 
-                Toda segunda-feira,
-                uma nova chance.
+                Uma nova chance,
+                novas oportunidades.
 
                 <span>A sorte pode ser sua.</span>
 
@@ -1975,9 +1976,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
                 Cadastre-se uma única vez e acompanhe
                 seus quatro números da sorte durante o mês.
 
-                São dois ganhadores nos sorteios semanais,
-                realizados às segundas-feiras, às 19h,
-                conforme o regulamento da campanha.
+                Sorteio toda segunda-feira de dezembro, com um prêmio por sorteio. Dia 24/12: sorteio extra de uma sobremesa de Natal.
 
             </p>
 
@@ -2498,10 +2497,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
                     <p>
 
-                        Além dos sorteios semanais, os
-                        aniversariantes elegíveis do mês
-                        participam de um sorteio especial
-                        realizado na última segunda-feira do mês.
+                        Celebramos os aniversariantes do dia com carinho. Esta homenagem não é um sorteio separado.
 
                     </p>
 
@@ -2598,16 +2594,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
                      class="calendar-grid">
                 </div>
 
-                <div class="calendar-legend">
+                <p id="calendarCelebrations" class="calendar-celebrations"></p><p id="calendarPending" class="calendar-celebrations">🏆 Sorteio toda segunda feira • 🎁 Extra em 24/12: sobremesa de Natal.</p><div class="calendar-legend">
 
                     <span>
                         <i class="legend-dot"></i>
-                        Sorteio semanal
+                        Data de sorteio
                     </span>
 
                     <span>
                         <i class="legend-dot gold"></i>
-                        Especial na última segunda-feira
+                        Data comemorativa
                     </span>
 
                 </div>
@@ -2622,13 +2618,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
                     <div>
 
-                        <span class="eyebrow">TODA SEMANA</span>
+                        <span class="eyebrow">24 DE DEZEMBRO DE 2026</span>
 
-                        <h3>Sorteio semanal</h3>
+                        <h3>Sorteio extra de Natal</h3>
 
                         <p>
-                            Dois ganhadores toda segunda-feira,
-                            às 19h, referentes ao período semanal.
+                            Uma sobremesa de Natal para um ganhador.
                         </p>
 
                         <span id="weeklyDate"
@@ -2645,44 +2640,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
                     <div>
 
-                        <span class="eyebrow">ENCERRAMENTO</span>
 
-                        <h3>Sorteio geral do mês</h3>
+                        <h3>Sorteio toda segunda feira</h3>
 
                         <p>
-                            Um ganhador geral na última segunda-feira do mês.
+                            Serão realizados 2 sorteios, contemplando 2 participantes aptos, com um prêmio de 1 Kit Espetinho para cada ganhador.
                         </p>
 
-                        <span id="monthlyDate"
-                              class="draw-date">
-                        </span>
+                        
 
                     </div>
 
                 </article>
 
-                <article class="draw-card">
-
-                    <div class="draw-icon">🎂</div>
-
-                    <div>
-
-                        <span class="eyebrow">ESPECIAL</span>
-
-                        <h3>Sorteio de aniversariantes</h3>
-
-                        <p>
-                            Um aniversariante elegível
-                            premiado na última segunda-feira do mês.
-                        </p>
-
-                        <span id="birthdayDrawDate"
-                              class="draw-date">
-                        </span>
-
-                    </div>
-
-                </article>
+                
 
             </div>
 
@@ -2762,7 +2733,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
                 <p>
                     Confira os resultados publicados
-                    toda semana.
+                    após a publicação oficial.
                 </p>
 
             </article>
@@ -2859,34 +2830,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
                         quatro números da sorte exclusivos no mês.
                     </li>
 
-                    <li>
-                        Os sorteios semanais estão previstos
-                        para segunda-feira, às 19h,
-                        no horário de Brasília.
-                    </li>
-
-                    <li>
-                        O período semanal de referência
-                        começa na segunda-feira e termina
-                        no domingo anterior ao sorteio.
-                    </li>
-
-                    <li>
-                        Há um único evento a cada sete dias, às segundas-feiras. Cada evento semanal contempla dois ganhadores regulares.
-                    </li>
-
-                    <li>
-                        Na última segunda-feira do mês, no mesmo evento semanal, está previsto
-                        um sorteio geral e um sorteio
-                        exclusivo para aniversariantes
-                        elegíveis do mês.
-                    </li>
-
-                    <li>
-                        A renovação mensal depende das
-                        condições da campanha e da autorização
-                        do participante.
-                    </li>
+                    <li>Em dezembro de 2026, haverá sorteio toda segunda-feira, com um prêmio por sorteio, e sorteio extra de uma sobremesa de Natal em 24/12. Horários conforme divulgação oficial.</li>
+<li>A aprovação na Lista Oficial permanece até remoção administrativa manual. A elegibilidade de cada sorteio segue as regras da campanha.</li>
 
                     <li>
                         Os resultados oficiais são registrados
@@ -2988,7 +2933,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,select,s
 
         <p class="footer-description">
 
-            Clube da Sorte — Uma nova chance toda semana.
+            Clube da Sorte — Uma nova chance após a publicação oficial.
 
         </p>
 
@@ -3516,6 +3461,7 @@ function obterTemaComemorativo() {
 
     const pais = segundoDomingo(hoje.ano,8);
 
+    if (hoje.mes === 12 && hoje.dia >= 26) return {tema:"ano-novo",mensagem:hoje.dia===31?"✨ RÉVEILLON — FELIZ ANO NOVO!":"✨ BOAS FESTAS OK.SPIT",simbolos:["✦","✨"]};
     if (hoje.mes === 12) {
 
         return {
@@ -3523,7 +3469,7 @@ function obterTemaComemorativo() {
             tema: "natal",
 
             mensagem:
-                "🎄 NATAL OK.SPIT — QUE A SORTE ILUMINE SUAS FESTAS",
+                hoje.dia===24?"🎁 VÉSPERA DE NATAL — BOAS FESTAS OK.SPIT":hoje.dia===25?"🎄 FELIZ NATAL!":"🎄 NATAL OK.SPIT — BOAS FESTAS",
 
             simbolos: ["❄","✦","❅","✧"],
 
@@ -3854,313 +3800,45 @@ function aplicarTemaComemorativo() {
    05. PROGRAMAÇÃO DOS SORTEIOS
 ========================================== */
 
-function proximaSegunda() {
-
-    const hoje = hojeCivil();
-
-    let data = adicionarDias(
-
-        hoje,
-
-        (1 - hoje.getUTCDay() + 7) % 7
-
-    );
-
-    if (instanteSorteio(data) <= Date.now()) {
-
-        data = adicionarDias(data,7);
-
-    }
-
-    return data;
-
+// Programação confirmada: não inventar datas ou horários futuros.
+const PROGRAMACAO = [7,14,21,28].map(d=>({data:`2026-12-${String(d).padStart(2,"0")}`,titulo:"Sorteio",premios:1})).concat({data:"2026-12-24",titulo:"Sobremesa de Natal",premios:1}).sort((a,b)=>a.data.localeCompare(b.data));
+function comemoracoes(ano) {
+ const mapa = {"01-01":["✨","Ano-Novo"],"03-08":["🌷","Dia da Mulher"],"06-12":["♥","Dia dos Namorados"],"06-24":["🌽","São João"],"09-07":["🇧🇷","Independência do Brasil"],"10-12":["🎈","Dia das Crianças"],"10-31":["🎃","Halloween"],"12-24":["🎁","Véspera de Natal"],"12-25":["🎄","Natal"],"12-31":["✨","Réveillon"]};
+ const pascoa=obterPascoa(ano);
+ for(const [data,icone,nome] of [[adicionarDias(pascoa,-47),"🎊","Carnaval"],[pascoa,"🐰","Páscoa"],[segundoDomingo(ano,5),"🌷","Dia das Mães"],[segundoDomingo(ano,8),"💙","Dia dos Pais"]]) mapa[isoCivil(data).slice(5)]=[icone,nome];
+ return mapa;
 }
-
-function ultimaSegunda(ano, mes) {
-    const fim = ultimoDiaMes(ano, mes);
-    return adicionarDias(fim, -((fim.getUTCDay() + 6) % 7));
+function atualizarContagem(){
+ const hoje=obterDataBrasil().iso;
+ const proximo=PROGRAMACAO.find(x=>x.data>=hoje);
+ $("proximoSorteio").textContent=proximo?proximo.data.split("-").reverse().join("/")+" — horário a confirmar":"Aguardando programação oficial";
+ $("tipoProximoSorteio").textContent=proximo?proximo.titulo+" • 1 prêmio":"";
+ $("weeklyDate").textContent="24/12/2026 • 1 sobremesa de Natal";
+ if ($("monthlyDate")) $("monthlyDate").textContent="07, 14, 21 e 28/12/2026 • 1 prêmio por sorteio";
+ document.querySelector(".countdown").hidden=true;
+ $("countdownNote").textContent="A contagem regressiva será exibida somente após confirmação de data e horário. Consulte os resultados oficiais abaixo.";
 }
-
-function proximoEncerramento() {
-
-    const hoje = obterDataBrasil();
-
-    let data = ultimaSegunda(
-        hoje.ano,hoje.mes
-    );
-
-    if (instanteSorteio(data) <= Date.now()) {
-
-        data = ultimaSegunda(
-            hoje.ano,hoje.mes + 1
-        );
-
-    }
-
-    return data;
-
+let mesCalendario=civil(obterDataBrasil().ano,obterDataBrasil().mes,1);
+function renderizarCalendario(){
+ const ano=mesCalendario.getUTCFullYear(), mes=mesCalendario.getUTCMonth()+1;
+ const grid=$("calendarGrid"), hoje=obterDataBrasil().iso, festas=comemoracoes(ano);
+ grid.replaceChildren(); $("calendarTitle").textContent=`${MESES[mes-1]} de ${ano}`;
+ for(let i=0;i<(civil(ano,mes,1).getUTCDay()+6)%7;i++){const e=document.createElement("div");e.className="calendar-day blank";grid.append(e);}
+ const resumo=[];
+ for(let dia=1;dia<=ultimoDiaMes(ano,mes).getUTCDate();dia++){
+ const iso=isoCivil(civil(ano,mes,dia)), festa=festas[iso.slice(5)], sorteio=PROGRAMACAO.find(x=>x.data===iso);
+ const e=document.createElement("div");e.className="calendar-day";
+ if(iso===hoje){e.classList.add("today");e.setAttribute("aria-current","date");}else if(iso<hoje)e.classList.add("past");
+ const n=document.createElement("strong");n.textContent=dia;e.append(n);
+ if(festa){e.classList.add("holiday");const t=document.createElement("small");t.textContent=festa[0]+" "+festa[1];e.append(t);resumo.push(`${dia} — ${festa.join(" ")}`);}
+ if(sorteio){e.classList.add("weekly");const t=document.createElement("small");t.textContent=sorteio.data==="2026-12-24"?"🎁 Sorteio":"🏆 Sorteio";e.append(t);}
+ e.title=[festa?.[1],sorteio?.titulo].filter(Boolean).join(" • ");grid.append(e);
+ }
+ $("calendarCelebrations").textContent=resumo.join("  •  ") || "Nenhuma comemoração destacada neste mês.";
+ $("calendarPending").hidden=!(ano===2026&&mes===12);
+ atualizarPremiosPrevistos();
 }
-
-function atualizarContagem() {
-
-    const semanal = proximaSegunda();
-
-    const mensal = proximoEncerramento();
-
-    const mesmaData =
-        isoCivil(semanal) === isoCivil(mensal);
-
-    const proxima =
-        semanal <= mensal ? semanal : mensal;
-
-    const eSemanal =
-        isoCivil(proxima) === isoCivil(semanal);
-
-    let descricao;
-
-    if (mesmaData) {
-
-        descricao =
-            "Evento semanal especial — 4 ganhadores";
-
-    } else if (eSemanal) {
-
-        descricao =
-            "Sorteio semanal — 2 ganhadores";
-
-    } else {
-
-        descricao =
-            "Encerramento — 1 geral + 1 aniversariante";
-
-    }
-
-    $("proximoSorteio").textContent =
-
-        `${formatarData(proxima)} às 19h`;
-
-    $("tipoProximoSorteio").textContent =
-        descricao;
-
-    $("weeklyDate").textContent =
-
-        `Próxima segunda: ${formatarData(semanal)} às 19h`;
-
-    $("monthlyDate").textContent =
-
-        `${formatarData(mensal)} às 19h`;
-
-    $("birthdayDrawDate").textContent =
-
-        `${formatarData(mensal)} às 19h`;
-
-    const restante = Math.max(
-
-        0,
-
-        Math.floor(
-
-            (instanteSorteio(proxima) - Date.now()) / 1000
-
-        )
-
-    );
-
-    const dias = Math.floor(restante / 86400);
-
-    const horas = Math.floor(
-        restante % 86400 / 3600
-    );
-
-    const minutos = Math.floor(
-        restante % 3600 / 60
-    );
-
-    const segundos = restante % 60;
-
-    $("dias").textContent =
-        String(dias).padStart(2,"0");
-
-    $("horas").textContent =
-        String(horas).padStart(2,"0");
-
-    $("minutos").textContent =
-        String(minutos).padStart(2,"0");
-
-    $("segundos").textContent =
-        String(segundos).padStart(2,"0");
-
-}
-
-/* ==========================================
-   06. CALENDÁRIO
-========================================== */
-
-let mesCalendario = civil(
-
-    obterDataBrasil().ano,
-
-    obterDataBrasil().mes,
-
-    1
-
-);
-
-function renderizarCalendario() {
-
-    const ano = mesCalendario.getUTCFullYear();
-
-    const mes = mesCalendario.getUTCMonth() + 1;
-
-    const primeiro = civil(ano,mes,1);
-
-    const ultimo = ultimoDiaMes(ano,mes);
-
-    const totalDias = ultimo.getUTCDate();
-
-    const inicio =
-        (primeiro.getUTCDay() + 6) % 7;
-
-    const grid = $("calendarGrid");
-
-    const hoje = obterDataBrasil().iso;
-
-    grid.replaceChildren();
-
-    $("calendarTitle").textContent =
-        `${MESES[mes-1]} de ${ano}`;
-
-    for (let i = 0; i < inicio; i++) {
-
-        const vazio = document.createElement("div");
-
-        vazio.className = "calendar-day blank";
-
-        grid.append(vazio);
-
-    }
-
-    for (let dia = 1; dia <= totalDias; dia++) {
-
-        const data = civil(ano,mes,dia);
-
-        const segunda = data.getUTCDay() === 1;
-
-        const encerramento = isoCivil(data) === isoCivil(ultimaSegunda(ano, mes));
-
-        const celula = document.createElement("div");
-
-        celula.className = "calendar-day";
-
-        if (segunda) {
-
-            celula.classList.add("weekly");
-
-        }
-
-        if (encerramento) {
-
-            celula.classList.add("monthly");
-
-        }
-
-        if (isoCivil(data) === hoje) {
-
-            celula.classList.add("today");
-
-        }
-
-        if (isoCivil(data) < hoje) {
-
-            celula.classList.add("past");
-
-        }
-
-        const numero =
-            document.createElement("strong");
-
-        numero.textContent = dia;
-
-        celula.append(numero);
-
-        if (segunda || encerramento) {
-
-            const legenda =
-                document.createElement("small");
-
-            legenda.textContent =
-
-                segunda && encerramento
-
-                    ? "4 prêmios • 1 evento"
-
-                    : "2 prêmios";
-
-            celula.title =
-
-                segunda && encerramento
-
-                    ? "2 semanais, 1 geral e 1 aniversariante"
-
-                    : segunda
-
-                        ? "Sorteio semanal às 19h"
-
-                        : "Geral e aniversariante às 19h";
-
-            celula.append(legenda);
-
-        }
-
-        grid.append(celula);
-
-    }
-
-    atualizarPremiosPrevistos();
-
-}
-
-function atualizarPremiosPrevistos() {
-
-    const hoje = obterDataBrasil();
-
-    const totalDias = ultimoDiaMes(
-
-        hoje.ano,
-
-        hoje.mes
-
-    ).getUTCDate();
-
-    let segundas = 0;
-
-    for (let dia = 1; dia <= totalDias; dia++) {
-
-        if (
-
-            civil(
-
-                hoje.ano,
-
-                hoje.mes,
-
-                dia
-
-            ).getUTCDay() === 1
-
-        ) {
-
-            segundas++;
-
-        }
-
-    }
-
-    $("totalPremios").textContent =
-
-        segundas * 2 + 2;
-
-}
+function atualizarPremiosPrevistos(){ $("totalPremios").textContent=obterDataBrasil().iso.startsWith("2026-12")?String(PROGRAMACAO.length):"—"; }
 
 $("prevMonth").addEventListener("click",() => {
 
@@ -5600,9 +5278,9 @@ $("compartilharSite").addEventListener("click",() => {
 
             "",
 
-            "Toda segunda-feira, às 19h!",
+            "Confira a programação oficial!",
 
-            "Dois ganhadores por semana.",
+            "Em dezembro: sorteio toda segunda-feira e sorteio extra de uma sobremesa de Natal em 24/12.",
 
             "",
 
