@@ -1211,7 +1211,7 @@ body.presentation-open {
                 <div class="panel">
 
                     <div class="panel-heading">
-                        <h2>Participantes cadastrados</h2><small id="weekLabel"></small><button id="refreshWeek" type="button">Atualizar</button>
+                        <h2>Lista Oficial permanente e cadastros</h2><small id="weekLabel"></small><button id="refreshWeek" type="button">Atualizar</button>
                     </div>
 
                     <form id="searchForm" class="actions">
@@ -1265,7 +1265,7 @@ body.presentation-open {
                     </p>
                 </div>
 
-                <div class="panel"><div class="panel-heading"><h2>Lista oficial para WhatsApp</h2><small id="participationCount"></small></div><div hidden><table><thead><tr><th>Participante</th><th>Número da sorte</th></tr></thead><tbody id="participationsBody"></tbody></table></div><div class="actions" style="margin-top:16px"><button id="shuffleList" disabled>Embaralhar lista</button><button id="copyList" class="primary" disabled>Copiar lista para WhatsApp</button></div><div id="listPreview" class="list-preview"></div></div>
+                <div class="panel"><div class="panel-heading"><h2>Números elegíveis para WhatsApp</h2><small id="participationCount"></small></div><div hidden><table><thead><tr><th>Participante</th><th>Número da sorte</th></tr></thead><tbody id="participationsBody"></tbody></table></div><div class="actions" style="margin-top:16px"><button id="shuffleList" disabled>Embaralhar lista</button><button id="copyList" class="primary" disabled>Copiar lista para WhatsApp</button></div><div id="listPreview" class="list-preview"></div></div>
             
 <div class="draw-layout">
 
@@ -1286,8 +1286,11 @@ body.presentation-open {
                                     <div class="field">
                                         <label for="drawType">Modalidade</label>
                                         <select id="drawType">
-                                            <option value="semanal">Semanal — 2 ganhadores</option>
-                                            <option value="especial">Evento especial mensal — 4 ganhadores</option>
+                                            <option value="unico">Único — 1 ganhador</option>
+<option value="semanal">Semanal — 2 ganhadores</option>
+                                            <option value="geral">Geral mensal — 1 ganhador</option>
+<option value="aniversariante">Aniversariante — 1 ganhador</option>
+<option value="especial">Evento especial mensal — 4 ganhadores</option>
                                             
                                         </select>
                                     </div>
@@ -1304,7 +1307,7 @@ body.presentation-open {
                                         <input id="drawMonth" type="month">
                                     </div>
 
-                                    <div class="notice" id="drawPrizes">
+                                    <div class="field"><label for="drawCustom">Personalizar prêmios desta execução</label><input id="drawCustom" type="checkbox" style="width:auto"></div><div id="customPrizes" hidden></div><div class="notice" id="drawPrizes">
                                         Consultando prêmios...
                                     </div>
 
@@ -1784,7 +1787,7 @@ body.presentation-open {
                     <p>Responsável: Sarah Oliveira</p>
                     <p>Empresa: OK.SPIT</p>
                     <p>Fuso horário: America/Sao_Paulo</p>
-                    <p>Versão do painel: 12.0</p>
+                    <p>Versão do painel: 13.1</p>
                     <p>Desenvolvimento: S7 Systems</p>
 
                 </div>
@@ -1794,7 +1797,7 @@ body.presentation-open {
         </main>
 
         <footer>
-            OK.SPIT Marketing Center 12.0
+            OK.SPIT Marketing Center 13.1
             <br><br>
             Criado por
             <a href="https://www.instagram.com/s7systems/"
@@ -2159,6 +2162,17 @@ function lock() {
     state.approval = null;
     state.birthdays = [];
     state.lastDraw = null;
+    state.weekPool = 0;
+    weeklyData = null;
+    officialTickets = [];
+    officialSignature = "";
+    $("drawCustom").checked = false;
+    $("customPrizes").replaceChildren();
+    $("customPrizes").hidden = true;
+    text("drawPool", "Consulte os participantes.");
+    text("drawPoolCount", "");
+    $("closeFullscreen")?.click();
+    if ($("editDialog").open) $("editDialog").close();
     state.listText = "";
     state.drawBusy = false;
     state.settingsBusy = false;
@@ -2866,12 +2880,13 @@ async function loadParticipants() {
         }));
         const decision=decisions.get(item.id);
         for(const yes of [true,false]) {
-            const btn=action(yes?'Participar':'Não participar',async()=>{
+            const btn=action(yes?'Adicionar à Lista Oficial':'Remover da Lista Oficial',async()=>{
+                if(!yes && !confirm('Remover este participante da Lista Oficial permanente?')) return;
                 for(const el of actions.querySelectorAll('button')) el.disabled=true;
                 try {
                     await rpc('okspit_admin_decidir_v110',{p_id:item.id,p_aprovado:yes,p_semana:d.semana});
                     await loadParticipants();
-                    notify(yes?'Participação confirmada.':'Participação removida.');
+                    notify(yes?'Aprovação permanente confirmada.':'Removido da Lista Oficial.');
                 } finally { for(const el of actions.querySelectorAll('button')) el.disabled=false; }
             },yes?'approve-action':'decline-action');
             btn.setAttribute('aria-pressed',String(decision?.aprovado===yes));
@@ -2890,7 +2905,7 @@ async function loadParticipants() {
             item.whatsapp,
             birthCell,
             ticket(item.numero_da_sorte),
-            decision?.aprovado===true ? "Participa" : decision?.aprovado===false ? "Não participa" : "Aguardando decisão",
+            decision?.aprovado===true ? (decision.impedido ? "Lista Oficial — impedido no sorteio atual" : "Lista Oficial — apto") : decision?.aprovado===false ? "Removido" : "Aguardando decisão",
             actions
         ]);
     });
@@ -2957,7 +2972,7 @@ function whatsappAction(item,approved){
 }
 function renderWeek(){
  if(!weeklyData||!state.authorized)return;
- text('weekLabel',`Semana de ${weeklyData.semana} • ${array(weeklyData.participantes).length} cadastros`);
+ text('weekLabel',`Lista permanente • ${array(weeklyData.participantes).filter(x=>x.aprovado===true).length} aprovados • ${array(weeklyData.participantes).filter(x=>x.aprovado===false).length} removidos`);
  renderOfficialList();
  renderDrawPool();
 }
@@ -2975,8 +2990,8 @@ function renderOfficialList(force=false){
  function publicName(name){const parts=name.trim().split(/\s+/);return firstNames.get(parts[0].toLocaleLowerCase('pt-BR'))>1&&parts.length>1?parts[0]+' '+parts.at(-1):parts[0];}
  $('participationsBody').replaceChildren();
  for(const x of officialTickets)row('participationsBody',[x.nome,x.numero]);
- text('participationCount',`${pool.length} pessoas • ${officialTickets.length} números da sorte`);
- state.listText=['🔥 *OK.SPIT — LISTA OFICIAL* 🔥',`Semana: ${weeklyData.semana.split('-').reverse().join('/')}`,`🎟️ *${officialTickets.length} números da sorte na lista desta semana!*`,`👥 ${pool.length} participantes • 4 números por pessoa`,'',...officialTickets.map(x=>`${publicName(x.nome)} — ${x.numero}`),'','🍀 Boa sorte a todos!'].join('\n');
+ text('participationCount',`${array(weeklyData.participantes).filter(x=>x.aprovado===true).length} na lista permanente • ${pool.length} elegíveis com números • ${officialTickets.length} números`);
+ state.listText=['🔥 *OK.SPIT — LISTA OFICIAL* 🔥',`Campanha: ${weeklyData.campanha.slice(0,7)}`,`🎟️ *${officialTickets.length} números elegíveis para a campanha atual!*`,`👥 ${pool.length} participantes • 4 números por pessoa`,'',...officialTickets.map(x=>`${publicName(x.nome)} — ${x.numero}`),'','🍀 Boa sorte a todos!'].join('\n');
  text('listPreview',state.listText); $('copyList').disabled=!entries.length; $('shuffleList').disabled=!entries.length;
 }
 
@@ -3004,7 +3019,7 @@ document.querySelectorAll("[data-mode]").forEach(button => {
     };
 });
 
-function configuredPrizes() {
+function defaultPrizes() {
 
     const config = state.automation;
 
@@ -3012,6 +3027,8 @@ function configuredPrizes() {
 
     switch ($("drawType").value) {
 
+        case "unico": return [config.premio_semanal_1];
+        case "geral": return [config.premio_mensal];
         case "semanal":
             return [
                 config.premio_semanal_1,
@@ -3026,11 +3043,29 @@ function configuredPrizes() {
     }
 }
 
+function configuredPrizes() {
+    return $("drawCustom").checked ? [...$("customPrizes").querySelectorAll("input")].map(el=>el.value.trim()) : defaultPrizes();
+}
+function rebuildCustomPrizes() {
+    const container = $("customPrizes");
+    container.replaceChildren();
+    container.hidden = !$("drawCustom").checked;
+    const defaults = defaultPrizes();
+    const count = $("drawType").value === "especial" ? 4 : $("drawType").value === "semanal" ? 2 : 1;
+    for(let i=0;i<count;i++) {
+        const label=document.createElement("label"), input=document.createElement("input");
+        input.id="customPrize"+i; label.htmlFor=input.id; label.textContent=`${i+1}º prêmio`;
+        input.maxLength=300; input.value=defaults[i]||""; input.oninput=updateDrawFields;
+        const field=document.createElement("div"); field.className="field"; field.append(label,input); container.append(field);
+    }
+    updateDrawFields();
+}
+$("drawCustom").onchange=rebuildCustomPrizes;
 function renderDrawPool(){
  const pool=array(weeklyData.participantes).filter(x=>x.aprovado===true&&Array.isArray(x.numeros)&&x.numeros.length===4);
  state.weekPool=pool.length;
  text('drawPoolCount',`${pool.length} participantes aptos`);
- text('drawPool',pool.map(x=>x.nome).join('\n')||'Nenhum aprovado nesta semana.');
+ text('drawPool',pool.map(x=>x.nome).join('\n')||'Nenhum participante elegível no sorteio atual.');
  updateDrawFields();
 }
 async function loadDrawPool(){ await loadParticipations(); }
@@ -3038,6 +3073,10 @@ $("refreshDrawPool").onclick = safe(loadDrawPool);
 function updateDrawFields() {
 
     const weekly = true;
+    const single = $("drawType").value === "unico";
+    const singleSupported = state.motor?.modalidades?.includes?.($("drawType").value) === true;
+    $("drawCustom").disabled = !state.canEdit || state.motor?.premios_personalizados !== true;
+    if ($("drawCustom").disabled) { $("drawCustom").checked=false; $("customPrizes").hidden=true; }
 
     $("weekField").hidden = true;
     $("monthField").hidden = weekly;
@@ -3063,11 +3102,12 @@ function updateDrawFields() {
     if (!realPrizes) message += "\nInforme os prêmios reais.";
     if (state.automation?.ativo === true) message += "\nDesligue a automação para usar o motor manual 11.1.";
     if (state.automation?.ativo !== true) message += "\nAutomação desligada. Modo manual independente, após validação do motor.";
+    if (!singleSupported && $("drawType").value !== "semanal" && $("drawType").value !== "especial") message += "\nModalidade indisponível no motor atual.";
     text("drawPrizes", message);
-    $("drawButton").disabled = !state.authorized || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false || (state.weekPool||0)<prizes.length;
+    $("drawButton").disabled = !state.authorized || (!singleSupported && $("drawType").value !== "semanal" && $("drawType").value !== "especial") || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false || (state.weekPool||0)<prizes.length;
 }
 
-$("drawType").onchange = updateDrawFields;
+$("drawType").onchange = rebuildCustomPrizes;
 $("drawWeek").onchange = updateDrawFields;
 
 async function waitPresentation() {
@@ -3081,10 +3121,7 @@ async function waitPresentation() {
         }
 
         const frame = $("presentation").contentWindow;
-
-        if (frame?.__OKSPIT_READY__ && frame.OKSPIT?.start) {
-            return frame;
-        }
+        try { if (frame?.__OKSPIT_READY__ && frame.OKSPIT?.start) return frame; } catch (_) { /* iframe indisponível */ }
 
         await new Promise(resolve => setTimeout(resolve, 200));
     }
@@ -3139,8 +3176,9 @@ $("drawForm").addEventListener("submit", async event => {
 
     try {
 
-        await waitPresentation();
         await loadDrawPool();
+        if (!state.authorized || generation !== state.generation) return;
+        if (state.weekPool < prizes.length) throw new Error("Participantes insuficientes.");
 
         text("drawMessage", "Consultando resultado oficial...");
 
@@ -3153,7 +3191,7 @@ $("drawForm").addEventListener("submit", async event => {
         });
 
         if (array(data.resultados).length !== prizes.length) {
-            throw new Error("Resultado oficial incompleto.");
+            throw new Error("Resposta oficial incompleta. Consulte o histórico antes de tentar novamente.");
         }
 
         if (!state.authorized || generation !== state.generation) return;

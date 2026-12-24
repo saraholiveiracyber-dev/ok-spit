@@ -1,0 +1,4036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09090b">
+<title>OK.SPIT | Marketing Center</title>
+
+<link rel="icon" href="../img/logo-ok-spit.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+    --bg: #09090b;
+    --sidebar: #101012;
+    --card: #141417;
+    --surface: #1c1c20;
+    --border: #29292f;
+    --orange: #ff7300;
+    --orange-light: #ffb16b;
+    --white: #fafafa;
+    --muted: #96969f;
+    --green: #22c55e;
+    --red: #ef4444;
+    --radius: 18px;
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--white);
+    background: var(--bg);
+    font: 14px Manrope, Arial, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: white;
+    padding: 12px 16px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--orange);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.primary {
+    background: var(--orange);
+    color: #09090b;
+    border-color: var(--orange);
+}
+
+.danger {
+    color: var(--red);
+}
+
+.full {
+    width: 100%;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0c0c0f;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color-scheme: dark;
+}
+
+input:focus, select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff730012;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: Montserrat, Manrope, sans-serif;
+}
+
+h1 {
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-size: 18px;
+    letter-spacing: -.5px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+small, .muted {
+    color: var(--muted);
+}
+
+a {
+    color: var(--orange);
+    text-decoration: none;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.space {
+    height: 20px;
+}
+
+.icon-box {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: var(--orange);
+    background: #ff730014;
+    border: 1px solid #ff730025;
+    border-radius: 12px;
+}
+
+.icon-box svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* LOGIN */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(ellipse at 20% 10%, #ff73001b, transparent 45%),
+        radial-gradient(ellipse at 90% 90%, #ff730010, transparent 40%),
+        var(--bg);
+}
+
+.login-card {
+    width: min(440px, 100%);
+    background: #141417;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: 0 30px 100px #0008;
+}
+
+.login-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.login-card h1 {
+    margin: 10px 0;
+}
+
+.login-card form {
+    margin-top: 25px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 25px;
+}
+
+.brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.brand strong {
+    font: 900 19px Montserrat, sans-serif;
+    letter-spacing: -.7px;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    margin-top: 4px;
+}
+
+.nav-label {
+    font-size: 10px;
+    color: #696972;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    padding: 20px 12px 10px;
+}
+
+.nav-button {
+    width: 100%;
+    justify-content: flex-start;
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-size: 13px;
+    padding: 13px 12px;
+}
+
+.nav-button.active {
+    background: #ff730013;
+    border-color: #ff730022;
+    color: var(--orange);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.sidebar-info {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* HEADER */
+
+.workspace {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 28px;
+    background: #09090bee;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #ff73001a;
+    border: 1px solid #ff730035;
+    color: var(--orange);
+    border-radius: 50%;
+    font-weight: 900;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.main {
+    max-width: 1600px;
+    margin: auto;
+    padding: 28px;
+}
+
+.page {
+    animation: appear .3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    margin: 8px 0;
+}
+
+/* CARDS */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    margin-bottom: 22px;
+    background:
+        radial-gradient(circle at 90% 30%, #ff730024, transparent 40%),
+        linear-gradient(120deg, #19191d, #20130c);
+    border: 1px solid #ff730035;
+    border-radius: 23px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #ff730025;
+    border-radius: 50%;
+    right: -40px;
+    top: -90px;
+    box-shadow:
+        0 0 0 30px #ff730007,
+        0 0 0 60px #ff730006;
+    pointer-events: none;
+}
+
+.hero h1 {
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #b6a69c;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: var(--radius);
+}
+
+.stat strong {
+    display: block;
+    font: 800 32px Montserrat, sans-serif;
+    margin: 16px 0 6px;
+}
+
+.stat small {
+    font-size: 12px;
+}
+
+.panel {
+    padding: 23px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status.on {
+    color: var(--green);
+    background: #22c55e0c;
+    border-color: #22c55e30;
+}
+
+.status.off {
+    color: var(--orange-light);
+    background: #ff73000c;
+    border-color: #ff730030;
+}
+
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.countdown div {
+    text-align: center;
+    padding: 15px 5px;
+    background: #0b0b0e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.countdown strong {
+    display: block;
+    color: var(--orange);
+    font: 800 clamp(18px, 3vw, 28px) Montserrat, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown small {
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.notice {
+    padding: 14px 16px;
+    background: #ff73000b;
+    border: 1px solid #ff730025;
+    border-left: 3px solid var(--orange);
+    border-radius: 10px;
+    color: #c9b5a6;
+    line-height: 1.8;
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+.message {
+    color: var(--orange-light);
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--orange);
+}
+
+/* TABELAS */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #1a1a1f;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background: #ffffff03;
+}
+
+td button {
+    font-size: 11px;
+    padding: 8px 11px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.list-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #101b15;
+    border: 1px solid #263b2e;
+    border-radius: 12px;
+    padding: 20px;
+    line-height: 1.8;
+    max-height: 450px;
+    overflow: auto;
+}
+
+/* SORTEADOR */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: #0b0b0e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    flex: 1;
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+}
+
+.tabs button.active {
+    color: #09090b;
+    background: var(--orange);
+}
+
+.draw-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    gap: 20px;
+    align-items: start;
+}
+
+.presentation {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: #09090b;
+    border: 1px solid #ff730035;
+    border-radius: 16px;
+}
+
+.recording-label {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.recording-label.active {
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .4; }
+}
+
+/* ANIVERSARIANTES */
+
+.birthday-layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 360px);
+    gap: 25px;
+    align-items: start;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #ff730035;
+    border-radius: 16px;
+}
+
+/* DIALOG */
+
+dialog {
+    width: min(480px, 92vw);
+    background: var(--card);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(5px);
+}
+
+/* NOTIFICACAO */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    width: min(400px, calc(100% - 40px));
+    padding: 18px;
+    border: 1px solid #ff730050;
+    border-radius: 14px;
+    background: #21170f;
+    color: white;
+    box-shadow: 0 15px 50px #0008;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.overlay {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .draw-layout, .birthday-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .presentation, canvas {
+        max-width: 360px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .workspace {
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: #000a;
+    }
+
+    .topbar {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .grid-two, .grid-three {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .stat {
+        padding: 16px;
+    }
+
+    .stat strong {
+        font-size: 26px;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+.presentation.fullscreen-fallback {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #09090b;
+    z-index: 99998 !important;
+}
+
+.fullscreen-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    background: #ff7300;
+    color: #09090b;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+body.presentation-open {
+    overflow: hidden;
+}
+
+ .priority-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}.approve-action{color:#22c55e;border-color:#22543b}.decline-action{color:#fca5a5;border-color:#633333}button[aria-pressed=true]{outline:2px solid currentColor}.panel{box-shadow:0 8px 28px #0002}.table-wrap{border-radius:12px;border:1px solid var(--border)}#weekSearch{margin:14px 0}#listPreview{margin-top:16px}.workspace{min-width:0}@media(max-width:1000px){.priority-grid{grid-template-columns:1fr}} 
+/* 12.0 — mobile e atualizações discretas */
+.page{animation:none} html{scroll-behavior:auto} button,a,input,select{touch-action:manipulation} button:hover:not(:disabled){transform:none} .panel{border-radius:14px;box-shadow:none} .hero::after{display:none} .hero{background:#171719} .actions button{font-weight:700} #drawPool{background:var(--surface);border-color:var(--border)} .approve-action[aria-pressed=true]{background:#163b28;outline:none} .decline-action[aria-pressed=true]{background:#422525;outline:none} #participantsBody .actions{gap:6px} .list-preview{overscroll-behavior:contain} .panel,.draw-layout>div{min-width:0}
+@media(max-width:800px){input,select,textarea{font-size:16px!important} .main{padding:12px} .panel{padding:14px} .tabs button{padding:10px 6px} button{min-height:44px} #participantsBody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;border-bottom:1px solid var(--border)} #participantsBody td{display:block;padding:5px 0;border:0;white-space:normal;overflow-wrap:anywhere} #participantsBody td:first-child,#participantsBody td:last-child{grid-column:1/-1} #participantsBody td:first-child{font-weight:800;font-size:15px} table:has(#participantsBody) thead{display:none} table:has(#participantsBody){white-space:normal} #participantsBody .actions button{flex:1 1 40%;font-size:12px} .pagination{flex-wrap:wrap} .toast{bottom:12px;right:12px} }
+
+.birth-missing{color:var(--orange-light);font-size:12px;font-weight:700;white-space:normal}.birth-request{color:#86efac;border-color:#28543b;background:#13251b}
+
+.readonly-admin [data-page="configuracoes"], .readonly-admin [data-go="configuracoes"], .readonly-admin [data-section="configuracoes"], .readonly-admin [data-mode="automatico"], .readonly-admin [data-mode="demo"], .readonly-admin #approvalDialog, .readonly-admin #editDialog {display:none!important}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+        <img class="login-logo"
+             src="../img/logo-ok-spit.png"
+             alt="OK.SPIT">
+
+        <div class="eyebrow">Área restrita</div>
+
+        <h1>Marketing Center</h1>
+
+        <p class="muted">
+            Acesse a central administrativa do Clube da Sorte.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label for="email">E-mail administrativo</label>
+                <input id="email" type="email"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Senha</label>
+                <input id="password" type="password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button class="primary full" id="loginButton">
+                <i data-lucide="log-in"></i>
+                Acessar painel
+            </button>
+
+            <p id="loginMessage" class="message" role="status"></p>
+
+        </form>
+
+        <div class="space"></div>
+
+        <small>OK.SPIT • Acesso exclusivo da equipe autorizada.</small>
+
+    </div>
+</section>
+
+<!-- APLICACAO -->
+
+<div id="app" hidden>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="../img/logo-ok-spit.png" alt="OK.SPIT">
+            <div>
+                <strong>OK.SPIT</strong>
+                <small>MARKETING CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">GERENCIAMENTO</div>
+
+        <button class="nav-button active" data-page="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            Visão geral
+        </button>
+
+        <button class="nav-button" data-page="cadastros">
+            <i data-lucide="users"></i>
+            Cadastros
+        </button>
+
+        
+
+        <div class="nav-label">CAMPANHAS</div>
+
+        <button class="nav-button" data-page="sorteios">
+            <i data-lucide="trophy"></i>
+            Sorteador
+        </button>
+
+        <button class="nav-button" data-page="aniversarios">
+            <i data-lucide="cake"></i>
+            Aniversariantes
+        </button>
+
+        <button class="nav-button" data-page="gravacoes">
+            <i data-lucide="video"></i>
+            Gravações e histórico
+        </button>
+
+        <div class="nav-label">SISTEMA</div>
+
+        <button class="nav-button" data-page="configuracoes">
+            <i data-lucide="settings"></i>
+            Configurações
+        </button>
+
+        <a href="../index.html" target="_blank"
+           rel="noopener noreferrer">
+            <button class="nav-button">
+                <i data-lucide="external-link"></i>
+                Abrir site público
+            </button>
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-info">
+                <strong>Sarah Oliveira</strong>
+                <small>Equipe de Marketing</small>
+            </div>
+
+            <button id="logout" class="full danger">
+                <i data-lucide="log-out"></i>
+                Encerrar sessão
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="workspace">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle" class="menu-toggle"
+                        aria-label="Abrir menu">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <strong id="pageTitle">Visão geral</strong>
+                    <br>
+                    <small id="headerDate"></small>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button id="refresh" aria-label="Atualizar painel">
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+
+                <div class="avatar">SO</div>
+
+            </div>
+
+        </header>
+
+        <main class="main">
+
+            <!-- DASHBOARD -->
+
+            <section class="page" data-section="dashboard">
+
+                <div class="hero">
+                    <div class="eyebrow">Central de campanhas</div>
+                    <h1>Olá, Sarah!</h1>
+                    <p>Gerencie os participantes, sorteios e campanhas do OK.SPIT.</p>
+                </div>
+
+                <div class="stats" id="stats"></div><div class="priority-grid"><div class="panel"><div class="panel-heading"><h2>Ganhadores do mês</h2><button data-go="gravacoes">Gerenciar resultados</button></div><p class="muted" id="dashboardWinnerNote"></p><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Número</th><th>Prêmio</th><th>Publicação</th></tr></thead><tbody id="dashboardWinners"></tbody></table></div></div>                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="icon-box">
+                                    <i data-lucide="cake"></i>
+                                </div>
+                                <h2>Aniversariantes de hoje</h2>
+                            </div>
+                        </div>
+
+                        <div id="birthdaySummary"></div>
+
+                        <div class="space"></div>
+
+                        <button data-go="aniversarios" class="primary full">
+                            <i data-lucide="image"></i>
+                            Criar homenagem
+                        </button>
+
+                    </div>
+
+</div>
+<div class="panel"><div class="panel-heading"><h2>Participantes da campanha</h2><button id="refreshCampaign">Atualizar</button></div><p id="campaignSummary" class="muted"></p><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Número da sorte</th><th>Situação</th></tr></thead><tbody id="campaignBody"></tbody></table></div></div>
+                
+
+                <div class="grid-two">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="icon-box">
+                                    <i data-lucide="timer"></i>
+                                </div>
+                                <h2>Próximo sorteio</h2>
+                            </div>
+                        </div>
+
+                        <div class="eyebrow" id="nextDrawType">
+                            Calendário previsto
+                        </div>
+
+                        <div class="space"></div>
+
+                        <h2 id="nextDrawDate">—</h2>
+
+                        <div class="countdown">
+                            <div><strong id="days">00</strong><small>Dias</small></div>
+                            <div><strong id="hours">00</strong><small>Horas</small></div>
+                            <div><strong id="minutes">00</strong><small>Min</small></div>
+                            <div><strong id="seconds">00</strong><small>Seg</small></div>
+                        </div>
+
+                        <small>
+                            Previsão do calendário • Horário de Brasília
+                        </small>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="icon-box">
+                                    <i data-lucide="activity"></i>
+                                </div>
+                                <h2>Status do sistema</h2>
+                            </div>
+                        </div>
+
+                        <p>Cadastros</p>
+                        <span class="status" id="dashboardRegistration">Consultando</span>
+
+                        <div class="space"></div>
+
+                        <p>Automação</p>
+                        <span class="status" id="dashboardAutomation">Consultando</span>
+
+                        <div class="space"></div>
+
+                        <p>Permissão de sorteios</p>
+                        <span class="status" id="dashboardDraws">Consultando</span>
+
+                        <div class="space"></div>
+
+                        <button data-go="configuracoes" class="full">
+                            <i data-lucide="settings"></i>
+                            Gerenciar configurações
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="grid-two">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="icon-box">
+                                    <i data-lucide="trophy"></i>
+                                </div>
+                                <h2>Central de sorteios</h2>
+                            </div>
+                        </div>
+
+                        <p class="muted">
+                            Sorteios semanais, mensais e de aniversariantes
+                            com apresentação animada.
+                        </p>
+
+                        <div class="space"></div>
+
+                        <div class="notice">
+                            Cada participante poderá ganhar apenas uma vez por campanha mensal.
+                        </div>
+
+                        <div class="space"></div>
+
+                        <button class="primary full" data-go="sorteios">
+                            <i data-lucide="play"></i>
+                            Abrir sorteador
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CADASTROS -->
+
+            <section class="page" data-section="cadastros" hidden>
+
+                <div class="page-heading">
+                    <div class="eyebrow">Participantes</div>
+                    <h1>Cadastros</h1>
+                    <p class="muted">Gerencie solicitações e participantes registrados.</p>
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Solicitações pendentes</h2>
+                        <button id="refreshRequests">
+                            <i data-lucide="refresh-cw"></i>
+                            Atualizar
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>WhatsApp</th>
+                                    <th>Nascimento</th>
+                                    <th>Número reservado</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button id="requestsPrev">Anterior</button>
+                        <small id="requestsPage"></small>
+                        <button id="requestsNext">Próxima</button>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Lista Oficial permanente e cadastros</h2><small id="weekLabel"></small><button id="refreshWeek" type="button">Atualizar</button>
+                    </div>
+
+                    <form id="searchForm" class="actions">
+                        <input id="search"
+                               style="flex:1;min-width:180px"
+                               placeholder="Buscar nome ou WhatsApp">
+                        <button>
+                            <i data-lucide="search"></i>
+                            Buscar
+                        </button>
+                    </form>
+
+                    <div class="space"></div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>WhatsApp</th>
+                                    <th>Nascimento</th>
+                                    <th>Número</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="participantsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button id="participantsPrev">Anterior</button>
+                        <small id="participantsPage"></small>
+                        <button id="participantsNext">Próxima</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+<div hidden><input id="periodStart"><input id="periodEnd"></div>
+            <!-- SORTEADOR -->
+
+            <section class="page" data-section="sorteios" hidden>
+
+                <div class="page-heading">
+                    <div class="eyebrow">Central de premiações</div>
+                    <h1>Sorteador oficial</h1>
+                    <p class="muted">
+                        Apresentação compartilhada entre os sorteios manuais e automáticos.
+                    </p>
+                </div>
+
+                <div class="panel"><div class="panel-heading"><h2>Números elegíveis para WhatsApp</h2><small id="participationCount"></small></div><div hidden><table><thead><tr><th>Participante</th><th>Número da sorte</th></tr></thead><tbody id="participationsBody"></tbody></table></div><div class="actions" style="margin-top:16px"><button id="shuffleList" disabled>Embaralhar lista</button><button id="copyList" class="primary" disabled>Copiar lista para WhatsApp</button></div><div id="listPreview" class="list-preview"></div></div>
+            
+<div class="draw-layout">
+
+                    <div>
+
+                        <div class="panel">
+
+                            <div class="tabs">
+                                <button class="active" data-mode="manual">Manual</button>
+                                <button data-mode="automatico">Automático</button>
+                                <button data-mode="demo">Teste</button>
+                            </div>
+
+                            <div id="manualArea">
+
+                                <form id="drawForm">
+
+                                    <div class="field">
+                                        <label for="drawType">Modalidade</label>
+                                        <select id="drawType">
+                                            <option value="unico">Único — 1 ganhador (requer suporte do motor)</option>
+<option value="semanal">Semanal — 2 ganhadores</option>
+                                            <option value="geral">Geral mensal — 1 ganhador</option>
+<option value="aniversariante">Aniversariante — 1 ganhador</option>
+<option value="especial">Evento especial mensal — 4 ganhadores</option>
+                                            
+                                        </select>
+                                    </div>
+
+                                    <div class="field" id="weekField">
+                                        <label for="drawWeek">
+                                            Segunda-feira da semana atual (período de referência)
+                                        </label>
+                                        <input id="drawWeek" type="date">
+                                    </div>
+
+                                    <div class="field" id="monthField" hidden>
+                                        <label for="drawMonth">Campanha mensal</label>
+                                        <input id="drawMonth" type="month">
+                                    </div>
+
+                                    <div class="field"><label for="drawCustom">Personalizar prêmios desta execução</label><input id="drawCustom" type="checkbox" style="width:auto"></div><div id="customPrizes" hidden></div><div class="notice" id="drawPrizes">
+                                        Consultando prêmios...
+                                    </div>
+
+                                    <div class="space"></div>
+
+                                    <button class="primary full" id="drawButton" disabled>
+                                        <i data-lucide="play"></i>
+                                        INICIAR SORTEIO OFICIAL
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            <div id="automaticArea" hidden>
+
+                                <h2>Execução automática</h2>
+
+                                <div class="space"></div>
+
+                                <span class="status" id="automaticStatus">Consultando</span>
+
+                                <div class="space"></div>
+
+                                <div class="notice">
+                                    Semanal: segunda-feira às 19h.
+                                    Especial mensal: última segunda-feira, no mesmo evento às 19h.
+                                    Fuso horário: Brasília.
+                                </div>
+
+                                <div class="space"></div>
+
+                                <p class="muted">
+                                    A ativação no banco não confirma que o Cron
+                                    e o gravador externo estão funcionando.
+                                </p>
+
+                                <div class="space"></div>
+
+                                <button data-go="configuracoes" class="full">
+                                    Configurar automação
+                                </button>
+
+                            </div>
+
+                            <div id="demoArea" hidden>
+
+                                <h2>Modo demonstração</h2>
+
+                                <div class="space"></div>
+
+                                <div class="notice">
+                                    Utilize dados fictícios para testar a animação.
+                                    Nenhum participante real será sorteado.
+                                </div>
+
+                                <div class="space"></div>
+
+                                <button id="demoButton" class="primary full">
+                                    <i data-lucide="play"></i>
+                                    Testar apresentação
+                                </button>
+
+                            </div>
+
+                            <p id="drawMessage" class="message"></p><div class="space"></div><h2>Participantes aptos</h2><p id="drawPoolCount" class="muted"></p><button id="refreshDrawPool" type="button">Atualizar lista</button><div class="list-preview" id="drawPool">Consultando...</div>
+
+                        </div>
+
+                        <div class="panel">
+
+                            <h2>Gravação da apresentação</h2>
+
+                            <div class="space"></div>
+
+                            <p class="muted">
+                                Grave a aba do navegador e salve o vídeo
+                                no seu computador.
+                            </p>
+
+                            <div class="space"></div>
+
+                            <div class="actions">
+
+                                <button id="recordScreen" class="danger">
+                                    <i data-lucide="circle"></i>
+                                    Gravar tela
+                                </button>
+
+                                <button id="stopRecording" disabled>
+                                    <i data-lucide="square"></i>
+                                    Parar
+                                </button>
+
+                                <button id="fullscreen">
+                                    <i data-lucide="maximize"></i>
+                                    Tela cheia
+                                </button>
+
+                                <button id="replayDraw" disabled>
+                                    <i data-lucide="rotate-ccw"></i>
+                                    Reproduzir
+                                </button>
+
+                            </div>
+
+                            <p id="recordMessage" class="message"></p>
+
+                        </div>
+
+                        <div class="notice">
+                            O sorteador manual permite execuções a qualquer dia e horário
+                            pelo mecanismo oficial do banco. Reproduzir um
+                            resultado não gera novos ganhadores.
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <h2>Apresentação</h2>
+                            <small>9:16</small>
+                        </div>
+
+                        <iframe id="presentation"
+                                class="presentation"
+                                title="Apresentação oficial"
+                                src="about:blank"
+                                allowfullscreen allow="fullscreen"
+                                referrerpolicy="no-referrer">
+                        </iframe>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ANIVERSARIANTES -->
+
+            <section class="page" data-section="aniversarios" hidden>
+
+                <div class="page-heading">
+                    <div class="eyebrow">Seu mês merece ser celebrado</div>
+                    <h1>Aniversariantes</h1>
+                    <p class="muted">Crie homenagens personalizadas para compartilhar.</p>
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Aniversariantes de hoje</h2>
+                        <button id="refreshBirthdays">Atualizar</button>
+                    </div>
+
+                    <p id="birthdayStatus" class="muted">Consultando...</p>
+
+                    <div id="birthdayArea" hidden>
+
+                        <div class="space"></div>
+
+                        <div class="birthday-layout">
+
+                            <div>
+
+                                <div class="field">
+                                    <label for="birthdayPerson">Aniversariante</label>
+                                    <select id="birthdayPerson"></select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="birthdayTheme">Estilo da homenagem</label>
+                                    <select id="birthdayTheme">
+                                        <option value="orange">OK.SPIT — Laranja</option>
+                                        <option value="gold">Premium — Dourado</option>
+                                        <option value="christmas">Especial de Natal</option>
+                                    </select>
+                                </div>
+
+                                <label class="check">
+                                    <input id="birthdayPermission" type="checkbox">
+                                    Confirmei a autorização do participante
+                                    para compartilhar esta homenagem.
+                                </label>
+
+                                <div class="actions">
+
+                                    <button id="saveBirthday" class="primary" disabled>
+                                        <i data-lucide="download"></i>
+                                        Salvar PNG
+                                    </button>
+
+                                    <button id="videoBirthday" disabled>
+                                        <i data-lucide="film"></i>
+                                        Gerar vídeo
+                                    </button>
+
+                                </div>
+
+                                <p id="birthdayMessage" class="message"></p>
+
+                                <div class="space"></div>
+
+                                <div class="notice">
+                                    Arte vertical 1080 × 1920.
+                                    Vídeo animado de 12 segundos.
+                                    Pronto para Stories e grupos.
+                                </div>
+
+                            </div>
+
+                            <canvas id="birthdayCanvas"
+                                    width="1080"
+                                    height="1920">
+                            </canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Aniversariantes do mês</h2><button id="exportCalendar">Exportar agenda (.ics)</button><a href="https://calendar.google.com/calendar/u/0/r/settings/import" target="_blank" rel="noopener">Importar no Google Agenda</a><small>Exportação manual • sem sincronização automática</small>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Dia</th>
+                                    <th>Nome</th>
+                                    <th>Número</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="birthdayMonthBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GRAVACOES -->
+
+            <section class="page" data-section="gravacoes" hidden>
+
+                <div class="page-heading">
+                    <div class="eyebrow">Arquivo de campanhas</div>
+                    <h1>Gravações e histórico</h1>
+                    <p class="muted">
+                        Consulte resultados e vídeos armazenados de forma privada.
+                    </p>
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Execuções oficiais</h2>
+                        <button id="refreshRecordings">
+                            <i data-lucide="refresh-cw"></i>
+                            Atualizar
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Modalidade</th>
+                                    <th>Período</th>
+                                    <th>Ganhadores</th>
+                                    <th>Status</th>
+                                    <th>Vídeo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordingsBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading"><h2>Ganhadores históricos cadastrados</h2><button id="refreshHistorical">Atualizar</button></div>
+                    <p class="muted">Publique somente nomes com autorização de divulgação. Não serão atribuídos números ou prêmios fictícios.</p>
+                    <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Campanha</th><th>Publicação</th><th>Ações</th></tr></thead><tbody id="historicalBody"></tbody></table></div>
+                    <div class="space"></div>
+                    <div class="panel-heading">
+                        <h2>Histórico anterior</h2>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Campanha</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="legacyBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CONFIGURACOES -->
+
+            <section class="page" data-section="configuracoes" hidden>
+
+                <div class="page-heading">
+                    <div class="eyebrow">Controle administrativo</div>
+                    <h1>Configurações</h1>
+                    <p class="muted">Gerencie o funcionamento das campanhas.</p>
+                </div>
+
+                <div class="grid-two">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <h2>Cadastros públicos</h2>
+                            <span class="status" id="registrationStatus">Consultando</span>
+                        </div>
+
+                        <p class="muted">
+                            Controle o recebimento de novas solicitações.
+                        </p>
+
+                        <div class="space"></div>
+
+                        <button id="registrationButton"
+                                class="primary full" disabled>
+                            Consultando...
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <h2>Automação de sorteios</h2>
+                            <span class="status" id="automationStatus">Consultando</span>
+                        </div>
+
+                        <p class="muted">
+                            Habilite ou suspenda as novas execuções automáticas.
+                        </p>
+
+                        <div class="space"></div>
+
+                        <button id="automationButton" class="full" disabled>
+                            Consultando...
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Prêmios oficiais</h2>
+                        <div class="icon-box">
+                            <i data-lucide="gift"></i>
+                        </div>
+                    </div>
+
+                    <form id="prizesForm">
+
+                        <div class="grid-two">
+
+                            <div class="field">
+                                <label for="prize1">Semanal — primeiro prêmio</label>
+                                <input id="prize1" maxlength="300" required
+                                       placeholder="Informe o primeiro prêmio">
+                            </div>
+
+                            <div class="field">
+                                <label for="prize2">Semanal — segundo prêmio</label>
+                                <input id="prize2" maxlength="300" required
+                                       placeholder="Informe o segundo prêmio">
+                            </div>
+
+                            <div class="field">
+                                <label for="monthlyPrize">Sorteio mensal</label>
+                                <input id="monthlyPrize" maxlength="300" required
+                                       placeholder="Prêmio mensal">
+                            </div>
+
+                            <div class="field">
+                                <label for="birthdayPrize">Sorteio de aniversariantes</label>
+                                <input id="birthdayPrize" maxlength="300" required
+                                       placeholder="Prêmio especial">
+                            </div>
+
+                        </div>
+
+                        <button class="primary" id="savePrizes" disabled>
+                            <i data-lucide="save"></i>
+                            Salvar prêmios
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Autorização de sorteios</h2>
+                        <span class="status" id="drawPermissionStatus">Consultando</span>
+                    </div>
+
+                    <div class="notice">
+                        Habilite somente após validar o regulamento,
+                        a autorização aplicável e os testes do sistema.
+                    </div>
+
+                    <div class="space"></div>
+
+                    <button id="drawPermissionButton" disabled>
+                        Consultando...
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Calendário oficial</h2>
+
+                    <div class="space"></div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Modalidade</th>
+                                    <th>Dia</th>
+                                    <th>Horário</th>
+                                    <th>Ganhadores</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Semanal</td>
+                                    <td>Segunda-feira</td>
+                                    <td>19:00</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>Especial mensal (inclui semanal e aniversariante)</td>
+                                    <td>Última segunda-feira</td>
+                                    <td>19:00</td>
+                                    <td>4</td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Informações do sistema</h2>
+
+                    <div class="space"></div>
+
+                    <p>Responsável: Sarah Oliveira</p>
+                    <p>Empresa: OK.SPIT</p>
+                    <p>Fuso horário: America/Sao_Paulo</p>
+                    <p>Versão do painel: 13.1</p>
+                    <p>Desenvolvimento: S7 Systems</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            OK.SPIT Marketing Center 13.1
+            <br><br>
+            Criado por
+            <a href="https://www.instagram.com/s7systems/"
+               target="_blank" rel="noopener noreferrer">
+                @s7systems
+            </a>
+        </footer>
+
+    </div>
+
+</div>
+
+<!-- MODAL APROVACAO -->
+
+<dialog id="approvalDialog">
+
+    <h2>Aprovar participante</h2>
+
+    <div class="space"></div>
+
+    <p id="approvalName"></p>
+
+    <form id="approvalForm">
+
+        <label class="check">
+            <input id="identityCheck" type="checkbox" required>
+            Confirmei a identidade e titularidade do WhatsApp.
+        </label>
+
+        <label class="check">
+            <input id="contactCheck" type="checkbox" required>
+            Verifiquei o contato oficial de marketing.
+        </label>
+
+        <label class="check">
+            <input id="renewalCheck" type="checkbox">
+            O participante autorizou a renovação mensal.
+        </label>
+
+        <div class="actions">
+            <button id="approveButton" class="primary">Aprovar</button>
+            <button type="button" id="cancelApproval">Cancelar</button>
+        </div>
+
+        <p id="approvalMessage" class="message"></p>
+
+    </form>
+
+</dialog>
+
+<dialog id="editDialog"><h2>Editar participante</h2><form id="editForm"><div class="field"><label for="editName">Nome completo</label><input id="editName" required maxlength="150"></div><div class="field"><label for="editPhone">WhatsApp</label><input id="editPhone" required></div><div class="field"><label for="editBirth">Data de nascimento</label><input id="editBirth" type="date"></div><div class="actions"><button class="primary">Salvar dados</button><button type="button" id="editCancel">Cancelar</button></div></form></dialog><div id="toast" class="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+"use strict";
+
+/* =========================================
+   CONFIGURACAO
+========================================= */
+
+const db = window.supabaseClient;
+const $ = id => document.getElementById(id);
+const TZ = "America/Sao_Paulo";
+const PAGE_SIZE = 50;
+
+const RPC = {
+    admin: "okspit_admin_perfil_v120",
+    dashboard: "okspit_admin_dashboard",
+    config: "okspit_admin_configuracoes",
+    registration: "okspit_admin_alterar_cadastro",
+    automation: "okspit_admin_automacao_status",
+    savePrizes: "okspit_admin_salvar_premios",
+    toggleAutomation: "okspit_admin_alterar_automacao",
+    toggleDraws: "okspit_admin_alterar_sorteios",
+    requests: "okspit_admin_solicitacoes_v94",
+    participants: "okspit_admin_participantes",
+    approve: "okspit_admin_aprovar",
+    reject: "okspit_admin_reprovar",
+    status: "okspit_admin_alterar_status",
+    period: "okspit_admin_periodo",
+    birthdays: "okspit_admin_aniversariantes",
+    draw: "okspit_admin_sortear_v110",
+    recordings: "okspit_admin_gravacoes",
+    retryRecording: "okspit_admin_reprocessar_gravacao",
+    history: "okspit_admin_historico"
+};
+
+const state = {
+    authorized: false,
+    canEdit: false,
+    generation: 0,
+    page: "dashboard",
+    config: null,
+    automation: null,
+    requestsOffset: 0,
+    participantsOffset: 0,
+    birthdays: [],
+    approval: null,
+    listText: "",
+    lastDraw: null,
+    drawBusy: false,
+    birthdayBusy: false,
+    settingsBusy: false
+};
+
+let authVersion = 0;
+let toastTimer;
+let periodVersion = 0;
+let screenRecorder = null;
+let screenStream = null;
+let birthdayRecorder = null;
+let birthdayStream = null;
+let birthdayAnimation = null;
+let screenPending = false;
+let lastCountdownDay = "";
+let lastCountdownTarget = null;
+
+const logo = new Image();
+logo.src = "../img/logo-ok-spit.png";
+
+/* =========================================
+   UTILIDADES
+========================================= */
+
+function icons() {
+    window.lucide?.createIcons();
+}
+
+function text(id, value) {
+    $(id).textContent = value ?? "";
+}
+
+function notify(message) {
+    text("toast", message);
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 6500);
+}
+
+function errorText(error) {
+
+    if (error?.code === "PGRST202") {
+        return "Função ainda não instalada no Supabase. Execute o SQL complementar.";
+    }
+
+    if (error?.code === "42501") {
+        return "Você não possui autorização para esta operação.";
+    }
+
+    if (/fetch|network|failed to fetch/i.test(error?.message || "")) {
+        return "Não foi possível conectar ao servidor.";
+    }
+
+    return error?.message || "Não foi possível concluir a operação.";
+}
+
+function safe(fn) {
+    return (...args) => {
+        Promise.resolve()
+            .then(() => fn(...args))
+            .catch(error => notify(errorText(error)));
+    };
+}
+
+function array(value) {
+    if (!Array.isArray(value)) {
+        throw new Error("Resposta inesperada do servidor.");
+    }
+    return value;
+}
+
+async function rpc(name, params = {}, requireAuth = true) {
+
+    if (!db) {
+        throw new Error("Arquivo supabase.js não configurado.");
+    }
+
+    if (requireAuth && !state.authorized) {
+        throw new Error("Sessão não autorizada.");
+    }
+
+    const readOnlyRPC = new Set([RPC.admin,RPC.dashboard,RPC.config,RPC.automation,RPC.requests,RPC.participants,RPC.period,RPC.birthdays,RPC.draw,RPC.recordings,RPC.history,"okspit_admin_lista_v100","okspit_painel_publico_v62","okspit_v9_admin_ganhadores","okspit_admin_motor_v110","okspit_admin_semana_v110"]);
+    if (requireAuth && !state.canEdit && !readOnlyRPC.has(name)) throw new Error("Operação exclusiva do superadmin.");
+    const generation = state.generation;
+
+    const { data, error } = await db.rpc(name, params);
+
+    if (generation !== state.generation) {
+        throw new Error("Sessão alterada.");
+    }
+
+    if (error) throw error;
+
+    if (data?.ok === false) {
+        throw new Error(data.mensagem || "Operação recusada.");
+    }
+
+    return data;
+}
+
+function today() {
+
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: TZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+
+    const get = type => parts.find(p => p.type === type)?.value;
+
+    return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function addDays(date, days) {
+    const d = new Date(date + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+}
+
+function weekStart(date) {
+    const d = new Date(date + "T12:00:00Z");
+    return addDays(date, -((d.getUTCDay() + 6) % 7));
+}
+
+function monthEnd(date) {
+    const d = new Date(date + "T12:00:00Z");
+    d.setUTCMonth(d.getUTCMonth() + 1, 0);
+    return d.toISOString().slice(0, 10);
+}
+
+function formatDate(value) {
+
+    if (!value) return "—";
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return value.split("-").reverse().join("/");
+    }
+
+    const d = new Date(value);
+
+    return Number.isNaN(d.getTime())
+        ? String(value)
+        : d.toLocaleDateString("pt-BR", { timeZone: TZ });
+}
+
+function ticket(value) {
+
+    const n = Number(value);
+
+    return Number.isInteger(n) && n >= 1 && n <= 39996
+        ? String(n).padStart(4, "0")
+        : "—";
+}
+
+function statusBadge(id, value, onText, offText) {
+
+    const el = $(id);
+
+    el.className = "status";
+
+    if (typeof value !== "boolean") {
+        el.textContent = "Indisponível";
+        return;
+    }
+
+    el.classList.add(value ? "on" : "off");
+    el.textContent = value ? onText : offText;
+}
+
+function action(label, handler, className = "") {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = className;
+    button.textContent = label;
+    if (!state.canEdit && label !== "Baixar vídeo") { button.hidden = true; button.disabled = true; return button; }
+
+    button.onclick = safe(async () => {
+
+        if (!state.authorized || button.disabled) return;
+
+        button.disabled = true;
+
+        try {
+            await handler();
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    return button;
+}
+
+function row(id, values) {
+
+    const tr = document.createElement("tr");
+
+    values.forEach(value => {
+
+        const td = document.createElement("td");
+
+        if (value instanceof Node) {
+            td.appendChild(value);
+        } else {
+            td.textContent = value ?? "—";
+        }
+
+        tr.appendChild(td);
+    });
+
+    $(id).appendChild(tr);
+}
+
+function empty(id, columns, message) {
+
+    $(id).replaceChildren();
+
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+
+    td.colSpan = columns;
+    td.textContent = message;
+    td.style.textAlign = "center";
+
+    tr.appendChild(td);
+    $(id).appendChild(tr);
+}
+
+function download(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = filename;
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/* =========================================
+   AUTENTICACAO
+========================================= */
+
+function lock() {
+    state.canEdit = false;
+    document.body.classList.add("readonly-admin");
+
+    state.generation++;
+    state.authorized = false;
+    state.motor = null;
+    state.config = null;
+    state.automation = null;
+    state.approval = null;
+    state.birthdays = [];
+    state.lastDraw = null;
+    state.weekPool = 0;
+    weeklyData = null;
+    officialTickets = [];
+    officialSignature = "";
+    $("drawCustom").checked = false;
+    $("customPrizes").replaceChildren();
+    $("customPrizes").hidden = true;
+    text("drawPool", "Consulte os participantes.");
+    text("drawPoolCount", "");
+    $("closeFullscreen")?.click();
+    if ($("editDialog").open) $("editDialog").close();
+    state.listText = "";
+    state.drawBusy = false;
+    state.settingsBusy = false;
+    state.birthdayBusy = false;
+    state.requestsOffset = 0;
+    state.participantsOffset = 0;
+
+    periodVersion++;
+
+    stopScreenRecording();
+
+    if (birthdayRecorder?.state === "recording") {
+        birthdayRecorder.stop();
+    }
+
+    birthdayStream?.getTracks().forEach(t => t.stop());
+    cancelAnimationFrame(birthdayAnimation);
+
+    $("app").hidden = true;
+    $("loginScreen").hidden = false;
+    $("presentation").src = "about:blank";
+    $("birthdayArea").hidden = true;
+    $("birthdayPermission").checked = false;
+    $("toast").hidden = true;
+
+    [
+        "stats", "campaignBody", "campaignSummary", "dashboardWinners", "dashboardWinnerNote", "requestsBody", "participantsBody",
+        "participationsBody", "birthdayMonthBody",
+        "recordingsBody", "legacyBody", "historicalBody", "birthdayPerson",
+        "birthdaySummary", "approvalName", "drawMessage",
+        "birthdayMessage", "recordMessage"
+    ].forEach(id => $(id).replaceChildren());
+
+    [
+        "registrationButton", "automationButton",
+        "drawPermissionButton", "savePrizes", "drawButton",
+        "copyList", "shuffleList", "replayDraw", "saveBirthday",
+        "videoBirthday"
+    ].forEach(id => $(id).disabled = true);
+
+    $("prizesForm").reset();
+
+    $("birthdayCanvas").getContext("2d")
+        .clearRect(0, 0, 1080, 1920);
+
+    invalidatePeriod();
+    text("listPreview", "Consulte um período.");
+
+    if ($("approvalDialog").open) {
+        $("approvalDialog").close();
+    }
+}
+
+async function authorize(session) {
+
+    const version = ++authVersion;
+
+    lock();
+
+    if (!session?.user) return;
+
+    const allowed = await rpc(RPC.admin, {}, false);
+
+    if (version !== authVersion) return;
+
+    if (allowed?.autorizado !== true) {
+        throw new Error("Acesso administrativo negado.");
+    }
+
+    state.canEdit = allowed.pode_editar === true && allowed.cargo === "superadmin";
+    document.body.classList.toggle("readonly-admin", !state.canEdit);
+    document.querySelector('.sidebar-info strong').textContent = allowed.nome || session.user.email;
+    document.querySelector('.sidebar-info small').textContent = state.canEdit ? 'Superadmin' : 'Consulta e sorteios';
+    document.querySelector('.hero h1').textContent = 'Olá, ' + (allowed.nome || 'administrador') + '!';
+    document.querySelector('.avatar').textContent = (allowed.nome || 'OK').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    state.authorized = true;
+
+    $("loginScreen").hidden = true;
+    $("app").hidden = false;
+
+    $("periodStart").value = weekStart(today());
+    $("periodEnd").value = today();
+
+    $("drawWeek").value = addDays(weekStart(today()), -7);
+    $("drawMonth").value = today().slice(0, 7);
+
+    $("presentation").src = "automacao/apresentacao.html";
+
+    text("headerDate", formatDate(today()));
+
+    await openPage("dashboard");
+}
+
+$("loginForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    $("loginButton").disabled = true;
+    text("loginMessage", "Verificando acesso...");
+
+    try {
+
+        const { data, error } = await db.auth.signInWithPassword({
+            email: $("email").value.trim(),
+            password: $("password").value
+        });
+
+        if (error) throw error;
+
+        await authorize(data.session);
+
+        text("loginMessage", "");
+
+    } catch (error) {
+
+        lock();
+        text("loginMessage", errorText(error));
+
+    } finally {
+
+        $("password").value = "";
+        $("loginButton").disabled = false;
+    }
+});
+
+$("logout").onclick = async () => {
+
+    authVersion++;
+    lock();
+
+    const { error } = await db.auth.signOut({ scope: "local" });
+
+    text(
+        "loginMessage",
+        error ? "Painel bloqueado. Saída não confirmada." : "Sessão encerrada."
+    );
+};
+
+/* =========================================
+   NAVEGACAO
+========================================= */
+
+const pageNames = {
+    dashboard: "Visão geral",
+    cadastros: "Cadastros",
+    sorteios: "Sorteador oficial",
+    aniversarios: "Aniversariantes",
+    gravacoes: "Gravações e histórico",
+    configuracoes: "Configurações"
+};
+
+function closeMenu() {
+    $("sidebar").classList.remove("open");
+    $("overlay").classList.remove("open");
+}
+
+$("menuToggle").onclick = () => {
+    $("sidebar").classList.toggle("open");
+    $("overlay").classList.toggle("open");
+};
+
+$("overlay").onclick = closeMenu;
+
+async function openPage(page) {
+
+    if (!state.authorized || !pageNames[page] || (page === "configuracoes" && !state.canEdit)) return;
+
+    state.page = page;
+
+    text("pageTitle", pageNames[page]);
+
+    document.querySelectorAll("[data-section]").forEach(el => {
+        el.hidden = el.dataset.section !== page;
+    });
+
+    document.querySelectorAll("[data-page]").forEach(el => {
+        el.classList.toggle("active", el.dataset.page === page);
+    });
+
+    closeMenu();
+
+    const loaders = {
+        dashboard: [loadDashboard, loadSettings, loadBirthdays],
+        cadastros: [loadRequests, loadParticipants],
+        sorteios: [loadSettings, loadParticipations],
+        aniversarios: [loadBirthdays],
+        gravacoes: [loadRecordings, loadHistory],
+        configuracoes: [loadSettings]
+    };
+
+    const generation = state.generation;
+
+    const results = await Promise.allSettled(
+        loaders[page].map(fn => fn())
+    );
+
+    if (generation !== state.generation) return;
+
+    const errors = results
+        .filter(r => r.status === "rejected")
+        .map(r => errorText(r.reason));
+
+    if (errors.length) {
+        notify(errors.join("\n"));
+    }
+
+    icons();
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.onclick = safe(() => openPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.onclick = safe(() => openPage(button.dataset.go));
+});
+
+$("refresh").onclick = safe(() => openPage(state.page));
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+async function loadCampaign() {
+    const generation = state.generation;
+
+    text("campaignSummary", "");
+    try {
+        const data = await rpc("okspit_admin_lista_v100");
+        if (!state.authorized || generation !== state.generation) return;
+        const items = array(data.participantes);
+        $("campaignBody").replaceChildren();
+        for (const item of items) {
+            const badge = document.createElement("span");
+            badge.className = "status " + (item.situacao === "HABILITADO" ? "on" : "off");
+            badge.textContent = (item.situacao === "PENDENTE" && item.numero_da_sorte != null ? "RESERVADO — PENDENTE" : item.situacao);
+            if (item.situacao === "RESTRITO") badge.style.color = "#ef4444";
+            row("campaignBody", [item.nome, item.numero_da_sorte == null ? "—" : ticket(item.numero_da_sorte), badge]);
+        }
+        if (!items.length) empty("campaignBody",3,"Nenhum cadastro encontrado.");
+        text("campaignSummary", data.campanha + " • " + items.length + " cadastrados • " + items.filter(x=>x.numero_da_sorte != null).length + " números atribuídos • " + items.filter(x=>x.situacao === "RESTRITO").length + " restritos • " + items.filter(x=>x.situacao === "HABILITADO").length + " habilitados cadastralmente (inclui pendentes não restringidos; números faltantes serão atribuídos na execução)");
+    } catch (error) {
+        if (state.authorized && generation === state.generation) empty("campaignBody",3,errorText(error));
+    }
+}
+$("refreshCampaign").onclick = safe(loadCampaign);
+
+async function loadDashboard() {
+    await loadCampaign();
+    if (!state.authorized) return;
+
+    const generation = state.generation;
+    const month = today().slice(0,7);
+
+    text("dashboardWinnerNote", "");
+    const [base, publicResult, historicalResult] = await Promise.allSettled([
+        rpc(RPC.dashboard), rpc("okspit_painel_publico_v62"), rpc("okspit_v9_admin_ganhadores")
+    ]);
+    if (!state.authorized || generation !== state.generation) return;
+    const data = base.status === "fulfilled" ? base.value : {};
+    const panel = publicResult.status === "fulfilled" ? publicResult.value : null;
+    const valid = String(panel?.campanha || "").slice(0,7) === month && Array.isArray(panel.ganhadores);
+    const published = valid ? panel.ganhadores : [];
+    const historical = historicalResult.status === "fulfilled" && Array.isArray(historicalResult.value) ? historicalResult.value.filter(x => String(x.campanha).slice(0,7) === month) : null;
+    $("dashboardWinners").replaceChildren();
+    for (const item of published) row("dashboardWinners", [item.nome_publico || "—", item.numero_da_sorte == null ? "—" : ticket(item.numero_da_sorte), item.premio || "—", item.origem === "historico" || item.modalidade === "historico" || item.publicado_em ? "Publicado" : "Resultado disponível"]);
+    for (const item of historical || []) {
+        if (item.publicado && published.some(x => (x.origem === "historico" || x.modalidade === "historico") && x.nome_publico === String(item.nome_publicacao || "").trim().split(/\s+/).slice(0,2).join(" "))) continue;
+        row("dashboardWinners", [item.nome_publicacao || "—", "—", item.premio || "—", item.publicado ? "Publicado no histórico" : "Privado"]);
+    }
+    if (!$("dashboardWinners").children.length) empty("dashboardWinners",4,valid && historical !== null ? "Nenhum resultado neste mês." : "Consulta incompleta.");
+    text("dashboardWinnerNote", "Resultados disponíveis independentemente da gravação. Registros históricos privados aparecem somente nesta área administrativa." + (!valid || historical === null ? " Uma das consultas está indisponível." : ""));
+    const items = [
+        ["users", "Participantes", data.participantes],
+        ["user-plus", "Solicitações", data.solicitacoes],
+        ["ticket", "Números do mês", data.participacoes_mes],
+        ["trophy", "Ganhadores do mês", valid ? published.length : null],
+        ["archive", "Sorteios anteriores", data.sorteios]
+    ];
+
+    $("stats").replaceChildren();
+
+    items.forEach(([icon, label, value]) => {
+
+        const card = document.createElement("div");
+        card.className = "stat";
+
+        const iconBox = document.createElement("div");
+        iconBox.className = "icon-box";
+
+        const i = document.createElement("i");
+        i.setAttribute("data-lucide", icon);
+
+        iconBox.appendChild(i);
+
+        const number = document.createElement("strong");
+        number.textContent = value ?? "—";
+
+        const name = document.createElement("small");
+        name.textContent = label;
+
+        card.append(iconBox, number, name);
+
+        $("stats").appendChild(card);
+    });
+
+    icons();
+}
+
+/* CONTADOR REGRESSIVO */
+
+function nextDraw() {
+
+    const date = today();
+    const now = Date.now();
+
+    let monday = weekStart(date);
+
+    // Brasília atualmente utiliza UTC-3.
+    let weekly = new Date(monday + "T19:00:00-03:00");
+
+    if (weekly.getTime() <= now) {
+        monday = addDays(monday, 7);
+        weekly = new Date(monday + "T19:00:00-03:00");
+    }
+
+    const lastMonday = weekStart(monthEnd(monday));
+    return { date: weekly, label: monday === lastMonday
+        ? "Evento semanal especial • 4 premiações previstas"
+        : "Sorteio semanal • 2 ganhadores" };
+}
+
+function updateCountdown() {
+
+    if (!state.authorized) return;
+
+    const currentDay = today();
+
+    if (
+        lastCountdownDay !== currentDay ||
+        !lastCountdownTarget ||
+        lastCountdownTarget.date.getTime() <= Date.now()
+    ) {
+        lastCountdownDay = currentDay;
+        lastCountdownTarget = nextDraw();
+    }
+
+    const next = lastCountdownTarget;
+
+    text("nextDrawType", next.label);
+
+    text(
+        "nextDrawDate",
+        next.date.toLocaleString("pt-BR", {
+            timeZone: TZ,
+            dateStyle: "short",
+            timeStyle: "short"
+        })
+    );
+
+    const seconds = Math.max(
+        0,
+        Math.floor((next.date.getTime() - Date.now()) / 1000)
+    );
+
+    const pad = n => String(n).padStart(2, "0");
+
+    text("days", pad(Math.floor(seconds / 86400)));
+    text("hours", pad(Math.floor(seconds / 3600) % 24));
+    text("minutes", pad(Math.floor(seconds / 60) % 60));
+    text("seconds", pad(seconds % 60));
+}
+
+setInterval(updateCountdown, 1000);
+
+/* =========================================
+   CONFIGURACOES
+========================================= */
+
+function renderSettings() {
+
+    const config = state.config;
+    const automation = state.automation;
+
+    const registration = config?.cadastro_aberto;
+    const enabled = automation?.ativo;
+    const draws = config?.sorteios_habilitados;
+
+    statusBadge("registrationStatus", registration, "Abertos", "Fechados");
+    statusBadge("dashboardRegistration", registration, "Abertos", "Fechados");
+
+    statusBadge("automationStatus", enabled, "Ativa", "Desabilitada");
+    statusBadge("dashboardAutomation", enabled, "Ativa", "Desabilitada");
+    statusBadge("automaticStatus", enabled, "Ativa no banco", "Desabilitada no banco");
+
+    statusBadge("drawPermissionStatus", draws, "Habilitados", "Bloqueados");
+    statusBadge("dashboardDraws", draws, "Habilitados", "Bloqueados");
+
+    text("registrationButton", registration ? "Fechar cadastros" : "Aguardando liberação segura");
+    text("automationButton", enabled ? "Desativar automação" : "Automação aguarda validação externa");
+    text("drawPermissionButton", draws ? "Bloquear sorteios" : state.motor?.validado === true ? "Autorizar sorteios" : "Aguardando validação");
+
+    $("registrationButton").disabled =
+        typeof registration !== "boolean" || state.settingsBusy || registration !== true;
+
+    $("automationButton").disabled =
+        typeof enabled !== "boolean" || state.settingsBusy || enabled !== true;
+
+    $("drawPermissionButton").disabled =
+        typeof draws !== "boolean" || state.settingsBusy || (draws !== true && state.motor?.validado !== true);
+
+    $("savePrizes").disabled = !automation || state.settingsBusy;
+
+    updateDrawFields();
+}
+
+async function loadSettings() {
+
+    if (state.settingsBusy) return;
+
+    state.motor = null;
+    state.config = null;
+    state.automation = null;
+
+    renderSettings();
+
+    const results = await Promise.allSettled([
+        rpc(RPC.config),
+        rpc(RPC.automation),
+        rpc("okspit_admin_motor_v110")
+    ]);
+
+    if (!state.authorized) return;
+
+    if (results[0].status === "fulfilled") {
+        state.config = results[0].value;
+    }
+
+    if (results[1].status === "fulfilled") {
+
+        state.automation = results[1].value;
+
+        $("prize1").value = state.automation.premio_semanal_1 || "";
+        $("prize2").value = state.automation.premio_semanal_2 || "";
+        $("monthlyPrize").value = state.automation.premio_mensal || "";
+        $("birthdayPrize").value = state.automation.premio_aniversariante || "";
+    }
+
+    state.motor = results[2]?.status === "fulfilled" ? results[2].value : null;
+    renderSettings();
+
+    const errors = results
+        .filter(r => r.status === "rejected")
+        .map(r => errorText(r.reason));
+
+    if (errors.length) {
+        throw new Error(errors.join("\n"));
+    }
+}
+
+async function changeSetting(name, params) {
+
+    if (state.settingsBusy || !state.authorized) return;
+
+    const generation = state.generation;
+
+    state.settingsBusy = true;
+    renderSettings();
+
+    try {
+
+        await rpc(name, params);
+
+        notify("Configuração salva com sucesso.");
+
+    } finally {
+
+        if (generation === state.generation) {
+            state.settingsBusy = false;
+            await loadSettings();
+        }
+    }
+}
+
+$("registrationButton").onclick = safe(async () => {
+
+    if (typeof state.config?.cadastro_aberto !== "boolean") return;
+
+    const open = !state.config.cadastro_aberto;
+
+    if (!confirm(
+        open
+            ? "Confirma que a proteção contra spam e o regulamento estão prontos?"
+            : "Confirma o fechamento dos cadastros?"
+    )) return;
+
+    await changeSetting(RPC.registration, { p_aberto: open });
+});
+
+$("automationButton").onclick = safe(async () => {
+
+    if (typeof state.automation?.ativo !== "boolean") return;
+
+    const enabled = !state.automation.ativo;
+    if (enabled) throw new Error("Instale e valide o backend semanal antes de ativar.");
+
+    if (!confirm(
+        enabled
+            ? "Confirma que os prêmios, Cron e gravador automático foram testados?"
+            : "Suspender novas execuções automáticas?"
+    )) return;
+
+    await changeSetting(RPC.toggleAutomation, { p_ativo: enabled });
+});
+
+$("drawPermissionButton").onclick = safe(async () => {
+
+    if (typeof state.config?.sorteios_habilitados !== "boolean") return;
+
+    const enabled = !state.config.sorteios_habilitados;
+    if (enabled && state.motor?.validado !== true) throw new Error("Valide o motor semanal antes de habilitar.");
+
+    if (!confirm(
+        enabled
+            ? "Confirma que os sorteios estão autorizados e o sistema foi validado?"
+            : "Bloquear novas seleções de ganhadores?"
+    )) return;
+
+    await changeSetting(RPC.toggleDraws, { p_habilitado: enabled });
+});
+
+$("prizesForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    safe(async () => {
+
+        const prizes = {
+            p_semanal_1: $("prize1").value.trim(),
+            p_semanal_2: $("prize2").value.trim(),
+            p_mensal: $("monthlyPrize").value.trim(),
+            p_aniversariante: $("birthdayPrize").value.trim()
+        };
+
+        if (Object.values(prizes).some(value => !value)) {
+            throw new Error("Preencha todos os prêmios.");
+        }
+
+        if (!confirm("Salvar os prêmios oficiais?")) return;
+
+        await changeSetting(RPC.savePrizes, prizes);
+
+    })();
+});
+
+/* =========================================
+   CADASTROS
+========================================= */
+
+async function loadRequests() {
+
+    $("requestsPrev").disabled = true;
+    $("requestsNext").disabled = true;
+
+
+
+    const data = array(await rpc(RPC.requests, {
+        p_limite: PAGE_SIZE + 1,
+        p_offset: state.requestsOffset
+    }));
+
+    $("requestsBody").replaceChildren();
+
+    data.slice(0, PAGE_SIZE).forEach(item => {
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        actions.append(
+
+            action("Aprovar", () => {
+
+                state.approval = item;
+
+                $("approvalForm").reset();
+
+                text("approvalName", item.nome + (item.numero_da_sorte == null ? " • Número após verificação" : " • Número reservado: " + ticket(item.numero_da_sorte)));
+                text("approvalMessage", "");
+
+                $("approvalDialog").showModal();
+
+            }, "primary"),
+
+            action("Reprovar", async () => {
+
+                if (!confirm("Reprovar esta solicitação?")) return;
+
+                await rpc(RPC.reject, {
+                    p_solicitacao_id: item.id
+                });
+
+                await Promise.all([loadRequests(), loadParticipants(), loadCampaign()]);
+
+            }, "danger")
+        );
+
+        row("requestsBody", [
+            item.nome,
+            item.whatsapp,
+            formatDate(item.nascimento),
+            item.numero_da_sorte == null ? "Após verificação" : ticket(item.numero_da_sorte),
+            actions
+        ]);
+    });
+
+    if (!data.length) {
+        empty("requestsBody", 5, "Nenhuma solicitação pendente.");
+    }
+
+    text("requestsPage", "Página " + (state.requestsOffset / PAGE_SIZE + 1));
+
+    $("requestsPrev").disabled = state.requestsOffset === 0;
+    $("requestsNext").disabled = data.length <= PAGE_SIZE;
+}
+
+$("refreshRequests").onclick = safe(loadRequests);
+
+$("cancelApproval").onclick = () => {
+    if (!$("approveButton").disabled) {
+        $("approvalDialog").close();
+    }
+};
+
+$("approvalDialog").addEventListener("cancel", event => {
+    if ($("approveButton").disabled) {
+        event.preventDefault();
+    }
+});
+
+$("approvalForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!state.approval || $("approveButton").disabled) return;
+
+    $("approveButton").disabled = true;
+
+    try {
+
+        const result = await rpc(RPC.approve, {
+            p_solicitacao_id: state.approval.id,
+            p_identidade_verificada: $("identityCheck").checked,
+            p_contato_verificado: $("contactCheck").checked,
+            p_renovacao_autorizada: $("renewalCheck").checked
+        });
+
+        $("approvalDialog").close();
+        state.approval = null;
+
+        notify("Cadastro aprovado. Número: " + ticket(result.numero_da_sorte));
+
+        await Promise.all([
+            loadRequests(),
+            loadParticipants(),
+            loadCampaign()
+        ]);
+
+    } catch (error) {
+
+        text("approvalMessage", errorText(error));
+
+    } finally {
+
+        $("approveButton").disabled = false;
+    }
+});
+
+let participantsRequest=0;
+async function loadParticipants() {
+
+    $("participantsPrev").disabled = true;
+    $("participantsNext").disabled = true;
+
+    const generation = state.generation;
+    const request = ++participantsRequest;
+
+    const data = array(await rpc(RPC.participants, {
+        p_busca: $("search").value.trim(),
+        p_limite: PAGE_SIZE + 1,
+        p_offset: state.participantsOffset
+    }));
+
+    const d = await rpc("okspit_admin_semana_v110");
+    if (!state.authorized || generation !== state.generation || request !== participantsRequest) return;
+    weeklyData=d; renderWeek();
+    const decisions=new Map(array(d.participantes).map(x=>[x.id,x]));
+    $("participantsBody").replaceChildren();
+
+    data.slice(0, PAGE_SIZE).forEach(item => {
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.append(action("Editar dados", () => {
+            editingPerson=item; $("editName").value=item.nome||""; $("editPhone").value=item.whatsapp||""; $("editBirth").value=item.nascimento||""; $("editDialog").showModal();
+        }));
+        const decision=decisions.get(item.id);
+        for(const yes of [true,false]) {
+            const btn=action(yes?'Adicionar à Lista Oficial':'Remover da Lista Oficial',async()=>{
+                if(!yes && !confirm('Remover este participante da Lista Oficial permanente?')) return;
+                for(const el of actions.querySelectorAll('button')) el.disabled=true;
+                try {
+                    await rpc('okspit_admin_decidir_v110',{p_id:item.id,p_aprovado:yes,p_semana:d.semana});
+                    await loadParticipants();
+                    notify(yes?'Aprovação permanente confirmada.':'Removido da Lista Oficial.');
+                } finally { for(const el of actions.querySelectorAll('button')) el.disabled=false; }
+            },yes?'approve-action':'decline-action');
+            btn.setAttribute('aria-pressed',String(decision?.aprovado===yes));
+            actions.append(btn);
+        }
+        actions.append(action('WhatsApp',()=>whatsappAction(item,decision?.aprovado===true)));
+        const missingBirth = !item.nascimento;
+        if (missingBirth) {
+            actions.append(action('Solicitar nascimento', () => requestBirthDate(item), 'birth-request'));
+        }
+        const birthCell = document.createElement('span');
+        birthCell.textContent = missingBirth ? 'Cadastro incompleto — sem nascimento' : formatDate(item.nascimento);
+        if (missingBirth) birthCell.className = 'birth-missing';
+        row("participantsBody", [
+            item.nome,
+            item.whatsapp,
+            birthCell,
+            ticket(item.numero_da_sorte),
+            decision?.aprovado===true ? (decision.impedido ? "Lista Oficial — impedido no sorteio atual" : "Lista Oficial — apto") : decision?.aprovado===false ? "Removido" : "Aguardando decisão",
+            actions
+        ]);
+    });
+
+    if (!data.length) {
+        empty("participantsBody", 6, "Nenhum participante encontrado.");
+    }
+
+    text("participantsPage", "Página " + (state.participantsOffset / PAGE_SIZE + 1));
+
+    $("participantsPrev").disabled = state.participantsOffset === 0;
+    $("participantsNext").disabled = data.length <= PAGE_SIZE;
+}
+
+$("searchForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    state.participantsOffset = 0;
+
+    safe(loadParticipants)();
+});
+
+$("requestsPrev").onclick = safe(async () => {
+    state.requestsOffset = Math.max(0, state.requestsOffset - PAGE_SIZE);
+    await loadRequests();
+});
+
+$("requestsNext").onclick = safe(async () => {
+    state.requestsOffset += PAGE_SIZE;
+    await loadRequests();
+});
+
+$("participantsPrev").onclick = safe(async () => {
+    state.participantsOffset = Math.max(0, state.participantsOffset - PAGE_SIZE);
+    await loadParticipants();
+});
+
+$("participantsNext").onclick = safe(async () => {
+    state.participantsOffset += PAGE_SIZE;
+    await loadParticipants();
+});
+
+/* =========================================
+   PARTICIPACOES
+========================================= */
+
+let weeklyData=null;
+let officialTickets=[];
+let officialSignature="";
+function invalidatePeriod(){ weeklyData=null; officialTickets=[]; officialSignature=""; state.listText=""; $("copyList").disabled=true; $("shuffleList").disabled=true; }
+function requestBirthDate(item){
+ const phone=String(item.whatsapp||'').replace(/\D/g,'');
+ if(!/^55[1-9]\d9\d{8}$/.test(phone)){notify('WhatsApp inválido. Corrija o telefone no cadastro.');return;}
+ const name=String(item.nome||'').trim().split(/\s+/)[0];
+ const msg=`Olá, ${name}! Tudo bem? Aqui é a Sarah, do marketing do OK.SPIT. Estamos atualizando os cadastros do Clube da Sorte. Pode me informar sua data de nascimento completa (dia/mês/ano), por favor? Assim conseguimos atualizar seu cadastro e lembrar do seu aniversário. Obrigada! 🧡`;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+}
+function whatsappAction(item,approved){
+ const phone=String(item.whatsapp||"").replace(/\D/g,"");
+ if(!/^55\d{11}$/.test(phone)) return;
+ const msg=approved ? `Olá, ${item.nome}! Sua participação no OK.SPIT está confirmada. Salve meu contato (Sarah — 62 99210-4211) para acompanhar os sorteios!` : `Olá, ${item.nome}! O OK.SPIT está com um novo sistema de sorteios. Confira e atualize seu cadastro: https://s7systems-okspit.vercel.app/`;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+}
+function renderWeek(){
+ if(!weeklyData||!state.authorized)return;
+ text('weekLabel',`Lista permanente • ${array(weeklyData.participantes).filter(x=>x.aprovado===true).length} aprovados • ${array(weeklyData.participantes).filter(x=>x.aprovado===false).length} removidos`);
+ renderOfficialList();
+ renderDrawPool();
+}
+function shuffleTickets(list){
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]];}
+}
+function renderOfficialList(force=false){
+ if(!weeklyData||!state.authorized)return;
+ const pool=array(weeklyData.participantes).filter(x=>x.aprovado===true&&Array.isArray(x.numeros)&&x.numeros.length===4);
+ const entries=pool.flatMap(x=>x.numeros.map(n=>({id:x.id,nome:x.nome,numero:ticket(n)})));
+ const signature=JSON.stringify([weeklyData.semana,entries.map(x=>JSON.stringify(x)).sort()]);
+ if(force||signature!==officialSignature){officialTickets=entries;shuffleTickets(officialTickets);officialSignature=signature;}
+ const firstNames=new Map();
+ for(const x of pool){const first=x.nome.trim().split(/\s+/)[0].toLocaleLowerCase('pt-BR');firstNames.set(first,(firstNames.get(first)||0)+1);}
+ function publicName(name){const parts=name.trim().split(/\s+/);return firstNames.get(parts[0].toLocaleLowerCase('pt-BR'))>1&&parts.length>1?parts[0]+' '+parts.at(-1):parts[0];}
+ $('participationsBody').replaceChildren();
+ for(const x of officialTickets)row('participationsBody',[x.nome,x.numero]);
+ text('participationCount',`${array(weeklyData.participantes).filter(x=>x.aprovado===true).length} na lista permanente • ${pool.length} elegíveis com números • ${officialTickets.length} números`);
+ state.listText=['🔥 *OK.SPIT — LISTA OFICIAL* 🔥',`Campanha: ${weeklyData.campanha.slice(0,7)}`,`🎟️ *${officialTickets.length} números elegíveis para a campanha atual!*`,`👥 ${pool.length} participantes • 4 números por pessoa`,'',...officialTickets.map(x=>`${publicName(x.nome)} — ${x.numero}`),'','🍀 Boa sorte a todos!'].join('\n');
+ text('listPreview',state.listText); $('copyList').disabled=!entries.length; $('shuffleList').disabled=!entries.length;
+}
+
+async function loadParticipations(){ const g=state.generation; const d=await rpc('okspit_admin_semana_v110'); if(state.authorized&&g===state.generation){weeklyData=d;renderWeek();} }
+$('refreshWeek').onclick=safe(loadParticipants);
+$('shuffleList').onclick=()=>renderOfficialList(true);
+$('copyList').onclick=safe(async()=>{if(state.authorized&&state.listText&&!$('copyList').disabled){await navigator.clipboard.writeText(state.listText);notify('Lista copiada!');}});
+/* =========================================
+   SORTEADOR
+========================================= */
+
+document.querySelectorAll("[data-mode]").forEach(button => {
+
+    button.onclick = () => {
+
+        const mode = button.dataset.mode;
+
+        $("manualArea").hidden = mode !== "manual";
+        $("automaticArea").hidden = mode !== "automatico";
+        $("demoArea").hidden = mode !== "demo";
+
+        document.querySelectorAll("[data-mode]").forEach(el => {
+            el.classList.toggle("active", el.dataset.mode === mode);
+        });
+    };
+});
+
+function defaultPrizes() {
+
+    const config = state.automation;
+
+    if (!config) return [];
+
+    switch ($("drawType").value) {
+
+        case "unico": return [config.premio_semanal_1];
+        case "geral": return [config.premio_mensal];
+        case "semanal":
+            return [
+                config.premio_semanal_1,
+                config.premio_semanal_2
+            ];
+
+        case "especial":
+            return [config.premio_semanal_1, config.premio_semanal_2, config.premio_mensal, config.premio_aniversariante];
+
+        default:
+            return [config.premio_aniversariante];
+    }
+}
+
+function configuredPrizes() {
+    return $("drawCustom").checked ? [...$("customPrizes").querySelectorAll("input")].map(el=>el.value.trim()) : defaultPrizes();
+}
+function rebuildCustomPrizes() {
+    const container = $("customPrizes");
+    container.replaceChildren();
+    container.hidden = !$("drawCustom").checked;
+    const defaults = defaultPrizes();
+    const count = $("drawType").value === "especial" ? 4 : $("drawType").value === "semanal" ? 2 : 1;
+    for(let i=0;i<count;i++) {
+        const label=document.createElement("label"), input=document.createElement("input");
+        input.id="customPrize"+i; label.htmlFor=input.id; label.textContent=`${i+1}º prêmio`;
+        input.maxLength=300; input.value=defaults[i]||""; input.oninput=updateDrawFields;
+        const field=document.createElement("div"); field.className="field"; field.append(label,input); container.append(field);
+    }
+    updateDrawFields();
+}
+$("drawCustom").onchange=rebuildCustomPrizes;
+function renderDrawPool(){
+ const pool=array(weeklyData.participantes).filter(x=>x.aprovado===true&&Array.isArray(x.numeros)&&x.numeros.length===4);
+ state.weekPool=pool.length;
+ text('drawPoolCount',`${pool.length} participantes aptos`);
+ text('drawPool',pool.map(x=>x.nome).join('\n')||'Nenhum participante elegível no sorteio atual.');
+ updateDrawFields();
+}
+async function loadDrawPool(){ await loadParticipations(); }
+$("refreshDrawPool").onclick = safe(loadDrawPool);
+function updateDrawFields() {
+
+    const weekly = true;
+    const single = $("drawType").value === "unico";
+    const singleSupported = state.motor?.modalidades?.includes?.($("drawType").value) === true;
+    $("drawCustom").disabled = !state.canEdit || state.motor?.premios_personalizados !== true;
+    if ($("drawCustom").disabled) { $("drawCustom").checked=false; $("customPrizes").hidden=true; }
+
+    $("weekField").hidden = true;
+    $("monthField").hidden = weekly;
+
+    $("drawWeek").required = false;
+    $("drawMonth").required = !weekly;
+
+    const prizes = configuredPrizes();
+
+    const valid = prizes.length > 0 &&
+        prizes.every(p => typeof p === "string" && p.trim());
+
+    let message = valid
+        ? prizes.map((p, i) => `${i + 1}º prêmio: ${p}`).join("\n")
+        : "Configure os prêmios oficiais.";
+
+    const motor = state.motor?.validado === true;
+    const authorized = state.config?.sorteios_habilitados === true;
+    const realPrizes = valid && prizes.every(p => !/^informar\b/i.test(p.trim()));
+    if (!motor) message += "\nMotor manual não instalado ou ainda não validado.";
+    if (!authorized) message += "\nSorteios não autorizados no banco.";
+    message += "\nModo manual: qualquer dia e horário, sem intervalo mínimo.";
+    if (!realPrizes) message += "\nInforme os prêmios reais.";
+    if (state.automation?.ativo === true) message += "\nDesligue a automação para usar o motor manual 11.1.";
+    if (state.automation?.ativo !== true) message += "\nAutomação desligada. Modo manual independente, após validação do motor.";
+    if (!singleSupported && $("drawType").value !== "semanal" && $("drawType").value !== "especial") message += "\nModalidade indisponível no motor atual.";
+    text("drawPrizes", message);
+    $("drawButton").disabled = !state.authorized || (!singleSupported && $("drawType").value !== "semanal" && $("drawType").value !== "especial") || state.drawBusy || state.settingsBusy || !motor || !authorized || !realPrizes || state.automation?.ativo !== false || (state.weekPool||0)<prizes.length;
+}
+
+$("drawType").onchange = rebuildCustomPrizes;
+$("drawWeek").onchange = updateDrawFields;
+
+async function waitPresentation() {
+
+    const start = performance.now();
+
+    while (performance.now() - start < 15000) {
+
+        if (!state.authorized) {
+            throw new Error("Sessão encerrada.");
+        }
+
+        const frame = $("presentation").contentWindow;
+        try { if (frame?.__OKSPIT_READY__ && frame.OKSPIT?.start) return frame; } catch (_) { /* iframe indisponível */ }
+
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+
+    throw new Error("Arquivo automacao/apresentacao.html indisponível.");
+}
+
+async function playDraw(data, demo = false) {
+
+    const frame = await waitPresentation();
+
+    if (!state.authorized) return;
+
+    const payload = {
+        modalidade: data.modalidade,
+        periodo_inicio: data.periodo_inicio,
+        periodo_fim: data.periodo_fim,
+        total_elegiveis: data.total_elegiveis,
+        resultados: array(data.resultados).map(item => ({
+            posicao: item.posicao,
+            nome_publico: item.nome_publico,
+            numero_da_sorte: item.numero_da_sorte,
+            premio: item.premio
+        }))
+    };
+
+    await frame.OKSPIT.start(payload, {
+        demo,
+        audio: false
+    });
+}
+
+$("drawForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!state.authorized || state.drawBusy || $("drawButton").disabled) return;
+
+    const type = $("drawType").value;
+    const start = weekStart(today());
+    const campaign = today().slice(0, 7) + "-01";
+
+    const prizes = configuredPrizes();
+
+    if (!confirm("Confirma a execução oficial do sorteio?")) return;
+
+    const generation = state.generation;
+
+    state.drawBusy = true;
+
+    updateDrawFields();
+
+    try {
+
+        await loadDrawPool();
+        if (!state.authorized || generation !== state.generation) return;
+        if (state.weekPool < prizes.length) throw new Error("Participantes insuficientes.");
+
+        text("drawMessage", "Consultando resultado oficial...");
+
+        const data = await rpc(RPC.draw, {
+            p_modalidade: type,
+            p_inicio_semana: start,
+            p_campanha: campaign,
+            p_premios: prizes,
+            p_chave_execucao: crypto.randomUUID()
+        });
+
+        if (array(data.resultados).length !== prizes.length) {
+            throw new Error("Resposta oficial incompleta. Consulte o histórico antes de tentar novamente.");
+        }
+
+        if (!state.authorized || generation !== state.generation) return;
+        state.lastDraw = data;
+        text("drawMessage", "Resultado registrado. Atualizando ganhadores do mês...");
+        const updates = await Promise.allSettled([loadDrawPool(), loadDashboard(), loadRecordings(), loadHistory()]);
+        if (!state.authorized || generation !== state.generation) return;
+        const refreshFailed = updates.some(x => x.status === "rejected");
+
+        $("replayDraw").disabled = false;
+
+        try { await playDraw(data); } catch (error) { text("drawMessage", "Resultado registrado. Falha na apresentação: " + errorText(error)); return; }
+
+        text(
+            "drawMessage",
+            data.ja_sorteado
+                ? "Reproduzindo resultado já registrado."
+                : "Resultado registrado. Ganhadores disponíveis sem aguardar o vídeo." + (refreshFailed ? " Algumas consultas precisam ser atualizadas novamente." : "")
+        );
+
+    } catch (error) {
+
+        if (generation === state.generation) {
+            text("drawMessage", errorText(error));
+        }
+
+    } finally {
+
+        if (generation === state.generation) {
+            state.drawBusy = false;
+            updateDrawFields();
+        }
+    }
+});
+
+$("demoButton").onclick = safe(async () => {
+
+    if (!state.authorized || state.drawBusy) return;
+
+    const start = addDays(weekStart(today()), -7);
+
+    await playDraw({
+        modalidade: "semanal",
+        periodo_inicio: start,
+        periodo_fim: addDays(start, 6),
+        total_elegiveis: 50,
+        resultados: [
+            {
+                posicao: 1,
+                nome_publico: "Participante Teste A.",
+                numero_da_sorte: 1234,
+                premio: "Prêmio demonstrativo"
+            },
+            {
+                posicao: 2,
+                nome_publico: "Participante Teste B.",
+                numero_da_sorte: 5678,
+                premio: "Prêmio demonstrativo"
+            }
+        ]
+    }, true);
+
+    text("drawMessage", "Demonstração. Nenhum sorteio real foi realizado.");
+});
+
+$("replayDraw").onclick = safe(async () => {
+    if (state.lastDraw && !state.drawBusy) {
+        await playDraw(state.lastDraw);
+    }
+});
+
+$("fullscreen").addEventListener("click", async () => {
+    const frame = $("presentation");
+
+    if (!frame) return;
+
+    try {
+        if (typeof frame.requestFullscreen === "function") {
+            await frame.requestFullscreen();
+            return;
+        }
+
+        if (typeof frame.webkitRequestFullscreen === "function") {
+            await frame.webkitRequestFullscreen();
+            return;
+        }
+    } catch (error) {
+        console.warn("Tela cheia nativa indisponível:", error);
+    }
+
+    frame.classList.add("fullscreen-fallback");
+    document.body.classList.add("presentation-open");
+
+    if (document.getElementById("closeFullscreen")) return;
+
+    const close = document.createElement("button");
+
+    close.id = "closeFullscreen";
+    close.type = "button";
+    close.className = "fullscreen-close";
+    close.textContent = "✕ Fechar";
+
+    function exitFullscreen() {
+        frame.classList.remove("fullscreen-fallback");
+        document.body.classList.remove("presentation-open");
+        close.remove();
+
+        document.removeEventListener("keydown", handleEscape);
+    }
+
+    function handleEscape(event) {
+        if (event.key === "Escape") {
+            exitFullscreen();
+        }
+    }
+
+    close.addEventListener("click", exitFullscreen);
+    document.addEventListener("keydown", handleEscape);
+
+    document.body.appendChild(close);
+});
+
+/* =========================================
+   GRAVACAO DE TELA
+========================================= */
+
+function videoOptions() {
+
+    if (typeof MediaRecorder === "undefined") {
+        throw new Error("Navegador sem suporte à gravação.");
+    }
+
+    const types = [
+        "video/mp4",
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm"
+    ];
+
+    const mimeType = types.find(type =>
+        MediaRecorder.isTypeSupported(type)
+    );
+
+    return mimeType
+        ? { mimeType, videoBitsPerSecond: 4000000 }
+        : { videoBitsPerSecond: 4000000 };
+}
+
+function extension(type) {
+    return type.includes("mp4") ? "mp4" : "webm";
+}
+
+$("recordScreen").onclick = async () => {
+
+    if (!state.authorized || screenPending || screenRecorder) return;
+
+    if (!navigator.mediaDevices?.getDisplayMedia) {
+        notify("Utilize HTTPS ou localhost em um navegador compatível.");
+        return;
+    }
+
+    const generation = state.generation;
+
+    let stream;
+
+    screenPending = true;
+
+    $("recordScreen").disabled = true;
+
+    try {
+
+        stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: 30 },
+            audio: false
+        });
+
+        if (generation !== state.generation) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+        }
+
+        screenStream = stream;
+
+        const recorder = new MediaRecorder(stream, videoOptions());
+
+        screenRecorder = recorder;
+
+        const chunks = [];
+
+        recorder.ondataavailable = event => {
+            if (event.data.size) chunks.push(event.data);
+        };
+
+        recorder.onstop = () => {
+
+            stream.getTracks().forEach(t => t.stop());
+
+            screenRecorder = null;
+            screenStream = null;
+
+            $("recordScreen").disabled = false;
+            $("stopRecording").disabled = true;
+
+            if (generation !== state.generation) return;
+
+            const type = recorder.mimeType || chunks[0]?.type || "video/webm";
+
+            const blob = new Blob(chunks, { type });
+
+            if (!blob.size) {
+                text("recordMessage", "Gravação vazia.");
+                return;
+            }
+
+            download(
+                blob,
+                `okspit-sorteio-${today()}.${extension(type)}`
+            );
+
+            text("recordMessage", "Gravação salva no dispositivo.");
+        };
+
+        recorder.onerror = stopScreenRecording;
+
+        stream.getVideoTracks()[0]
+            .addEventListener("ended", stopScreenRecording);
+
+        recorder.start(500);
+
+        $("stopRecording").disabled = false;
+
+        text(
+            "recordMessage",
+            "🔴 Gravando. Evite exibir dados pessoais durante a captura."
+        );
+
+    } catch (error) {
+
+        stream?.getTracks().forEach(t => t.stop());
+
+        screenRecorder = null;
+        screenStream = null;
+
+        text("recordMessage", errorText(error));
+
+    } finally {
+
+        screenPending = false;
+
+        if (!screenRecorder) {
+            $("recordScreen").disabled = false;
+        }
+    }
+};
+
+function stopScreenRecording() {
+
+    if (screenRecorder?.state === "recording") {
+        screenRecorder.stop();
+    }
+
+    screenStream?.getTracks().forEach(t => t.stop());
+}
+
+$("stopRecording").onclick = stopScreenRecording;
+
+/* =========================================
+   ANIVERSARIANTES
+========================================= */
+
+async function loadBirthdays() {
+
+    if (state.birthdayBusy) return;
+
+    $("birthdayArea").hidden = true;
+    $("birthdayPermission").checked = false;
+
+    const data = await rpc(RPC.birthdays, {
+        p_data: today()
+    });
+
+    const registry = await rpc("okspit_admin_semana_v110");
+    const names = new Map(array(registry.participantes).map(p => [p.id, p.nome]));
+    const fullName = p => ({...p, nome_publico: names.get(p.id) || p.nome_publico});
+    state.birthdays = array(data.dia).map(fullName);
+    const monthly = array(data.mes).map(fullName);
+
+    text(
+        "birthdayStatus",
+        state.birthdays.length
+            ? state.birthdays.length + " aniversariante(s) hoje."
+            : "Nenhum aniversariante hoje."
+    );
+
+    $("birthdaySummary").replaceChildren();
+
+    if (!state.birthdays.length) {
+
+        text("birthdaySummary", "Nenhum aniversariante hoje.");
+
+    } else {
+
+        state.birthdays.forEach(person => {
+
+            const p = document.createElement("p");
+
+            p.textContent = "🎂 " + person.nome_publico;
+
+            $("birthdaySummary").appendChild(p);
+        });
+    }
+
+    $("birthdayMonthBody").replaceChildren();
+
+    monthly.forEach(person => {
+
+        row("birthdayMonthBody", [
+            person.dia,
+            person.nome_publico,
+            ticket(person.numero_da_sorte),
+            person.status
+        ]);
+    });
+
+    if (!monthly.length) {
+        empty("birthdayMonthBody", 4, "Nenhum aniversariante neste mês.");
+    }
+
+    $("birthdayPerson").replaceChildren();
+
+    state.birthdays.forEach((person, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = String(index);
+        option.textContent = person.nome_publico;
+
+        $("birthdayPerson").appendChild(option);
+    });
+
+    if (!state.birthdays.length) return;
+
+    $("birthdayArea").hidden = false;
+
+    updateBirthdayButtons();
+
+    await logo.decode().catch(() => {});
+
+    if (state.authorized) drawBirthday();
+}
+
+$("refreshBirthdays").onclick = safe(loadBirthdays);
+
+function birthdayName() {
+    return state.birthdays[Number($("birthdayPerson").value)]?.nome_publico || "";
+}
+
+function updateBirthdayButtons() {
+
+    const enabled =
+        state.authorized &&
+        $("birthdayPermission").checked &&
+        !!birthdayName() &&
+        !state.birthdayBusy;
+
+    $("saveBirthday").disabled = !enabled;
+    $("videoBirthday").disabled = !enabled;
+
+    ["birthdayPerson", "birthdayTheme", "birthdayPermission"]
+        .forEach(id => $(id).disabled = state.birthdayBusy);
+}
+
+function fitText(ctx, value, y, size, color, maxWidth = 900) {
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = color;
+
+    let font = size;
+
+    do {
+
+        ctx.font = `800 ${font}px Arial`;
+
+        if (ctx.measureText(value).width <= maxWidth) break;
+
+        font -= 2;
+
+    } while (font > 24);
+
+    ctx.fillText(value, 540, y, maxWidth);
+}
+
+function drawBirthday(time = 0) {
+
+    const ctx = $("birthdayCanvas").getContext("2d");
+
+    const theme = $("birthdayTheme").value;
+
+    const colors = {
+        orange: ["#ff7300", "#ffca8a", "#542100"],
+        gold: ["#e6bb60", "#ffe4aa", "#3a2b0e"],
+        christmas: ["#e9bd68", "#ff6969", "#421013"]
+    };
+
+    const [accent, light, background] = colors[theme] || colors.orange;
+
+    const gradient = ctx.createRadialGradient(
+        540, 650, 20, 540, 650, 1250
+    );
+
+    gradient.addColorStop(0, background);
+    gradient.addColorStop(1, "#09090b");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    // Fundo festivo vetorial, sem dependências externas.
+    for (let i = 0; i < 24; i++) {
+        const x = (i * 173 + 50) % 1080, y = (i * 293 + 70) % 1920;
+        const r = 35 + (i % 5) * 24;
+        const glow = ctx.createRadialGradient(x,y,0,x,y,r);
+        glow.addColorStop(0, accent + '44'); glow.addColorStop(1, accent + '00');
+        ctx.fillStyle = glow; ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
+    for (const side of [0,1]) {
+        ctx.save(); ctx.translate(side ? 1080 : 0,0); ctx.scale(side ? -1 : 1,1);
+        for(let i=0;i<5;i++) {
+            const x=35+i*40, y=90+i*76;
+            const g=ctx.createLinearGradient(x-60,y,x+60,y+150);
+            g.addColorStop(0,light); g.addColorStop(.45,accent); g.addColorStop(1,background);
+            ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,62,88,-.3,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle=light+'88'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y+88); ctx.bezierCurveTo(x+40,y+140,x-40,y+180,x+10,y+250); ctx.stroke();
+        }
+        ctx.restore();
+    }
+    ctx.strokeStyle = accent+'99'; ctx.lineWidth=2; ctx.strokeRect(45,45,990,1830);
+    for(let i=0;i<70;i++) {
+        const x=60+(i*137)%960, y=60+((i*193+time*.04)%1800);
+        if(x>220 && x<860 && y>320 && y<1550) continue;
+        ctx.save(); ctx.translate(x,y); ctx.rotate(i*.7); ctx.fillStyle=i%2?accent:light; ctx.globalAlpha=.45;
+        ctx.fillRect(-3,-8,6,16); ctx.restore();
+    }
+
+    if (logo.complete && logo.naturalWidth) {
+
+        const scale = Math.min(
+            280 / logo.naturalWidth,
+            190 / logo.naturalHeight
+        );
+
+        const w = logo.naturalWidth * scale;
+        const h = logo.naturalHeight * scale;
+
+        ctx.drawImage(logo, 540 - w / 2, 120, w, h);
+
+    } else {
+
+        fitText(ctx, "OK.SPIT", 230, 85, accent);
+    }
+
+    fitText(ctx, "ANIVERSARIANTE DO DIA", 390, 34, light);
+    fitText(ctx, formatDate(today()), 460, 36, "#ffffff");
+
+    fitText(ctx, "🎂", 700, 150, "#ffffff");
+    fitText(ctx, "Feliz", 860, 130, "#ffffff");
+    fitText(ctx, "aniversário!", 990, 110, accent);
+
+    ctx.strokeStyle = accent;
+    ctx.beginPath();
+    ctx.moveTo(180, 1080);
+    ctx.lineTo(900, 1080);
+    ctx.stroke();
+
+    const words = birthdayName().trim().split(/\s+/);
+    if (birthdayName().length > 25 && words.length > 2) {
+        const mid = Math.ceil(words.length / 2);
+        fitText(ctx, words.slice(0,mid).join(" "), 1185, 72, "#ffffff");
+        fitText(ctx, words.slice(mid).join(" "), 1270, 72, "#ffffff");
+    } else fitText(ctx, birthdayName(), 1220, 80, "#ffffff");
+
+    ctx.textAlign = "center";
+    ctx.font = "400 40px Arial";
+    ctx.fillStyle = "#eeeeee";
+
+    ctx.fillText("Que seu novo ciclo seja repleto", 540, 1390);
+    ctx.fillText("de felicidade, saúde e conquistas!", 540, 1450);
+
+    fitText(ctx, "COM CARINHO, OK.SPIT", 1690, 38, accent);
+    fitText(ctx, "Equipe de Marketing", 1770, 32, "#ffffff");
+}
+
+$("birthdayPerson").onchange = () => {
+
+    $("birthdayPermission").checked = false;
+
+    drawBirthday();
+    updateBirthdayButtons();
+};
+
+$("birthdayTheme").onchange = () => drawBirthday();
+
+$("birthdayPermission").onchange = updateBirthdayButtons;
+
+$("saveBirthday").onclick = safe(async () => {
+
+    if ($("saveBirthday").disabled || !state.authorized) return;
+
+    const generation = state.generation;
+
+    drawBirthday();
+
+    $("birthdayCanvas").toBlob(blob => {
+
+        if (!blob || generation !== state.generation) return;
+
+        download(blob, `okspit-aniversario-${today()}.png`);
+
+    }, "image/png");
+});
+
+$("videoBirthday").onclick = safe(async () => {
+
+    if ($("videoBirthday").disabled || !state.authorized) return;
+
+    const canvas = $("birthdayCanvas");
+
+    if (!canvas.captureStream) {
+        throw new Error("Navegador incompatível com gravação de canvas.");
+    }
+
+    const generation = state.generation;
+    const chunks = [];
+
+    let stream;
+
+    try {
+
+        stream = canvas.captureStream(30);
+
+        birthdayStream = stream;
+
+        const recorder = new MediaRecorder(stream, videoOptions());
+
+        birthdayRecorder = recorder;
+
+        state.birthdayBusy = true;
+
+        updateBirthdayButtons();
+
+        recorder.ondataavailable = event => {
+            if (event.data.size) chunks.push(event.data);
+        };
+
+        recorder.onstop = () => {
+
+            stream.getTracks().forEach(t => t.stop());
+
+            cancelAnimationFrame(birthdayAnimation);
+
+            birthdayRecorder = null;
+            birthdayStream = null;
+
+            if (generation !== state.generation) return;
+
+            state.birthdayBusy = false;
+
+            const type = recorder.mimeType || chunks[0]?.type || "video/webm";
+
+            const blob = new Blob(chunks, { type });
+
+            if (blob.size) {
+
+                download(
+                    blob,
+                    `okspit-aniversario-${today()}.${extension(type)}`
+                );
+
+                text("birthdayMessage", "Vídeo comemorativo gerado.");
+
+            } else {
+
+                text("birthdayMessage", "Não foi possível gerar o vídeo.");
+            }
+
+            drawBirthday();
+            updateBirthdayButtons();
+        };
+
+        recorder.onerror = () => {
+            if (recorder.state !== "inactive") recorder.stop();
+        };
+
+        recorder.start(250);
+
+        const start = performance.now();
+
+        function frame(now) {
+
+            if (generation !== state.generation) return;
+
+            const elapsed = now - start;
+
+            drawBirthday(elapsed);
+
+            text(
+                "birthdayMessage",
+                "Gerando vídeo: " +
+                Math.min(100, Math.floor(elapsed / 12000 * 100)) +
+                "%"
+            );
+
+            if (elapsed >= 12000) {
+
+                if (recorder.state === "recording") recorder.stop();
+
+                return;
+            }
+
+            birthdayAnimation = requestAnimationFrame(frame);
+        }
+
+        birthdayAnimation = requestAnimationFrame(frame);
+
+    } catch (error) {
+
+        stream?.getTracks().forEach(t => t.stop());
+
+        birthdayRecorder = null;
+        birthdayStream = null;
+
+        state.birthdayBusy = false;
+
+        updateBirthdayButtons();
+
+        throw error;
+    }
+});
+
+/* =========================================
+   GRAVACOES E HISTORICO
+========================================= */
+
+async function loadRecordings() {
+
+
+
+    const data = await rpc(RPC.recordings);
+
+    const items = array(data.gravacoes);
+
+    $("recordingsBody").replaceChildren();
+
+    items.forEach(item => {
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        if (
+            item.gravacao_status === "concluido" &&
+            item.bucket === "okspit-gravacoes" &&
+            item.caminho
+        ) {
+
+            actions.appendChild(
+
+                action("Baixar vídeo", async () => {
+
+                    const generation = state.generation;
+
+                    const { data, error } = await db.storage
+                        .from("okspit-gravacoes")
+                        .download(item.caminho);
+
+                    if (error) throw error;
+
+                    if (
+                        !state.authorized ||
+                        generation !== state.generation
+                    ) return;
+
+                    download(
+                        data,
+                        item.nome_arquivo || "sorteio.mp4"
+                    );
+
+                }, "primary")
+            );
+        }
+
+        if (item.gravacao_status === "erro" && item.status !== "cancelado") {
+
+            actions.appendChild(
+
+                action("Reprocessar", async () => {
+
+                    await rpc(RPC.retryRecording, {
+                        p_gravacao_id: item.gravacao_id
+                    });
+
+                    await loadRecordings();
+                })
+            );
+        }
+
+        const winners = Array.isArray(item.resultados)
+            ? item.resultados.map(result =>
+                ticket(result.numero_da_sorte) +
+                " — " + result.nome_publico
+            ).join(" | ")
+            : "—";
+
+        row("recordingsBody", [
+            item.modalidade,
+            formatDate(item.periodo_inicio) + " a " +
+                formatDate(item.periodo_fim),
+            winners || "—",
+            item.status,
+            actions
+        ]);
+    });
+
+    if (!items.length) {
+        empty("recordingsBody", 5, "Nenhuma execução registrada.");
+    }
+}
+
+$("refreshRecordings").onclick = safe(loadRecordings);
+
+async function loadHistorical() {
+
+    try {
+        const items = array(await rpc("okspit_v9_admin_ganhadores"));
+        $("historicalBody").replaceChildren();
+        for (const item of items) {
+            const actions = action(item.publicado ? "Ocultar" : "Publicar", async () => {
+                const publicar = !item.publicado;
+                if (!confirm(publicar ? "Confirma que a divulgação deste nome foi autorizada?" : "Ocultar este resultado público?")) return;
+                await rpc("okspit_v9_admin_publicar_ganhador", {p_id:item.id,p_publicar:publicar,p_divulgacao_autorizada:publicar});
+                await loadHistorical();
+            });
+            row("historicalBody", [item.nome_publicacao || "—", item.campanha || "—", item.publicado ? "Publicado" : "Privado", actions]);
+        }
+        if (!items.length) empty("historicalBody",4,"Nenhum ganhador histórico cadastrado.");
+    } catch (error) {
+        if (state.authorized) empty("historicalBody",4,errorText(error));
+    }
+}
+$("refreshHistorical").onclick = safe(loadHistorical);
+
+async function loadHistory() {
+    await loadHistorical();
+    if (!state.authorized) return;
+
+
+    const data = await rpc(RPC.history);
+
+    const items = [
+        ...array(data.atuais),
+        ...array(data.legado)
+    ];
+
+    $("legacyBody").replaceChildren();
+
+    items.forEach(item => {
+
+        row("legacyBody", [
+            item.nome || item.nome_publico,
+            item.campanha,
+            formatDate(item.data)
+        ]);
+    });
+
+    if (!items.length) {
+        empty("legacyBody", 3, "Nenhum registro anterior.");
+    }
+}
+
+/* =========================================
+   INICIALIZACAO
+========================================= */
+
+async function init() {
+
+    icons();
+
+    if (!db) {
+
+        $("loginButton").disabled = true;
+
+        text(
+            "loginMessage",
+            "Verifique o arquivo supabase.js."
+        );
+
+        return;
+    }
+
+    try {
+
+        db.auth.onAuthStateChange((event, session) => {
+
+            if (event === "SIGNED_OUT" || !session) {
+
+                if (event !== "INITIAL_SESSION") {
+                    authVersion++;
+                    lock();
+                }
+            }
+        });
+
+        const { data, error } = await db.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+            await authorize(data.session);
+        }
+
+    } catch (error) {
+
+        lock();
+
+        text("loginMessage", errorText(error));
+    }
+}
+
+let editingPerson=null;
+$("editCancel").onclick=()=>$("editDialog").close();
+$("editForm").onsubmit=e=>{e.preventDefault();safe(async()=>{if(!editingPerson||!state.authorized)return;await rpc("okspit_admin_editar_v110",{p_id:editingPerson.id,p_nome:$("editName").value.trim(),p_whatsapp:$("editPhone").value.trim(),p_nascimento:$("editBirth").value||null});$("editDialog").close();await loadParticipants();notify("Dados atualizados.");})()};
+$("exportCalendar").onclick=safe(async()=>{
+ const data=await rpc("okspit_admin_semana_v110"); const day=today(); const month=day.slice(5,7); const year=day.slice(0,4);
+ const esc=v=>String(v).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/[,;]/g,m=>"\\"+m);
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//S7 Systems//OKSPIT//PT-BR","CALSCALE:GREGORIAN"];
+ for(const p of array(data.participantes)){if(!p.nascimento||p.nascimento.slice(5,7)!==month)continue;const date=year+p.nascimento.slice(5).replace("-","");lines.push("BEGIN:VEVENT","UID:okspit-birthday-"+p.id+"-"+year+"@s7systems","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+date,"SUMMARY:"+esc("Aniversário OK.SPIT: "+p.nome),"CLASS:PRIVATE","BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT15H","DESCRIPTION:Aniversariante OK.SPIT","END:VALARM","END:VEVENT");}
+ lines.push("END:VCALENDAR");download(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}),"okspit-aniversarios-"+day.slice(0,7)+".ics");
+});
+init();
+</script>
+
+</body>
+</html>
