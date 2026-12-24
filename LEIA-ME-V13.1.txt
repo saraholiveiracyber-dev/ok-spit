@@ -1,6 +1,0 @@
-OK.SPIT V13.1
-Substitua os arquivos do site mantendo a estrutura. O SQL V13 já instalado não precisa ser executado novamente.
-Os dois painéis usam as RPCs existentes. Lista permanente e elegibilidade do sorteio são distintas.
-Automação agendada e RPC pública não foram alteradas no banco; mantenha automação desligada até validação.
-Teste login, aprovação, remoção, atualização, sorteio em ambiente de teste e apresentação. Não houve teste conectado ao Supabase.
-O histórico .git não está incluído; preserve seu repositório local.
