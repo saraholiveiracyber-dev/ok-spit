@@ -1286,7 +1286,7 @@ body.presentation-open {
                                     <div class="field">
                                         <label for="drawType">Modalidade</label>
                                         <select id="drawType">
-                                            <option value="unico">Único — 1 ganhador</option>
+                                            <option value="unico">Único — 1 ganhador (requer suporte do motor)</option>
 <option value="semanal">Semanal — 2 ganhadores</option>
                                             <option value="geral">Geral mensal — 1 ganhador</option>
 <option value="aniversariante">Aniversariante — 1 ganhador</option>
@@ -1851,7 +1851,7 @@ body.presentation-open {
 <dialog id="editDialog"><h2>Editar participante</h2><form id="editForm"><div class="field"><label for="editName">Nome completo</label><input id="editName" required maxlength="150"></div><div class="field"><label for="editPhone">WhatsApp</label><input id="editPhone" required></div><div class="field"><label for="editBirth">Data de nascimento</label><input id="editBirth" type="date"></div><div class="actions"><button class="primary">Salvar dados</button><button type="button" id="editCancel">Cancelar</button></div></form></dialog><div id="toast" class="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../supabase.js"></script>
+<script src="supabase.js"></script>
 
 <script>
 "use strict";
@@ -2259,7 +2259,7 @@ async function authorize(session) {
     $("drawWeek").value = addDays(weekStart(today()), -7);
     $("drawMonth").value = today().slice(0, 7);
 
-    $("presentation").src = "../automacao/apresentacao.html?v=14.1";
+    $("presentation").src = "automacao/apresentacao.html?v=14.1";
 
     text("headerDate", formatDate(today()));
 
